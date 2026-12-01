@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { BilvaProviders } from "@/components/bilva/bilva-providers";
 import "../src/styles.css";
 
 export const metadata: Metadata = {
@@ -24,7 +25,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <BilvaProviders>{children}</BilvaProviders>
+      </body>
     </html>
   );
 }

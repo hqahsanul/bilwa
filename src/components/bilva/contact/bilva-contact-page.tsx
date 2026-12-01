@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   Award,
@@ -14,6 +15,7 @@ import {
   ScrollText,
   Users,
 } from "lucide-react";
+import { FAQ_PATH } from "@/lib/bilva-collection-routes";
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
 import { CONTACT_DATA } from "@/data/bilva/contact";
 import styles from "./bilva-contact-page.module.css";
@@ -54,6 +56,7 @@ function StripIcon({ id }: { id: string }) {
 }
 
 export function BilvaContactPage() {
+  const router = useRouter();
   const {
     hero,
     sidebarTitle,
@@ -63,8 +66,6 @@ export function BilvaContactPage() {
     submitLabel,
     done,
     quickStrip,
-    faqTitle,
-    faqs,
   } = CONTACT_DATA;
 
   const headingId = useId();
@@ -76,7 +77,6 @@ export function BilvaContactPage() {
   const topicListId = useId();
 
   const mainRef = useRef<HTMLDivElement>(null);
-  const faqRef = useRef<HTMLElement>(null);
   const topicWrapRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
@@ -96,7 +96,6 @@ export function BilvaContactPage() {
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<ContactErrors>({});
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
-  const [showFaq, setShowFaq] = useState(false);
 
   useEffect(() => {
     if (!isTopicOpen) return;
@@ -128,16 +127,7 @@ export function BilvaContactPage() {
 
   const handleStripAction = (id: (typeof quickStrip)[number]["id"]) => {
     if (id === "faqs") {
-      setShowFaq((prev) => {
-        const next = !prev;
-        if (next) {
-          window.setTimeout(
-            () => faqRef.current?.scrollIntoView({ behavior: "smooth" }),
-            50
-          );
-        }
-        return next;
-      });
+      router.push(FAQ_PATH);
       return;
     }
 
@@ -527,20 +517,6 @@ export function BilvaContactPage() {
             ))}
           </nav>
 
-          {/* Collapsible FAQ */}
-          {showFaq ? (
-            <section ref={faqRef} className={styles["faq"]} aria-label={faqTitle}>
-              <h3 className={styles["faqTitle"]}>{faqTitle}</h3>
-              {faqs.map((item) => (
-                <details key={item.id} className={styles["faqItem"]}>
-                  <summary className={styles["faqSummary"]}>
-                    {item.question}
-                  </summary>
-                  <p className={styles["faqAnswer"]}>{item.answer}</p>
-                </details>
-              ))}
-            </section>
-          ) : null}
         </div>
       </div>
     </section>

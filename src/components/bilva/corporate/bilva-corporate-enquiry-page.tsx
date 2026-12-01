@@ -29,8 +29,11 @@ interface FormErrors {
 
 export function BilvaCorporateEnquiryPage({
   submittedHref = CORPORATE_ENQUIRY_SUBMITTED_PATH,
+  embedded = false,
 }: {
   submittedHref?: string;
+  /** Form-only panel for embedding beside the signature copy. */
+  embedded?: boolean;
 } = {}) {
   const {
     visual,
@@ -182,54 +185,14 @@ export function BilvaCorporateEnquiryPage({
     setSubmittedRef(null);
   };
 
-  return (
-    <section className={styles["page"]} aria-labelledby={headingId}>
-      <div className={BILVA_SITE_SHELL_CLASS}>
-        <div className={styles["shell"]}>
-          {/* Left visual panel */}
-          <aside className={styles["vis"]}>
-            <div className={styles["visBgWrap"]} aria-hidden="true">
-              <Image
-                src={visual.imageSrc}
-                alt={visual.imageAlt}
-                fill
-                priority
-                sizes="(max-width: 900px) 100vw, 384px"
-                className="object-cover"
-              />
-            </div>
-            <div className={styles["visScrim"]} aria-hidden="true" />
-            <div className={styles["visText"]}>
-              <h2 className={styles["visHeading"]}>{visual.heading}</h2>
-              <span className={styles["visRule"]} aria-hidden="true" />
-              <p className={styles["visSub"]}>{visual.subtitle}</p>
-            </div>
-          </aside>
-
-          {/* Right form pane */}
-          <section className={styles["pane"]}>
-            <Leaf
-              size={128}
-              strokeWidth={1.1}
-              className={styles["leafA"]}
-              aria-hidden="true"
-            />
-            <Leaf
-              size={128}
-              strokeWidth={1.1}
-              className={styles["leafB"]}
-              aria-hidden="true"
-            />
-
-            <div className={styles["paneInner"]}>
-              {submittedRef ? (
+  const formBody = submittedRef ? (
                 <div className={styles["done"]} role="status">
                   <div className={styles["doneBadge"]} aria-hidden="true">
                     <Check size={26} strokeWidth={2} />
                   </div>
-                  <h1 id={headingId} className={styles["doneHeading"]}>
+                  <h2 id={headingId} className={styles["doneHeading"]}>
                     {done.heading}
-                  </h1>
+                  </h2>
                   <p className={styles["doneSub"]}>
                     Enquiry reference: {submittedRef}. Our team will respond
                     with options and timelines.
@@ -244,9 +207,9 @@ export function BilvaCorporateEnquiryPage({
                 </div>
               ) : (
                 <div>
-                  <h1 id={headingId} className={styles["heading"]}>
+                  <h2 id={headingId} className={styles["heading"]}>
                     {heading}
-                  </h1>
+                  </h2>
                   <span className={styles["rule"]} aria-hidden="true" />
                   <p className={styles["lead"]}>{lead}</p>
 
@@ -640,9 +603,57 @@ export function BilvaCorporateEnquiryPage({
                     <p className={styles["caption"]}>{caption}</p>
                   </form>
                 </div>
-              )}
+              );
+
+  const formPane = (
+    <section className={styles["pane"]} aria-labelledby={headingId}>
+      <Leaf
+        size={128}
+        strokeWidth={1.1}
+        className={styles["leafA"]}
+        aria-hidden="true"
+      />
+      <Leaf
+        size={128}
+        strokeWidth={1.1}
+        className={styles["leafB"]}
+        aria-hidden="true"
+      />
+      <div className={styles["paneInner"]}>{formBody}</div>
+    </section>
+  );
+
+  if (embedded) {
+    return (
+      <div className={`${styles["page"]} ${styles["embedded"]}`}>
+        <div className={styles["shellEmbedded"]}>{formPane}</div>
+      </div>
+    );
+  }
+
+  return (
+    <section className={styles["page"]} aria-labelledby={headingId}>
+      <div className={BILVA_SITE_SHELL_CLASS}>
+        <div className={styles["shell"]}>
+          <aside className={styles["vis"]}>
+            <div className={styles["visBgWrap"]} aria-hidden="true">
+              <Image
+                src={visual.imageSrc}
+                alt={visual.imageAlt}
+                fill
+                priority
+                sizes="(max-width: 900px) 100vw, 384px"
+                className="object-cover"
+              />
             </div>
-          </section>
+            <div className={styles["visScrim"]} aria-hidden="true" />
+            <div className={styles["visText"]}>
+              <h2 className={styles["visHeading"]}>{visual.heading}</h2>
+              <span className={styles["visRule"]} aria-hidden="true" />
+              <p className={styles["visSub"]}>{visual.subtitle}</p>
+            </div>
+          </aside>
+          {formPane}
         </div>
       </div>
     </section>

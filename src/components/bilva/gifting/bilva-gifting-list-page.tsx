@@ -3,9 +3,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronUp, Heart, Star, X } from "lucide-react";
 import { BILVA_SITE_FRAME_CLASS, BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
+import { useBilvaWishlist } from "@/lib/bilva-wishlist-store";
 import {
+  GIFTING_FILTER_GROUPS,
   GIFTING_LIST_DATA,
   type GiftingFilterKey,
   type GiftingSortOption,
@@ -13,6 +16,33 @@ import {
 import styles from "./bilva-gifting-list-page.module.css";
 
 type SelectedFilters = Partial<Record<GiftingFilterKey, string[]>>;
+
+function occasionLabelFromParam(raw: string | null): string | null {
+  if (!raw) return null;
+  const value = raw.trim().toLowerCase().replace(/\s+/g, "-");
+  const aliases: Record<string, string> = {
+    wedding: "Wedding",
+    weddings: "Wedding",
+    festivals: "Festivals",
+    festival: "Festivals",
+    milestones: "Milestones",
+    milestone: "Milestones",
+    blessings: "Blessings",
+    blessing: "Blessings",
+    corporate: "Corporate",
+    birthday: "Birthday",
+    client: "Client gifting",
+    "client-gifting": "Client gifting",
+  };
+  const mapped = aliases[value];
+  if (mapped) return mapped;
+
+  const occasionOptions = GIFTING_FILTER_GROUPS.find((group) => group.id === "occasion")?.options ?? [];
+  return (
+    occasionOptions.find((option) => option.id === value || option.label.toLowerCase() === value)?.label ??
+    null
+  );
+}
 
 function SegmentSpinner({ size = 56 }: { size?: number }) {
   const cx = 28;
@@ -167,11 +197,18 @@ export function BilvaGiftingListPage() {
     actions,
   } = GIFTING_LIST_DATA;
 
-  const [saved, setSaved] = useState<Record<string, boolean>>({});
+  const searchParams = useSearchParams();
+  const { has: isWishlisted, toggle: toggleWishlistItem } = useBilvaWishlist();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [selectedFilters, setSelectedFilters] = useState<SelectedFilters>({});
   const [sortId, setSortId] = useState<GiftingSortOption["id"]>("featured");
   const filterBarRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const occasionLabel = occasionLabelFromParam(searchParams.get("occasion"));
+    if (!occasionLabel) return;
+    setSelectedFilters((prev) => ({ ...prev, occasion: [occasionLabel] }));
+  }, [searchParams]);
 
   const totalCount = products.length;
 
@@ -225,10 +262,6 @@ export function BilvaGiftingListPage() {
       window.removeEventListener("keydown", onKeyDown);
     };
   }, []);
-
-  const toggleSave = (id: string) => {
-    setSaved((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
 
   const toggleFilterOption = (key: GiftingFilterKey, label: string) => {
     setSelectedFilters((prev) => {
@@ -549,7 +582,7 @@ export function BilvaGiftingListPage() {
               <p className={styles["emptyResults"]}>{discover.emptyResults}</p>
             ) : null}
             {filteredProducts.map((product) => {
-              const isSaved = Boolean(saved[product.id]);
+              const isSaved = isWishlisted(product.id);
               return (
                 <article key={product.id} className={styles["card"]}>
                   <div className={styles["cardMedia"]}>
@@ -568,7 +601,17 @@ export function BilvaGiftingListPage() {
                       className={styles["wishBtn"]}
                       aria-pressed={isSaved}
                       aria-label={`${isSaved ? "Remove from" : "Add to"} wishlist: ${product.title}`}
-                      onClick={() => toggleSave(product.id)}
+                      onClick={() =>
+                        toggleWishlistItem({
+                          id: product.id,
+                          title: product.title,
+                          subtitle: product.subtitle,
+                          href: product.href,
+                          image: product.imageSrc,
+                          alt: product.imageAlt,
+                          price: product.price,
+                        })
+                      }
                     >
                       <Heart
                         size={18}

@@ -6,16 +6,10 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { BilvaLogo } from "./bilva-logo";
 import { BilvaSearchOverlay } from "./bilva-search-overlay";
-import {
-  BilvaBagQuickView,
-  MOCK_BAG_ITEMS,
-  type BagItem,
-} from "./bilva-bag-quick-view";
-import {
-  BilvaWishlistQuickView,
-  MOCK_WISHLIST_ITEMS,
-  type WishlistItem,
-} from "./bilva-wishlist-quick-view";
+import { BilvaBagQuickView } from "./bilva-bag-quick-view";
+import { BilvaWishlistQuickView } from "./bilva-wishlist-quick-view";
+import { useBilvaBag } from "@/lib/bilva-bag-store";
+import { useBilvaWishlist } from "@/lib/bilva-wishlist-store";
 import {
   Search,
   User,
@@ -62,17 +56,23 @@ export function BilvaNavbar() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [isBagOpen, setIsBagOpen] = useState(false);
-  const [bagItems, setBagItems] = useState<BagItem[]>(MOCK_BAG_ITEMS);
-  const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
+  const { items: bagStoreItems, count: bagCount, remove: removeBagItem } = useBilvaBag();
+  const bagItems = bagStoreItems.map((item) => ({
+    id: item.id,
+    title: item.title,
+    quantity: item.quantity,
+    href: item.href,
+    image: item.image,
+    alt: item.alt,
+  }));
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
-  const [wishlistItems, setWishlistItems] = useState<WishlistItem[]>(MOCK_WISHLIST_ITEMS);
+  const { items: wishlistItems, remove: removeWishlistItem } = useBilvaWishlist();
   const [isAccountOpen, setIsAccountOpen] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
   const accountAnchorRef = useRef<HTMLDivElement>(null);
   const wishlistAnchorRef = useRef<HTMLDivElement>(null);
   const bagAnchorRef = useRef<HTMLDivElement>(null);
-  const searchDesktopTriggerRef = useRef<HTMLButtonElement>(null);
-  const searchMobileTriggerRef = useRef<HTMLButtonElement>(null);
+  const searchTriggerRef = useRef<HTMLButtonElement>(null);
   const searchDesktopPanelRef = useRef<HTMLDivElement>(null);
   const searchMobilePanelRef = useRef<HTMLDivElement>(null);
   const megaMenuRef = useRef<HTMLDivElement>(null);
@@ -111,8 +111,7 @@ export function BilvaNavbar() {
 
       if (isSearchOpen) {
         const inSearch =
-          searchDesktopTriggerRef.current?.contains(target) ||
-          searchMobileTriggerRef.current?.contains(target) ||
+          searchTriggerRef.current?.contains(target) ||
           searchDesktopPanelRef.current?.contains(target) ||
           searchMobilePanelRef.current?.contains(target);
         if (!inSearch) setIsSearchOpen(false);
@@ -159,7 +158,6 @@ export function BilvaNavbar() {
     setIsBagOpen(false);
     setIsAccountOpen(false);
     setIsSearchOpen(true);
-    setSearchQuery((prev) => (prev.trim() ? prev : "gold coin"));
   };
 
   const closeSearch = () => {
@@ -186,10 +184,6 @@ export function BilvaNavbar() {
 
   const closeWishlist = () => setIsWishlistOpen(false);
 
-  const removeWishlistItem = (id: string) => {
-    setWishlistItems((items) => items.filter((item) => item.id !== id));
-  };
-
   const toggleBag = () => {
     setOpenMenu(null);
     closeSearch();
@@ -200,15 +194,10 @@ export function BilvaNavbar() {
 
   const closeBag = () => setIsBagOpen(false);
 
-  const removeBagItem = (id: string) => {
-    setBagItems((items) => items.filter((item) => item.id !== id));
-  };
-
   const submitSearch = () => {
-    const q = searchQuery.trim() || "gold coin";
-    setSearchQuery(q);
+    const q = searchQuery.trim();
     closeSearch();
-    router.push(`${SEARCH_PATH}?q=${encodeURIComponent(q)}`);
+    router.push(q ? `${SEARCH_PATH}?q=${encodeURIComponent(q)}` : SEARCH_PATH);
   };
 
   const menuList = NAV_PRIMARY_ITEMS;
@@ -249,27 +238,40 @@ export function BilvaNavbar() {
               <BilvaLogo variant="navbar" />
             </Link>
 
-            {/* Right Minimalist Luxury Icons: User, Search, Heart, Bag */}
-            <div className="flex items-center gap-2 sm:gap-6 md:gap-7 text-[#0A2D23]">
+            {/* Right utilities: Search | Account | Wishlist | Bag */}
+            <div className="flex items-center gap-2.5 sm:gap-3.5 text-[#0A2D23]">
+              {/* Search */}
+              <button
+                ref={searchTriggerRef}
+                type="button"
+                onClick={openSearch}
+                className={`inline-flex min-h-11 cursor-pointer items-center gap-1.5 sm:gap-2 rounded-md px-1 py-1 font-sans text-[13.5px] sm:text-[14.5px] font-medium transition-colors ${
+                  isSearchOpen ? "text-[#0A2D23]" : "text-[#0A2D23] hover:text-[#A67C44]"
+                }`}
+                aria-label="Search"
+                aria-expanded={isSearchOpen}
+                aria-haspopup="dialog"
+              >
+                <Search size={18} strokeWidth={1.6} aria-hidden />
+                <span className="hidden sm:inline">Search</span>
+              </button>
+
+              <span className="hidden h-5 w-px bg-[#C5A059]/80 sm:block" aria-hidden />
+
               {/* Account / User — My Bilwa menu + logout */}
               <div ref={accountAnchorRef} className="relative">
                 <button
                   type="button"
                   onClick={toggleAccount}
-                  className={`flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full transition-colors group ${
-                    isAccountOpen
-                      ? "border-2 border-[#387C71] bg-[#E8F0EC] text-[#387C71]"
-                      : "border-2 border-transparent text-[#0A2D23] hover:text-[#B58E3F]"
+                  className={`inline-flex min-h-11 cursor-pointer items-center gap-1.5 sm:gap-2 rounded-md px-1 py-1 font-sans text-[13.5px] sm:text-[14.5px] font-medium transition-colors ${
+                    isAccountOpen ? "text-[#0A2D23]" : "text-[#0A2D23] hover:text-[#A67C44]"
                   }`}
                   aria-label="Account menu"
                   aria-expanded={isAccountOpen}
                   aria-haspopup="menu"
                 >
-                  <User
-                    size={22}
-                    strokeWidth={1.5}
-                    className={`transition-transform ${isAccountOpen ? "" : "group-hover:scale-105"}`}
-                  />
+                  <User size={18} strokeWidth={1.6} aria-hidden />
+                  <span className="hidden sm:inline">Account</span>
                 </button>
                 {isAccountOpen ? (
                   <div
@@ -318,51 +320,28 @@ export function BilvaNavbar() {
                 ) : null}
               </div>
 
-              {/* Search — pill on desktop, icon on small screens */}
-              <button
-                ref={searchDesktopTriggerRef}
-                type="button"
-                onClick={openSearch}
-                className={`hidden lg:inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-full border px-5 py-2.5 font-sans text-[14.5px] sm:text-[15px] font-medium transition-colors ${
-                  isSearchOpen
-                    ? "border-[#9CC4B8] bg-[#E4EFEA] text-[#0A2D23]"
-                    : "border-[#C9DAD4] bg-[#E8F0EC] text-[#0A2D23] hover:border-[#387C71] hover:bg-[#E0EBE6]"
-                }`}
-                aria-expanded={isSearchOpen}
-                aria-haspopup="dialog"
-              >
-                <Search size={18} strokeWidth={1.75} className="text-[#387C71]" aria-hidden />
-                Search
-              </button>
-              <button
-                ref={searchMobileTriggerRef}
-                type="button"
-                onClick={openSearch}
-                className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center transition-colors hover:text-[#B58E3F] lg:hidden group"
-                aria-label="Search collection"
-                aria-expanded={isSearchOpen}
-              >
-                <Search size={21} strokeWidth={1.5} className="transition-transform group-hover:scale-105" />
-              </button>
-
               {/* Wishlist quick view */}
               <div ref={wishlistAnchorRef} className="relative">
                 <button
                   type="button"
                   onClick={toggleWishlist}
-                  className={`flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full transition-colors group ${
+                  className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition-colors ${
                     isWishlistOpen
-                      ? "border-2 border-[#387C71] bg-[#E8F0EC] text-[#387C71]"
-                      : "border-2 border-transparent text-[#0A2D23] hover:text-[#B58E3F]"
+                      ? "border-[#A67C44] bg-[#F7F1E6] text-[#0A2D23]"
+                      : "border-[#C5A059] text-[#0A2D23] hover:border-[#A67C44] hover:bg-[#FAF6EF]"
                   }`}
-                  aria-label="View wishlist"
+                  aria-label={
+                    wishlistItems.length > 0
+                      ? `View wishlist, ${wishlistItems.length} items`
+                      : "View wishlist"
+                  }
                   aria-expanded={isWishlistOpen}
                   aria-haspopup="dialog"
                 >
                   <Heart
-                    size={22}
-                    strokeWidth={1.5}
-                    className={`transition-transform ${isWishlistOpen ? "fill-[#387C71]/15" : "group-hover:scale-105"}`}
+                    size={18}
+                    strokeWidth={1.6}
+                    className={wishlistItems.length > 0 ? "fill-[#0A2D23]/10" : undefined}
                   />
                 </button>
                 {isWishlistOpen && (
@@ -377,29 +356,23 @@ export function BilvaNavbar() {
               </div>
 
               {/* Bag quick view */}
-              <div ref={bagAnchorRef} className="relative -mr-1">
+              <div ref={bagAnchorRef} className="relative">
                 <button
                   type="button"
                   onClick={toggleBag}
-                  className={`flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full transition-colors group ${
+                  className={`relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition-colors ${
                     isBagOpen
-                      ? "border-2 border-[#387C71] bg-[#E8F0EC] text-[#387C71]"
-                      : "border-2 border-transparent text-[#0A2D23] hover:text-[#B58E3F]"
+                      ? "border-[#A67C44] bg-[#F7F1E6] text-[#0A2D23]"
+                      : "border-[#C5A059] text-[#0A2D23] hover:border-[#A67C44] hover:bg-[#FAF6EF]"
                   }`}
-                  aria-label="Your bag"
+                  aria-label={bagCount > 0 ? `Your bag, ${bagCount} items` : "Your bag"}
                   aria-expanded={isBagOpen}
                   aria-haspopup="dialog"
                 >
-                  <ShoppingBag
-                    size={22}
-                    strokeWidth={1.5}
-                    className={`transition-transform ${isBagOpen ? "" : "group-hover:scale-105"}`}
-                  />
-                  {bagCount > 0 && (
-                    <span className="absolute -top-0.5 -right-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#B89248] px-0.5 text-[10px] font-semibold text-white">
-                      {bagCount}
-                    </span>
-                  )}
+                  <ShoppingBag size={18} strokeWidth={1.6} />
+                  <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#C5A059] px-1 font-sans text-[10px] font-semibold leading-none text-white">
+                    {bagCount > 9 ? "9+" : bagCount}
+                  </span>
                 </button>
                 {isBagOpen && (
                   <div className="absolute right-0 top-full z-[70] mt-3">

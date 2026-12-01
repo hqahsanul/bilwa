@@ -20,7 +20,28 @@ import {
   type WishlistMiniItem,
   type WishlistProduct,
 } from "@/data/bilva/wishlist";
+import {
+  useBilvaWishlist,
+  type BilvaWishlistEntry,
+} from "@/lib/bilva-wishlist-store";
 import styles from "./bilva-wishlist-page.module.css";
+
+function toWishlistProduct(entry: BilvaWishlistEntry): WishlistProduct {
+  const meta = entry.subtitle
+    .split("·")
+    .map((part) => part.trim())
+    .filter(Boolean);
+  return {
+    id: entry.id,
+    name: entry.title,
+    meta: meta.length > 0 ? meta : [entry.subtitle],
+    priceFormatted: entry.price,
+    indicative: Boolean(entry.price),
+    stockLabel: "In stock",
+    imageSrc: entry.image,
+    imageAlt: entry.alt,
+  };
+}
 
 function TrustIcon({ id }: { id: string }) {
   const className = "shrink-0 text-[#b98a3e]";
@@ -46,7 +67,6 @@ export function BilvaWishlistPage() {
     removeSelectedLabel,
     moveToBagLabel,
     emptyMessage,
-    initialItems,
     recentlyViewed,
     recommendations,
     trustStrip,
@@ -54,10 +74,22 @@ export function BilvaWishlistPage() {
 
   const headingId = useId();
   const selectAllRef = useRef<HTMLInputElement>(null);
+  const {
+    items: storeItems,
+    add: addToStore,
+    remove: removeFromStore,
+    ready,
+  } = useBilvaWishlist();
 
-  const [items, setItems] = useState<WishlistProduct[]>(initialItems);
+  const [items, setItems] = useState<WishlistProduct[]>([]);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [statusMessage, setStatusMessage] = useState("");
+
+  useEffect(() => {
+    if (!ready) return;
+    setItems(storeItems.map(toWishlistProduct));
+    setSelectedIds((prev) => prev.filter((id) => storeItems.some((item) => item.id === id)));
+  }, [ready, storeItems]);
 
   const totalCount = items.length;
   const selectedCount = selectedIds.length;
@@ -85,7 +117,7 @@ export function BilvaWishlistPage() {
   };
 
   const removeSingleItem = (item: WishlistProduct) => {
-    setItems((prev) => prev.filter((entry) => entry.id !== item.id));
+    removeFromStore(item.id);
     setSelectedIds((prev) => prev.filter((id) => id !== item.id));
     setStatusMessage(`${item.name} removed from wishlist.`);
   };
@@ -103,7 +135,7 @@ export function BilvaWishlistPage() {
 
   const handleRemoveSelected = () => {
     if (selectedCount === 0) return;
-    setItems((prev) => prev.filter((item) => !selectedIds.includes(item.id)));
+    selectedIds.forEach((id) => removeFromStore(id));
     setSelectedIds([]);
     setStatusMessage("Selected items removed from wishlist.");
   };
@@ -113,18 +145,15 @@ export function BilvaWishlistPage() {
       setStatusMessage(`${item.name} is already in your wishlist.`);
       return;
     }
-    const newItem: WishlistProduct = {
+    addToStore({
       id: item.id,
-      name: item.name,
-      meta: item.meta,
-      priceFormatted: item.priceFormatted,
-      indicative: item.indicative,
-      priceNote: item.priceNote,
-      stockLabel: "In stock",
-      imageSrc: item.imageSrc,
-      imageAlt: item.imageAlt,
-    };
-    setItems((prev) => [...prev, newItem]);
+      title: item.name,
+      subtitle: item.meta.join(" · "),
+      href: WISHLIST_DATA.continueHref,
+      image: item.imageSrc,
+      alt: item.imageAlt,
+      price: item.priceFormatted,
+    });
     setStatusMessage(`${item.name} saved to your wishlist.`);
   };
 

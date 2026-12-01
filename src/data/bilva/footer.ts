@@ -3,6 +3,7 @@ import {
   CONTACT_PATH,
   CORPORATE_ENQUIRY_PATH,
   CORPORATE_GIFTING_PATH,
+  FAQ_PATH,
   GEMSTONES_PATH,
   GIFTING_PATH,
   GOLD_COINS_AND_BARS_PATH,
@@ -35,7 +36,7 @@ export const FOOTER_CARE_LINKS: readonly FooterLink[] = [
   { label: "Track an order", href: MY_BILWA_PATH },
   { label: "Shipping & delivery", href: POLICIES_PATH },
   { label: "Returns & refunds", href: REFUND_PATH },
-  { label: "FAQs", href: POLICIES_PATH },
+  { label: "FAQs", href: FAQ_PATH },
 ];
 
 export const FOOTER_ACCOUNT_LINKS: readonly FooterLink[] = [

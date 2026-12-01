@@ -2,13 +2,13 @@
 
 import { BilvaNavbar } from "@/components/bilva/bilva-navbar";
 import { BilvaFooter } from "@/components/bilva/bilva-footer";
-import { BilvaCorporateEnquiryPage } from "@/components/bilva/corporate/bilva-corporate-enquiry-page";
+import { BilvaFaqPage } from "@/components/bilva/faq/bilva-faq-page";
 
-export default function CorporateEnquiryRoute() {
+export default function FaqRoute() {
   return (
     <main className="bilva-page">
       <BilvaNavbar />
-      <BilvaCorporateEnquiryPage />
+      <BilvaFaqPage />
       <BilvaFooter showPreFooterCta={false} />
     </main>
   );

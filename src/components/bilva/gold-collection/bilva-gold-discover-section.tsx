@@ -2,13 +2,31 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
-import { ChevronDown, ChevronUp, ChevronRight, Heart, X, Check } from "lucide-react";
+import { ChevronDown, ChevronUp, Heart, X, Check } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useBilvaBag } from "@/lib/bilva-bag-store";
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
+import { useBilvaToast } from "@/lib/bilva-toast";
+import { useBilvaWishlist } from "@/lib/bilva-wishlist-store";
 import { GOLD_COLLECTION_PRODUCTS } from "./gold-collection-products";
+
+function normalizeWeightFilterParam(raw: string | null): string | null {
+  if (!raw) return null;
+  const compact = raw.trim().toLowerCase().replace(/\s+/g, "").replace(/–/g, "-");
+  if (
+    compact === "1-10g" ||
+    compact === "1-10" ||
+    compact === "under10g" ||
+    compact === "1to10g"
+  ) {
+    return "1–10 g";
+  }
+  return raw.trim();
+}
 
 // =============================================================================
 // TYPES & DATA STRUCTURES FOR ALL 5 COLLECTION FILTERS
@@ -19,6 +37,8 @@ export type CollectionCategoryKey =
   | "silver-coins-bars"
   | "gemstones"
   | "rudraksh"
+  | "best-sellers"
+  | "signature"
   | "corporate-gifting"
   | "premium-gifting";
 
@@ -59,6 +79,7 @@ const COLLECTION_PRESETS: Record<CollectionCategoryKey, CollectionPreset> = {
         label: "Weight",
         type: "checkbox",
         options: [
+          { label: "1–10 g" },
           { label: "Under 10 g" },
           { label: "10–50 g" },
           { label: "50–100 g" },
@@ -332,6 +353,121 @@ const COLLECTION_PRESETS: Record<CollectionCategoryKey, CollectionPreset> = {
       },
     ],
   },
+  "best-sellers": {
+    key: "best-sellers",
+    tabLabel: "Best Sellers",
+    title: "Discover best sellers",
+    subtitle: "Customer favourites across gold, silver and rudraksh.",
+    totalPieces: 36,
+    initialChips: ["Gold", "Under ₹25,000"],
+    filters: [
+      {
+        id: "category",
+        label: "Category",
+        type: "checkbox",
+        options: [
+          { label: "Gold" },
+          { label: "Silver" },
+          { label: "Rudraksh" },
+          { label: "Gift sets" },
+        ],
+      },
+      {
+        id: "format",
+        label: "Format",
+        type: "checkbox",
+        options: [
+          { label: "Coins" },
+          { label: "Bars" },
+          { label: "Bracelet" },
+          { label: "Mala" },
+        ],
+      },
+      {
+        id: "price",
+        label: "Price range",
+        type: "checkbox",
+        options: [
+          { label: "Under ₹5,000" },
+          { label: "₹5,000–₹25,000" },
+          { label: "₹25,000–₹50,000" },
+          { label: "₹50,000 & above" },
+        ],
+      },
+      {
+        id: "availability",
+        label: "Availability",
+        type: "checkbox",
+        options: [
+          { label: "In stock" },
+          { label: "Ready to ship" },
+          { label: "Gift ready" },
+        ],
+      },
+    ],
+  },
+  signature: {
+    key: "signature",
+    tabLabel: "Signature",
+    title: "Discover signature pieces",
+    subtitle: "Find distinctive designs for milestones and keeping.",
+    totalPieces: 28,
+    initialChips: ["Gold", "Signature"],
+    filters: [
+      {
+        id: "metal",
+        label: "Metal",
+        type: "checkbox",
+        options: [
+          { label: "Gold" },
+          { label: "Silver" },
+          { label: "Mixed / gift set" },
+        ],
+      },
+      {
+        id: "format",
+        label: "Format",
+        type: "checkbox",
+        options: [
+          { label: "Coins" },
+          { label: "Bars" },
+          { label: "Gift sets" },
+        ],
+      },
+      {
+        id: "weight",
+        label: "Weight",
+        type: "checkbox",
+        options: [
+          { label: "Under 1 g" },
+          { label: "1–5 g" },
+          { label: "5–10 g" },
+          { label: "10 g & above" },
+        ],
+      },
+      {
+        id: "price",
+        label: "Price range",
+        type: "checkbox",
+        options: [
+          { label: "Under ₹10,000" },
+          { label: "₹10,000–₹25,000" },
+          { label: "₹25,000–₹75,000" },
+          { label: "₹75,000 & above" },
+        ],
+      },
+      {
+        id: "availability",
+        label: "Availability",
+        type: "checkbox",
+        options: [
+          { label: "In stock" },
+          { label: "Ready to ship" },
+          { label: "Gift ready" },
+        ],
+      },
+    ],
+  },
   "corporate-gifting": {
     key: "corporate-gifting",
     tabLabel: "Corporate Gifting",
@@ -583,6 +719,7 @@ export function BilvaMetalDiscoverSection({
 }) {
   const currentPreset = COLLECTION_PRESETS[presetKey];
   const isSilverCatalogue = presetKey === "silver-coins-bars";
+  const searchParams = useSearchParams();
 
   // Active open dropdown filter ID
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
@@ -595,11 +732,59 @@ export function BilvaMetalDiscoverSection({
   // Active filter chips (pill tags below the bar)
   const [activeChips, setActiveChips] = useState<string[]>(currentPreset.initialChips);
 
-  // Wishlist state
-  const [wishlist, setWishlist] = useState<Record<string, boolean>>({});
+  const { has: isWishlisted, toggle: toggleWishlistItem } = useBilvaWishlist();
+  const { add: addToBag, has: isInBag, remove: removeFromBag } = useBilvaBag();
+  const { show: showToast } = useBilvaToast();
+
+  const handleAddToBag = (product: (typeof products)[number]) => {
+    if (isInBag(product.id)) {
+      showToast(`Already in bag · ${product.title}`, {
+        action: {
+          label: "Remove",
+          onClick: () => {
+            removeFromBag(product.id);
+            showToast(`Removed from bag · ${product.title}`);
+          },
+        },
+      });
+      return;
+    }
+    addToBag({
+      id: product.id,
+      title: product.title,
+      subtitle: product.subtitle,
+      href: product.href,
+      image: product.image,
+      alt: product.alt,
+      price: product.price,
+    });
+    showToast(`Added to bag · ${product.title}`);
+  };
 
   // Container ref for click-outside dismissal
   const filterBarRef = useRef<HTMLDivElement>(null);
+
+  // Apply weight from URL (e.g. ?weight=1–10 g) when opening gold product list
+  useEffect(() => {
+    const weightFromUrl = normalizeWeightFilterParam(searchParams.get("weight"));
+    if (!weightFromUrl) return;
+
+    const weightOptions =
+      currentPreset.filters.find((filter) => filter.id === "weight")?.options.map((o) => o.label) ??
+      [];
+    const matchedWeight =
+      weightOptions.find((label) => label === weightFromUrl) ??
+      (weightFromUrl === "1–10 g" ? "1–10 g" : null);
+    if (!matchedWeight) return;
+
+    setSelectedFilters((prev) => ({ ...prev, weight: [matchedWeight] }));
+    setActiveChips((prev) => {
+      const withoutWeight = prev.filter((chip) => !weightOptions.includes(chip));
+      return withoutWeight.includes(matchedWeight)
+        ? withoutWeight
+        : [...withoutWeight, matchedWeight];
+    });
+  }, [currentPreset.filters, searchParams]);
 
   // Close dropdown on click outside
   useEffect(() => {
@@ -670,10 +855,6 @@ export function BilvaMetalDiscoverSection({
     setSelectedFilters({});
     setOpenDropdownId(null);
     setCurrentSort(SORT_OPTIONS[0]);
-  };
-
-  const toggleWishlist = (id: string) => {
-    setWishlist((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   return (
@@ -949,7 +1130,8 @@ export function BilvaMetalDiscoverSection({
         {/* ================================================================= */}
         <div className="mt-6 grid w-full gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {products.map((product) => {
-            const saved = !!wishlist[product.id];
+            const saved = isWishlisted(product.id);
+            const isAdded = isInBag(product.id);
             return (
               <article
                 key={product.id}
@@ -970,7 +1152,17 @@ export function BilvaMetalDiscoverSection({
                   ) : null}
                   <button
                     type="button"
-                    onClick={() => toggleWishlist(product.id)}
+                    onClick={() =>
+                      toggleWishlistItem({
+                        id: product.id,
+                        title: product.title,
+                        subtitle: product.subtitle,
+                        href: product.href,
+                        image: product.image,
+                        alt: product.alt,
+                        price: product.price,
+                      })
+                    }
                     aria-pressed={saved}
                     aria-label={`${saved ? "Remove from" : "Add to"} wishlist: ${product.title}`}
                     className="absolute right-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-white/70 backdrop-blur-xs transition-colors hover:bg-white"
@@ -988,15 +1180,21 @@ export function BilvaMetalDiscoverSection({
                   <p className={PRODUCT_CARD_PRICE}>{product.price}</p>
                 </div>
                 <div className="flex shrink-0 flex-wrap items-center gap-3 px-3.5 pb-3.5 sm:px-4">
-                  <Button asChild variant="bilwaBag" size="bilwaProduct" className="flex-1 sm:flex-none">
-                    <Link href="/bag">Add to bag</Link>
+                  <Button
+                    type="button"
+                    variant="bilwaBag"
+                    size="bilwaProduct"
+                    className="flex-1 sm:flex-none"
+                    aria-disabled={isAdded}
+                    onClick={() => handleAddToBag(product)}
+                  >
+                    {isAdded ? "Already added" : "Add to bag"}
                   </Button>
                   <Link
                     href={product.href}
                     className="inline-flex items-center gap-1 font-sans text-[13px] font-medium text-[#0B6B5C] hover:underline"
                   >
                     View details
-                    <ChevronRight className="h-[1.15rem] w-[1.15rem] shrink-0" strokeWidth={2} aria-hidden />
                   </Link>
                 </div>
               </article>

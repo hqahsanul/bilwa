@@ -3,6 +3,7 @@
 import Image from "next/image";
 
 import { HOW_IT_WORKS_STEPS, HOW_IT_WORKS_TRUST_POINTS } from "@/data/bilva/how-it-works";
+import { GOLD_COINS_AND_BARS_PATH } from "@/lib/bilva-collection-routes";
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
@@ -285,7 +286,10 @@ function ProductShowcaseCard({
 
         <button
           type="button"
-          className="mt-auto w-full shrink-0 cursor-pointer border-0 font-medium text-white transition-colors hover:bg-[#164d3a]"
+          disabled
+          aria-disabled="true"
+          tabIndex={-1}
+          className="mt-auto w-full shrink-0 cursor-default border-0 font-medium text-white pointer-events-none"
           style={
             isDesktop
               ? {
@@ -466,15 +470,14 @@ export function BilvaHowItWorksSection() {
             ))}
           </ul>
           <Link
-            href="#catalog"
-            className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-[#b8893a] bg-transparent font-medium text-[#0f3d33] transition-colors hover:bg-[rgba(184,137,58,0.08)]"
+            href={GOLD_COINS_AND_BARS_PATH}
+            className="inline-flex shrink-0 items-center justify-center rounded-md border border-[#b8893a] bg-transparent font-medium text-[#0f3d33] transition-colors hover:bg-[rgba(184,137,58,0.08)]"
             style={{
               fontSize: "clamp(0.95rem, 1.85cqw, 1.1rem)",
               padding: "clamp(0.65rem, 1.35cqw, 0.85rem) clamp(1rem, 2cqw, 1.25rem)",
             }}
           >
-            <span>Explore products</span>
-            <span className="leading-none transition-transform group-hover:translate-x-0.5">→</span>
+            Explore products
           </Link>
         </div>
       </div>

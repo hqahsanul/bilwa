@@ -38,7 +38,7 @@ export function BilvaSearchOverlay({
   onSubmit,
 }: BilvaSearchOverlayProps) {
   const trimmed = query.trim();
-  const displayQuery = trimmed || "gold coin";
+  const displayQuery = trimmed;
 
   const suggestions = useMemo(
     () => SUGGESTED_SEARCHES.filter((item) => matchQuery(query, item)),
@@ -170,12 +170,12 @@ export function BilvaSearchOverlay({
 
       <div className="mt-3 border-t border-[#EFEAE2] pt-2.5 text-center">
         <Link
-          href={`${SEARCH_PATH}?q=${encodeURIComponent(displayQuery)}`}
+          href={displayQuery ? `${SEARCH_PATH}?q=${encodeURIComponent(displayQuery)}` : SEARCH_PATH}
           onClick={onClose}
           className="inline-flex items-center gap-1 font-sans text-[12px] font-semibold transition-opacity hover:opacity-85"
           style={{ color: TEAL }}
         >
-          View all results for {displayQuery}
+          {displayQuery ? `View all results for ${displayQuery}` : "View all results"}
           <span aria-hidden>→</span>
         </Link>
       </div>

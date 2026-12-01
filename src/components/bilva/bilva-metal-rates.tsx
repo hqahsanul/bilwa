@@ -4,8 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Clock, Radio } from "lucide-react";
 
+import { GOLD_COINS_AND_BARS_PATH } from "@/lib/bilva-collection-routes";
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
 import { cn } from "@/lib/utils";
+
+const SMALL_DENOMINATIONS_GOLD_HREF = `${GOLD_COINS_AND_BARS_PATH}?weight=${encodeURIComponent("1–10 g")}#collection`;
 
 export function BilvaMetalRates() {
   return (
@@ -453,7 +456,7 @@ export function BilvaMetalRates() {
           {/* Right: CTA Pill Button */}
           <div className="shrink-0 z-10">
             <Link
-              href="#small-denominations"
+              href={SMALL_DENOMINATIONS_GOLD_HREF}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-full bg-[#0B4437] hover:bg-[#07352B] active:scale-[0.98] text-[#FFFFFF] font-sans text-[14px] sm:text-[15px] font-semibold tracking-[0.02em] shadow-xs hover:shadow-md transition-all cursor-pointer"
             >
               <span className="sm:hidden">Small denominations</span>

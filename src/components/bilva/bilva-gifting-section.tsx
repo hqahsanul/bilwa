@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Flame, Mountain, HandHeart, Briefcase } from "lucide-react";
 
+import { CORPORATE_GIFTING_PATH, GIFTING_PATH } from "@/lib/bilva-collection-routes";
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +20,13 @@ interface OccasionItem {
   ctaHref: string;
   ctaLabel: string;
   icon: ReactNode;
+}
+
+/** Homepage occasion CTAs → gifting catalogue filtered by category (corporate has its own page). */
+function occasionCatalogueHref(id: OccasionId): string {
+  if (id === "corporate") return CORPORATE_GIFTING_PATH;
+  const occasionParam = id === "weddings" ? "wedding" : id;
+  return `${GIFTING_PATH}?occasion=${occasionParam}#collection`;
 }
 
 function WeddingRingsIcon({ className }: { className?: string }) {
@@ -44,7 +52,7 @@ const OCCASIONS: OccasionItem[] = [
     imageSrc: "/images/bilva/gifting-hero.png",
     imageAlt: "Bilwa luxury wedding gift set with gold and silver coins in presentation box",
     description: "Explore meaningful keepsakes and gifts for a new beginning.",
-    ctaHref: "#gifting-weddings",
+    ctaHref: occasionCatalogueHref("weddings"),
     ctaLabel: "View wedding gifts",
     icon: <WeddingRingsIcon className="h-5 w-5 sm:h-[22px] sm:w-[22px]" />,
   },
@@ -54,7 +62,7 @@ const OCCASIONS: OccasionItem[] = [
     imageSrc: "/images/bilva/gifting-hero-alt-1.png",
     imageAlt: "Bilwa festive gifting with precious coins and ceremonial presentation",
     description: "Celebrate traditions with coins and gifts made for the season.",
-    ctaHref: "#gifting-festivals",
+    ctaHref: occasionCatalogueHref("festivals"),
     ctaLabel: "View festival gifts",
     icon: <Flame className="h-5 w-5 sm:h-[22px] sm:w-[22px]" strokeWidth={1.75} />,
   },
@@ -64,7 +72,7 @@ const OCCASIONS: OccasionItem[] = [
     imageSrc: "/images/bilva/gifting-hero-alt-2.png",
     imageAlt: "Bilwa milestone gifting — gold keepsakes for life’s achievements",
     description: "Mark achievements with pieces worth keeping for years to come.",
-    ctaHref: "#gifting-milestones",
+    ctaHref: occasionCatalogueHref("milestones"),
     ctaLabel: "View milestone gifts",
     icon: <Mountain className="h-5 w-5 sm:h-[22px] sm:w-[22px]" strokeWidth={1.75} />,
   },
@@ -74,7 +82,7 @@ const OCCASIONS: OccasionItem[] = [
     imageSrc: "/images/bilva/gifting-hero-alt-3.png",
     imageAlt: "Bilwa blessing and devotional gifting with sacred keepsakes",
     description: "Offer blessings with thoughtfully chosen precious pieces.",
-    ctaHref: "#gifting-blessings",
+    ctaHref: occasionCatalogueHref("blessings"),
     ctaLabel: "View blessing gifts",
     icon: <HandHeart className="h-5 w-5 sm:h-[22px] sm:w-[22px]" strokeWidth={1.75} />,
   },
@@ -84,7 +92,7 @@ const OCCASIONS: OccasionItem[] = [
     imageSrc: "/images/bilva/gifting-hero.png",
     imageAlt: "Bilwa corporate gifting sets with engraved coins and premium packaging",
     description: "Elevate professional relationships with refined presentation sets.",
-    ctaHref: "#gifting-corporate",
+    ctaHref: occasionCatalogueHref("corporate"),
     ctaLabel: "View corporate gifts",
     icon: <Briefcase className="h-5 w-5 sm:h-[22px] sm:w-[22px]" strokeWidth={1.75} />,
   },
@@ -144,7 +152,7 @@ export function BilvaGiftingSection() {
             </p>
           </div>
           <Link
-            href="#all-gifting"
+            href={GIFTING_PATH}
             className="shrink-0 inline-flex items-center gap-1.5 text-[14px] sm:text-[15px] font-serif font-medium text-[#0A2D23] hover:text-[#A67C44] border-b border-[#C5A059] hover:border-[#A67C44] pb-0.5 transition-colors group"
           >
             <span>Explore all gifting</span>
@@ -176,11 +184,10 @@ export function BilvaGiftingSection() {
                   Beautifully presented. Thoughtfully chosen.
                 </p>
                 <Link
-                  href={active.ctaHref}
-                  className="mt-5 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[3px] bg-[#064E3B] hover:bg-[#033629] text-white text-[13.5px] font-sans font-medium tracking-[0.02em] transition-colors"
+                  href={GIFTING_PATH}
+                  className="mt-5 inline-flex items-center justify-center px-6 py-3 rounded-[3px] bg-[#064E3B] hover:bg-[#033629] text-white text-[13.5px] font-sans font-medium tracking-[0.02em] transition-colors"
                 >
-                  <span>Explore gifting</span>
-                  <span className="text-[15px] leading-none">→</span>
+                  Explore gifting
                 </Link>
               </div>
             </div>
@@ -243,12 +250,9 @@ export function BilvaGiftingSection() {
               </p>
               <Link
                 href={active.ctaHref}
-                className="shrink-0 inline-flex items-center gap-1.5 text-[14px] sm:text-[15px] font-serif font-medium text-[#0A2D23] hover:text-[#A67C44] border-b border-[#C5A059] hover:border-[#A67C44] pb-0.5 transition-colors group"
+                className="shrink-0 inline-flex items-center text-[14px] sm:text-[15px] font-serif font-medium text-[#0A2D23] hover:text-[#A67C44] border-b border-[#C5A059] hover:border-[#A67C44] pb-0.5 transition-colors"
               >
-                <span>{active.ctaLabel}</span>
-                <span className="text-[15px] leading-none transition-transform group-hover:translate-x-0.5">
-                  →
-                </span>
+                {active.ctaLabel}
               </Link>
             </div>
           </div>

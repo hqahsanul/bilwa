@@ -8,35 +8,20 @@ import { BilvaCorporateDocumentation } from "@/components/bilva/corporate/bilva-
 import { BilvaCorporateReviews } from "@/components/bilva/corporate/bilva-corporate-reviews";
 import { BilvaCorporateCollections } from "@/components/bilva/corporate/bilva-corporate-collections";
 import { BilvaCorporateFaq } from "@/components/bilva/corporate/bilva-corporate-faq";
-import { CORPORATE_ENQUIRY_PATH } from "@/lib/bilva-collection-routes";
-import { useRouter } from "next/navigation";
 
 export default function CorporateGiftingSignaturePage() {
-  const router = useRouter();
-
-  const goToEnquiry = (params?: Record<string, string>) => {
-    const query = params ? `?${new URLSearchParams(params).toString()}` : "";
-    router.push(`${CORPORATE_ENQUIRY_PATH}${query}`);
+  const scrollToEnquiry = (_setName?: string) => {
+    document.getElementById("enquiry")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
     <main className="bilva-page">
       <BilvaNavbar />
       <BilvaCorporateHero />
-      <BilvaCorporateConfigurator
-        onRequestQuote={(config) =>
-          goToEnquiry({
-            quantity: config.quantity,
-            finish: config.finish,
-            personalization: config.personalization,
-            region: config.region,
-          })
-        }
-        onSpeakSpecialist={() => goToEnquiry()}
-      />
+      <BilvaCorporateConfigurator embedEnquiry />
       <BilvaCorporateDocumentation />
       <BilvaCorporateReviews />
-      <BilvaCorporateCollections onSelectSet={(setName) => goToEnquiry({ set: setName })} />
+      <BilvaCorporateCollections onSelectSet={scrollToEnquiry} />
       <BilvaCorporateFaq />
       <BilvaFooter showPreFooterCta={false} />
     </main>

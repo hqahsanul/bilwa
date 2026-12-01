@@ -133,13 +133,21 @@ export function BilvaHero() {
         })}
       </div>
 
-      {/* 2. VERTICAL 'SIGNATURE SERIES' BADGE (Pinned to top-right of column) */}
-      <div className="absolute top-5 sm:top-10 right-3 sm:right-8 lg:right-12 z-30 flex flex-col items-center select-none pointer-events-none">
-        <span className="w-[1px] h-5 sm:h-6 bg-[#B6914C] mb-1.5 sm:mb-2 opacity-90" />
-        <span className="text-[9px] sm:text-[11px] font-sans font-semibold tracking-[0.2em] sm:tracking-[0.28em] text-[#B6914C] uppercase [writing-mode:vertical-rl] drop-shadow-xs">
-          {currentSlide.seriesTag}
-        </span>
-      </div>
+      {/* 2. Vertical series label — dynamic text overlay (admin `seriesTag`), not baked into image */}
+      {currentSlide.seriesTag.trim() ? (
+        <div
+          className="pointer-events-none absolute right-3 top-[18%] z-30 flex select-none flex-col items-center sm:right-6 sm:top-[16%] lg:right-10 xl:right-12"
+          aria-label={currentSlide.seriesTag}
+        >
+          <span
+            className="mb-2 h-5 w-px shrink-0 bg-[#C9A96A] opacity-95 sm:mb-2.5 sm:h-6"
+            aria-hidden
+          />
+          <span className="font-sans text-[9px] font-semibold uppercase tracking-[0.28em] text-[#C9A96A] [writing-mode:vertical-rl] [text-orientation:mixed] drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)] sm:text-[11px] sm:tracking-[0.32em]">
+            {currentSlide.seriesTag}
+          </span>
+        </div>
+      ) : null}
 
       {/* 3. MAIN EDITORIAL CONTENT (Left Column) */}
       <div className="relative w-full px-4 sm:px-8 lg:px-12 z-10">

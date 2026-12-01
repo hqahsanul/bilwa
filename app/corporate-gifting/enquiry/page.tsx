@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
-import CorporateEnquiryRoute from "@/routes/corporate-enquiry";
+import { redirect } from "next/navigation";
+import { CORPORATE_SIGNATURE_PATH } from "@/lib/bilva-collection-routes";
 
-export const metadata: Metadata = {
-  title: "Corporate Gifting Enquiry | Sri Bilva Jewels",
-  description:
-    "Submit a corporate gifting enquiry to Sri Bilwa Jewels for tailored proposals, custom coins, and bulk fulfilment.",
-};
-
-export default CorporateEnquiryRoute;
+/** Legacy URL — enquiry form now lives on the signature page. */
+export default function CorporateEnquiryRedirectPage() {
+  redirect(CORPORATE_SIGNATURE_PATH);
+}

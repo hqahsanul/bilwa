@@ -58,6 +58,7 @@ export const GIFTING_FILTER_GROUPS: readonly GiftingListFilterGroup[] = [
       { id: "wedding", label: "Wedding" },
       { id: "festivals", label: "Festivals" },
       { id: "milestones", label: "Milestones" },
+      { id: "blessings", label: "Blessings" },
       { id: "client", label: "Client gifting" },
       { id: "corporate", label: "Corporate" },
     ],
@@ -242,7 +243,7 @@ export const GIFTING_LIST_DATA = {
       href: GIFTING_SIGNATURE_PATH,
       quoteHref,
       facets: {
-        occasion: ["Festivals", "Birthday", "Wedding"],
+        occasion: ["Festivals", "Birthday", "Wedding", "Blessings"],
         recipient: ["Family", "Friends", "Colleagues"],
         budget: ["Under ₹10,000", "₹10,000–₹20,000"],
         type: ["Gift set", "Mixed metals", "Gold coin", "Silver coin"],

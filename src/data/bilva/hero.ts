@@ -13,6 +13,7 @@ export type BilvaHeroSlide = {
   upNextTitle: string;
   imageSrc: string;
   imageAlt: string;
+  /** Vertical gold label on the hero image (admin-managed; empty hides the overlay). */
   seriesTag: string;
 };
 
@@ -50,7 +51,7 @@ export const HERO_SLIDES: readonly BilvaHeroSlide[] = [
     upNextTitle: "Gifts with meaning",
     imageSrc: "/images/bilva/hero-slide-1-master-2x.webp",
     imageAlt: "Bilwa Art of Silver Collection",
-    seriesTag: "SIGNATURE SERIES",
+    seriesTag: "SILVER EDIT",
   },
   {
     id: "joy-of-giving",
@@ -67,6 +68,6 @@ export const HERO_SLIDES: readonly BilvaHeroSlide[] = [
     upNextTitle: "Signature collection",
     imageSrc: "/images/bilva/hero-slide-1-master-2x.webp",
     imageAlt: "Bilwa Curated Gifting Sets",
-    seriesTag: "SIGNATURE SERIES",
+    seriesTag: "GIFTING COLLECTION",
   },
 ];

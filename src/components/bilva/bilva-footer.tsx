@@ -65,10 +65,9 @@ export function BilvaFooter({
                 {/* Primary Emerald Button */}
                 <Link
                   href={FOOTER_PRE_CTA.primary.href}
-                  className="inline-flex items-center justify-center gap-2 bg-[#025342] hover:bg-[#014134] active:scale-[0.98] text-[#FFFFFF] px-7 py-3.5 rounded-[3px] font-sans font-medium text-[14px] tracking-[0.02em] transition-all shadow-xs hover:shadow-md cursor-pointer w-full sm:w-auto"
+                  className="inline-flex items-center justify-center bg-[#025342] hover:bg-[#014134] active:scale-[0.98] text-[#FFFFFF] px-7 py-3.5 rounded-[3px] font-sans font-medium text-[14px] tracking-[0.02em] transition-all shadow-xs hover:shadow-md cursor-pointer w-full sm:w-auto"
                 >
-                  <span>{FOOTER_PRE_CTA.primary.label}</span>
-                  <span className="text-[16px] leading-none">→</span>
+                  {FOOTER_PRE_CTA.primary.label}
                 </Link>
 
                 {/* Secondary Underlined Link */}
@@ -303,13 +302,8 @@ export function BilvaFooter({
               © 2026 Bilwa. All rights reserved.
             </p>
 
-            {/* Center: Locale / Currency */}
-            <p className="order-2 md:order-2 text-center text-[#B8D3C8]">
-              India • English • INR
-            </p>
-
             {/* Right: Social Icons + Payment Note */}
-            <div className="order-3 md:order-3 flex items-center gap-3 justify-center md:justify-end">
+            <div className="order-2 md:order-2 flex items-center gap-3 justify-center md:justify-end">
               {/* Instagram */}
               <a
                 href="https://instagram.com"

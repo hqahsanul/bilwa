@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronUp, Heart, Star, X } from "lucide-react";
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
+import { useBilvaWishlist } from "@/lib/bilva-wishlist-store";
 import {
   CORPORATE_LIST_DATA,
   type CorporateFilterKey,
@@ -99,7 +100,7 @@ export function BilvaCorporateListPage() {
     actions,
   } = CORPORATE_LIST_DATA;
 
-  const [saved, setSaved] = useState<Record<string, boolean>>({});
+  const { has: isWishlisted, toggle: toggleWishlistItem } = useBilvaWishlist();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [selectedFilters, setSelectedFilters] = useState<SelectedFilters>({});
   const [sortId, setSortId] = useState<CorporateSortOption["id"]>("featured");
@@ -157,10 +158,6 @@ export function BilvaCorporateListPage() {
       window.removeEventListener("keydown", onKeyDown);
     };
   }, []);
-
-  const toggleSave = (id: string) => {
-    setSaved((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
 
   const toggleFilterOption = (key: CorporateFilterKey, label: string) => {
     setSelectedFilters((prev) => {
@@ -468,7 +465,7 @@ export function BilvaCorporateListPage() {
               <p className={styles["emptyResults"]}>{discover.emptyResults}</p>
             ) : null}
             {filteredProducts.map((product) => {
-              const isSaved = Boolean(saved[product.id]);
+              const isSaved = isWishlisted(product.id);
               return (
                 <article key={product.id} className={styles["card"]}>
                   <div className={styles["cardMedia"]}>
@@ -485,7 +482,17 @@ export function BilvaCorporateListPage() {
                       className={styles["wishBtn"]}
                       aria-pressed={isSaved}
                       aria-label={`${isSaved ? "Remove from" : "Add to"} wishlist: ${product.title}`}
-                      onClick={() => toggleSave(product.id)}
+                      onClick={() =>
+                        toggleWishlistItem({
+                          id: product.id,
+                          title: product.title,
+                          subtitle: product.subtitle,
+                          href: product.href,
+                          image: product.imageSrc,
+                          alt: product.imageAlt,
+                          price: product.price,
+                        })
+                      }
                     >
                       <Heart
                         size={18}

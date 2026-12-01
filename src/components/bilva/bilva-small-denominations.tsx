@@ -65,10 +65,9 @@ export function BilvaSmallDenominations() {
               </div>
               <Link
                 href={`#catalog-${selectedWeight.replace(/\s+/g, "")}-${selectedMetal}`}
-                className="inline-flex items-center gap-1 text-[12px] font-sans font-medium text-[#0A2D23] hover:text-[#A67C44] underline underline-offset-4"
+                className="inline-flex items-center text-[12px] font-sans font-medium text-[#0A2D23] hover:text-[#A67C44] underline underline-offset-4"
               >
-                <span>View pieces</span>
-                <span className="text-[13px] leading-none">→</span>
+                View pieces
               </Link>
             </div>
           </div>
@@ -175,10 +174,9 @@ export function BilvaSmallDenominations() {
                 {/* Row 3: Action Button */}
                 <Link
                   href={`#catalog-${selectedWeight.replace(/\s+/g, "")}-${selectedMetal}`}
-                  className="w-full py-3 px-4 rounded-[6px] bg-[#064E3B] hover:bg-[#033629] text-white font-sans font-medium text-[14px] tracking-[0.02em] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs active:scale-[0.99]"
+                  className="w-full py-3 px-4 rounded-[6px] bg-[#064E3B] hover:bg-[#033629] text-white font-sans font-medium text-[14px] tracking-[0.02em] transition-all flex items-center justify-center cursor-pointer shadow-xs active:scale-[0.99]"
                 >
-                  <span>Explore small coins</span>
-                  <span className="text-[16px] leading-none">→</span>
+                  Explore small coins
                 </Link>
 
                 {/* Disclaimer */}
@@ -215,12 +213,9 @@ export function BilvaSmallDenominations() {
             {/* View pieces link */}
             <Link
               href={`#view-piece-${selectedWeight.replace(/\s+/g, "")}-${selectedMetal}`}
-              className="inline-flex items-center gap-1.5 text-[13px] font-sans font-medium text-[#0A2D23] hover:text-[#A67C44] underline underline-offset-4 transition-colors group cursor-pointer"
+              className="inline-flex items-center text-[13px] font-sans font-medium text-[#0A2D23] hover:text-[#A67C44] underline underline-offset-4 transition-colors cursor-pointer"
             >
-              <span>View pieces</span>
-              <span className="text-[14px] leading-none transition-transform group-hover:translate-x-1">
-                →
-              </span>
+              View pieces
             </Link>
           </div>
         </div>
@@ -228,7 +223,7 @@ export function BilvaSmallDenominations() {
         {/* =================================================================== */}
         {/* BOTTOM SLOGAN: "Small in size. Lasting in meaning."                  */}
         {/* =================================================================== */}
-        <p className="font-serif italic text-[17px] sm:text-[19px] text-[#0A2D23] tracking-wide text-center mt-5 sm:mt-6 pb-1">
+        <p className="select-text font-serif italic text-[17px] sm:text-[19px] text-[#0A2D23] tracking-wide text-center mt-5 sm:mt-6 pb-1">
           Small in size. Lasting in meaning.
         </p>
       </div>

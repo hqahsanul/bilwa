@@ -23,6 +23,8 @@ const BILVA_ROUTE_GROUPS: ReadonlyArray<RouteGroup> = [
   {
     group: "Collections & Products",
     routes: [
+      { label: "Best Sellers", href: "/best-sellers" },
+      { label: "Signature Collection", href: "/signature-collection" },
       { label: "Gold Coins & Bars", href: "/gold-silver/gold-coins-and-bars" },
       { label: "Lakshmi Gold Coin", href: "/gold-silver/lakshmi-gold-coin" },
       { label: "Silver Coins & Bars", href: "/gold-silver/silver-coins-and-bars" },
@@ -59,9 +61,9 @@ const BILVA_ROUTE_GROUPS: ReadonlyArray<RouteGroup> = [
     routes: [
       { label: "Corporate Gifting", href: "/corporate-gifting" },
       { label: "Corporate Gifting — Signature", href: "/corporate-gifting/signature" },
-      { label: "Corporate Gifting — Enquiry", href: "/corporate-gifting/enquiry" },
       { label: "Corporate Gifting — Enquiry Submitted", href: "/corporate-gifting/enquiry-submitted" },
       { label: "Contact", href: "/contact" },
+      { label: "FAQs", href: "/faq" },
     ],
   },
   {

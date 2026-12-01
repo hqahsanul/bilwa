@@ -1,12 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, Box, ChevronDown, Gift, Headphones, Info, Lock, Minus, Plus, Tag, Truck, X } from "lucide-react";
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
-import { BAG_ALSO, BAG_EXTRAS, BAG_LINES, BAG_OFFERS, BAG_PAGE, type BagLine } from "@/data/bilva/bag";
+import { BAG_ALSO, BAG_EXTRAS, BAG_OFFERS, BAG_PAGE, type BagLine } from "@/data/bilva/bag";
+import {
+  useBilvaBag,
+  type BilvaBagEntry,
+} from "@/lib/bilva-bag-store";
 import {
   BilvaBagAttentionCard,
   BilvaEmptyBagState,
@@ -17,16 +21,42 @@ function formatInr(value: number) {
   return `₹${value.toLocaleString("en-IN")}`;
 }
 
+function toBagLine(entry: BilvaBagEntry): BagLine {
+  return {
+    id: entry.id,
+    title: entry.title,
+    meta: entry.subtitle,
+    packaging: "Classic case",
+    packagingKind: "case",
+    unitPrice: entry.unitPrice,
+    quantity: entry.quantity,
+    href: entry.href,
+    imageSrc: entry.image,
+    imageAlt: entry.alt,
+  };
+}
+
 export function BilvaBagPage() {
   const searchParams = useSearchParams();
   const attentionFromUrl = searchParams.get("attention") === "1";
+  const {
+    items: bagItems,
+    ready,
+    remove: removeFromBag,
+    setQuantity: setBagQuantity,
+  } = useBilvaBag();
 
-  const [lines, setLines] = useState<BagLine[]>(BAG_LINES);
+  const [lines, setLines] = useState<BagLine[]>([]);
   const [code, setCode] = useState("");
   const [codeNote, setCodeNote] = useState("");
   const [offersOpen, setOffersOpen] = useState(true);
   const [demoAttention, setDemoAttention] = useState(false);
   const [attentionDismissed, setAttentionDismissed] = useState(false);
+
+  useEffect(() => {
+    if (!ready) return;
+    setLines(bagItems.map(toBagLine));
+  }, [ready, bagItems]);
 
   const showAttention =
     !attentionDismissed && (attentionFromUrl || demoAttention) && lines.length > 0;
@@ -35,7 +65,7 @@ export function BilvaBagPage() {
   const itemsTotal = useMemo(() => lines.reduce((sum, line) => sum + line.unitPrice * line.quantity, 0), [lines]);
 
   function setQuantity(id: string, next: number) {
-    setLines((current) => current.map((line) => (line.id === id ? { ...line, quantity: Math.max(1, next) } : line)));
+    setBagQuantity(id, Math.max(1, next));
   }
 
   return (
@@ -114,7 +144,7 @@ export function BilvaBagPage() {
                     <button
                       type="button"
                       aria-label={`Remove ${line.title}`}
-                      onClick={() => setLines((current) => current.filter((item) => item.id !== line.id))}
+                      onClick={() => removeFromBag(line.id)}
                       className="flex h-8 w-8 cursor-pointer items-center justify-center text-[#8A8478]"
                     >
                       <X size={16} />
