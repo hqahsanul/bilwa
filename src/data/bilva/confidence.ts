@@ -33,18 +33,20 @@ export const CONFIDENCE_DETAILS: readonly ConfidenceDetail[] = [
   },
 ];
 
-/** Placeholder copy until verified customer quotes are approved. */
+/** Customer stories copy from Sri Bilwa-eComm brand pack. */
 export const CONFIDENCE_REVIEWS: readonly ConfidenceReview[] = [
   {
-    quote: "Sample review text. Replace with verified offline customer feedback.",
-    who: "Offline customer · Name pending approval",
+    quote:
+      "The piece felt exactly as promised — elegant, genuine and beautifully presented.",
+    who: "Ananya R. · Collector",
   },
   {
-    quote: "Sample review text. Replace with verified offline customer feedback.",
-    who: "Offline customer · Name pending approval",
+    quote:
+      "Pricing was clear, and the experience felt dependable from enquiry to delivery.",
+    who: "Karthik M. · Family Purchase",
   },
   {
-    quote: "Sample review text. Replace with verified offline customer feedback.",
-    who: "Offline customer · Name pending approval",
+    quote: "A meaningful gift, presented with care and backed by trust.",
+    who: "Meera S. · Gift Buyer",
   },
 ];

@@ -10,8 +10,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Sri Bilva Jewels" }],
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: "/images/bilva/emblem.png",
-    apple: "/images/bilva/emblem.png",
+    icon: [{ url: "/assets/logo/sri-bilwa-favicon.svg", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg",
+    apple: "/assets/logo/sri-bilwa-favicon.svg",
   },
 };
 

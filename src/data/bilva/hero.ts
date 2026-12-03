@@ -17,7 +17,7 @@ export type BilvaHeroSlide = {
   seriesTag: string;
 };
 
-/** Homepage hero carousel — illustrative until CMS/API is wired. */
+/** Homepage hero carousel — brand photography from Sri Bilwa-eComm. */
 export const HERO_SLIDES: readonly BilvaHeroSlide[] = [
   {
     id: "signature-collection",
@@ -32,8 +32,8 @@ export const HERO_SLIDES: readonly BilvaHeroSlide[] = [
     secondaryCtaText: "Our heritage",
     secondaryCtaHref: "/#legacy-trust",
     upNextTitle: "The art of silver",
-    imageSrc: "/images/bilva/hero-slide-1-master-2x.webp",
-    imageAlt: "Bilwa Signature Collection - 24K Gold Coin in Green Velvet Presentation Box",
+    imageSrc: "/images/bilva/brand/hero-gold-bars.png",
+    imageAlt: "Sri Bilwa 999 fine gold bars in a velvet presentation case",
     seriesTag: "SIGNATURE SERIES",
   },
   {
@@ -42,15 +42,15 @@ export const HERO_SLIDES: readonly BilvaHeroSlide[] = [
     eyebrow: "THE ART OF SILVER",
     headlineLine1: "Purity sculpted in",
     headlineLine2: "divine silver.",
-    descriptionLine1: "Master-crafted 999 pure silver coins,",
+    descriptionLine1: "Master-crafted 999 pure silver pieces,",
     descriptionLine2: "idols and keepsakes for timeless blessings.",
     primaryCtaText: "Explore Silver",
     primaryCtaHref: "/gold-silver/silver-coins-and-bars",
     secondaryCtaText: "Our heritage",
     secondaryCtaHref: "/#legacy-trust",
     upNextTitle: "Gifts with meaning",
-    imageSrc: "/images/bilva/hero-slide-1-master-2x.webp",
-    imageAlt: "Bilwa Art of Silver Collection",
+    imageSrc: "/images/bilva/brand/hero-silver-bars.png",
+    imageAlt: "Sri Bilwa silver bars nestled in a forest-green presentation case",
     seriesTag: "SILVER EDIT",
   },
   {
@@ -59,15 +59,15 @@ export const HERO_SLIDES: readonly BilvaHeroSlide[] = [
     eyebrow: "THE JOY OF GIVING",
     headlineLine1: "A precious gift that",
     headlineLine2: "holds its meaning.",
-    descriptionLine1: "Thoughtfully boxed coins and divine treasures,",
+    descriptionLine1: "Thoughtfully boxed coins, bars and rudraksh,",
     descriptionLine2: "crafted for life's celebrated milestones.",
     primaryCtaText: "Explore Gifting",
-    primaryCtaHref: "/make-it-personal",
+    primaryCtaHref: "/gifting",
     secondaryCtaText: "Our heritage",
     secondaryCtaHref: "/#legacy-trust",
     upNextTitle: "Signature collection",
-    imageSrc: "/images/bilva/hero-slide-1-master-2x.webp",
-    imageAlt: "Bilwa Curated Gifting Sets",
+    imageSrc: "/images/bilva/brand/hero-rudraksh-gift.png",
+    imageAlt: "Sri Bilwa gift set with gold bar and rudraksha bracelet",
     seriesTag: "GIFTING COLLECTION",
   },
 ];

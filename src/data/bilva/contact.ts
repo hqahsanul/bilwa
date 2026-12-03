@@ -15,7 +15,7 @@ export const CONTACT_DATA = {
   hero: {
     heading: "We’re here for the details.",
     subtitle: "Product guidance, documentation, gifting and order help.",
-    imageSrc: "/images/bilva/confidence-details.png",
+    imageSrc: "/images/bilva/brand/category-gold-silver.png",
     imageAlt: "Sri Bilwa Jewels detail craftsmanship",
   },
 

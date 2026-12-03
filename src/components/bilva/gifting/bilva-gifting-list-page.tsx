@@ -11,11 +11,16 @@ import {
   GIFTING_FILTER_GROUPS,
   GIFTING_LIST_DATA,
   type GiftingFilterKey,
+  type GiftingListFilterGroup,
   type GiftingSortOption,
 } from "@/data/bilva/gifting-list";
+import {
+  fetchCatalogFilters,
+  toListFilterGroups,
+} from "@/lib/bilva-catalog-filters";
 import styles from "./bilva-gifting-list-page.module.css";
 
-type SelectedFilters = Partial<Record<GiftingFilterKey, string[]>>;
+type SelectedFilters = Partial<Record<string, string[]>>;
 
 function occasionLabelFromParam(raw: string | null): string | null {
   if (!raw) return null;
@@ -202,7 +207,21 @@ export function BilvaGiftingListPage() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [selectedFilters, setSelectedFilters] = useState<SelectedFilters>({});
   const [sortId, setSortId] = useState<GiftingSortOption["id"]>("featured");
+  const [filterGroups, setFilterGroups] = useState<readonly GiftingListFilterGroup[]>(
+    GIFTING_FILTER_GROUPS,
+  );
   const filterBarRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetchCatalogFilters("gifting").then((live) => {
+      if (cancelled || !live?.length) return;
+      setFilterGroups(toListFilterGroups(live) as GiftingListFilterGroup[]);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const occasionLabel = occasionLabelFromParam(searchParams.get("occasion"));
@@ -213,21 +232,22 @@ export function BilvaGiftingListPage() {
   const totalCount = products.length;
 
   const activeChips = useMemo(() => {
-    const chips: { key: GiftingFilterKey; label: string }[] = [];
-    for (const group of discover.filters) {
+    const chips: { key: string; label: string }[] = [];
+    for (const group of filterGroups) {
       for (const label of selectedFilters[group.id] ?? []) {
         chips.push({ key: group.id, label });
       }
     }
     return chips;
-  }, [discover.filters, selectedFilters]);
+  }, [filterGroups, selectedFilters]);
 
   const filteredProducts = useMemo(() => {
     const next = products.filter((product) =>
-      discover.filters.every((group) => {
+      filterGroups.every((group) => {
         const selected = selectedFilters[group.id] ?? [];
         if (selected.length === 0) return true;
-        return selected.some((label) => product.facets[group.id].includes(label));
+        const facetValues = product.facets[group.id as GiftingFilterKey] ?? [];
+        return selected.some((label) => facetValues.includes(label));
       }),
     );
 
@@ -240,7 +260,7 @@ export function BilvaGiftingListPage() {
       sorted.sort((a, b) => a.title.localeCompare(b.title));
     }
     return sorted;
-  }, [discover.filters, products, selectedFilters, sortId]);
+  }, [filterGroups, products, selectedFilters, sortId]);
 
   const showingLabel = `Showing ${filteredProducts.length} of ${totalCount} pieces`;
   const currentSortLabel =
@@ -263,7 +283,7 @@ export function BilvaGiftingListPage() {
     };
   }, []);
 
-  const toggleFilterOption = (key: GiftingFilterKey, label: string) => {
+  const toggleFilterOption = (key: string, label: string) => {
     setSelectedFilters((prev) => {
       const current = prev[key] ?? [];
       const next = current.includes(label)
@@ -279,7 +299,7 @@ export function BilvaGiftingListPage() {
     setOpenMenu(null);
   };
 
-  const removeChip = (key: GiftingFilterKey, label: string) => {
+  const removeChip = (key: string, label: string) => {
     setSelectedFilters((prev) => ({
       ...prev,
       [key]: (prev[key] ?? []).filter((item) => item !== label),
@@ -411,10 +431,10 @@ export function BilvaGiftingListPage() {
             aria-label="Collection filters"
           >
             <div className={styles["filterGroup"]}>
-              {discover.filters.map((filter, index) => {
+              {filterGroups.map((filter, index) => {
                 const isOpen = openMenu === filter.id;
                 const selectedCount = selectedFilters[filter.id]?.length ?? 0;
-                const alignEnd = index >= discover.filters.length - 2;
+                const alignEnd = index >= filterGroups.length - 2;
 
                 return (
                   <div key={filter.id} className={styles["filterItem"]}>

@@ -33,7 +33,7 @@ export type CorporateListFilterOption = {
 };
 
 export type CorporateListFilterGroup = {
-  id: CorporateFilterKey;
+  id: CorporateFilterKey | string;
   label: string;
   options: readonly CorporateListFilterOption[];
 };
@@ -137,7 +137,7 @@ export const CORPORATE_LIST_DATA = {
       "Considered presentation",
       "Heritage of trust",
     ] as const,
-    imageSrc: "/images/bilva/corporate/hero.png",
+    imageSrc: "/images/bilva/brand/hero-gold-bars.png",
     imageAlt:
       "Bilwa corporate gift boxes with silver and gold coin set on stone against cream silk",
   },
@@ -399,7 +399,7 @@ export const CORPORATE_LIST_DATA = {
     secondary: "Explore gifting options",
     secondaryHref: "#collection",
     note: "Bulk pricing and customisation confirmed by enquiry.",
-    imageSrc: "/images/bilva/collection-corporate-gifting-raw.webp",
+    imageSrc: "/images/bilva/brand/hero-gold-bars.png",
     imageAlt: "Bilwa gift box with gold ribbon, gold coin and silver bar presentation",
   },
 

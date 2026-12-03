@@ -99,8 +99,8 @@ export function BilvaConfidenceSection() {
         <div className={styles['feat']}>
           <div className={styles['photo']}>
             <Image
-              src="/images/bilva/confidence-details.png"
-              alt="Gloved hand holding a Bilwa gold coin beside a purity certificate"
+              src="/images/bilva/brand/category-gold-silver.png"
+              alt="Sri Bilwa gold coin and silver bar — purity you can see"
               fill
               className="block object-cover"
               sizes="(max-width: 820px) 100vw, 807px"

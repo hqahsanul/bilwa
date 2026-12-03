@@ -20,9 +20,10 @@ import {
   type DiscoverFilterGroup,
   type DiscoverProduct,
 } from "@/data/bilva/search-discover";
+import { fetchCatalogFilters } from "@/lib/bilva-catalog-filters";
 import styles from "./bilva-search-discover-page.module.css";
 
-type FilterKey = DiscoverFilterGroup["key"];
+type FilterKey = string;
 type SortKey = (typeof SEARCH_DISCOVER_DATA.sortOptions)[number]["value"];
 
 function matchesFilter(
@@ -45,6 +46,8 @@ function matchesFilter(
       const band = DISCOVER_PRICE_BANDS.find((b) => b.label === value);
       return band ? product.price >= band.min && product.price < band.max : true;
     }
+    default:
+      return true;
   }
 }
 
@@ -56,7 +59,7 @@ export function BilvaSearchDiscoverPage() {
     heroImageAlt,
     suggestionsLabel,
     suggestions,
-    filters,
+    filters: staticFilters,
     sortOptions,
     products,
     scrollLabel,
@@ -72,19 +75,39 @@ export function BilvaSearchDiscoverPage() {
   const sentinelRef = useRef<HTMLDivElement>(null);
 
   const [query, setQuery] = useState(defaultQuery);
+  const [filters, setFilters] = useState<DiscoverFilterGroup[]>(staticFilters);
   const [selectedFilters, setSelectedFilters] = useState<
     Record<FilterKey, string[]>
-  >({
-    metal: [],
-    purity: [],
-    weight: [],
-    occasion: [],
-    price: [],
-  });
+  >(() =>
+    Object.fromEntries(staticFilters.map((g) => [g.key, [] as string[]])),
+  );
   const [sortBy, setSortBy] = useState<SortKey>("featured");
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [shownCount, setShownCount] = useState(8);
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetchCatalogFilters("search").then((live) => {
+      if (cancelled || !live?.length) return;
+      const next: DiscoverFilterGroup[] = live.map((g) => ({
+        key: g.key as DiscoverFilterGroup["key"],
+        label: g.label,
+        options: g.options.map((o) => o.label),
+      }));
+      setFilters(next);
+      setSelectedFilters((prev) => {
+        const merged: Record<string, string[]> = {};
+        for (const group of next) {
+          merged[group.key] = prev[group.key] ?? [];
+        }
+        return merged;
+      });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     if (!openDropdown) return;
@@ -121,7 +144,7 @@ export function BilvaSearchDiscoverPage() {
       if (!tokens.every((t) => haystack.includes(t))) return false;
       if (parsedWeight !== null && item.grams !== parsedWeight) return false;
       return filters.every((group) => {
-        const chosen = selectedFilters[group.key];
+        const chosen = selectedFilters[group.key] ?? [];
         return (
           chosen.length === 0 ||
           chosen.some((val) => matchesFilter(item, group.key, val))
@@ -155,7 +178,7 @@ export function BilvaSearchDiscoverPage() {
 
   const toggleFilterOption = (key: FilterKey, value: string) => {
     setSelectedFilters((prev) => {
-      const current = prev[key];
+      const current = prev[key] ?? [];
       const next = current.includes(value)
         ? current.filter((v) => v !== value)
         : [...current, value];
@@ -171,13 +194,9 @@ export function BilvaSearchDiscoverPage() {
   };
 
   const handleClearAll = () => {
-    setSelectedFilters({
-      metal: [],
-      purity: [],
-      weight: [],
-      occasion: [],
-      price: [],
-    });
+    setSelectedFilters(
+      Object.fromEntries(filters.map((g) => [g.key, [] as string[]])),
+    );
     setSortBy("featured");
     setQuery(defaultQuery);
     setShownCount(8);
@@ -258,7 +277,7 @@ export function BilvaSearchDiscoverPage() {
         {/* Filter bar */}
         <div ref={fbarRef} className={styles["fbar"]}>
           {filters.map((group) => {
-            const count = selectedFilters[group.key].length;
+            const count = (selectedFilters[group.key] ?? []).length;
             const isOpen = openDropdown === group.key;
             return (
               <div key={group.key} className={styles["dd"]}>
@@ -290,7 +309,7 @@ export function BilvaSearchDiscoverPage() {
                   >
                     {group.options.map((option) => {
                       const selected =
-                        selectedFilters[group.key].includes(option);
+                        (selectedFilters[group.key] ?? []).includes(option);
                       return (
                         <li
                           key={option}

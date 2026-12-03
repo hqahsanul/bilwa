@@ -67,6 +67,6 @@ export const FOOTER_PRE_CTA = {
   subcopy: "Explore thoughtfully chosen precious pieces and meaningful gifts.",
   primary: { label: "Explore collections", href: GOLD_COINS_AND_BARS_PATH },
   secondary: { label: "Talk to us", href: CONTACT_PATH },
-  imageSrc: "/images/bilva/footer-cta-master.webp",
+  imageSrc: "/images/bilva/brand/hero-gold-bars.png",
   imageAlt: "Bilwa gold and silver presentation pieces",
 } as const;

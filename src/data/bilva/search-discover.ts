@@ -9,7 +9,7 @@ export interface DiscoverProduct {
 }
 
 export interface DiscoverFilterGroup {
-  key: "metal" | "purity" | "weight" | "occasion" | "price";
+  key: "metal" | "purity" | "weight" | "occasion" | "price" | string;
   label: string;
   options: string[];
 }

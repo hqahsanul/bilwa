@@ -9,7 +9,7 @@ export const MAKE_IT_PERSONAL_DATA = {
   heading: "Make it personal",
   subtitle:
     "Choose a beautiful presentation, add a heartfelt message, and make your gift uniquely theirs.",
-  heroImageSrc: "/images/bilva/gifting-hero.png",
+  heroImageSrc: "/images/bilva/brand/category-gifting.png",
   heroImageAlt: "Bilwa luxury gift presentation box",
 
   presentationTitle: "Presentation",

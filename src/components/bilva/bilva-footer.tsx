@@ -15,6 +15,7 @@ import {
   FOOTER_PRE_CTA,
   FOOTER_SHOP_LINKS,
 } from "@/data/bilva/footer";
+import { BilvaLogo } from "./bilva-logo";
 
 export function BilvaFooter({
   showPreFooterCta = true,
@@ -134,42 +135,10 @@ export function BilvaFooter({
               fullBleedEmerald ? "border-b border-[#C5A059]/50" : "border-b border-[#1A574C]",
             )}
           >
-            {/* Left: Brand Identity */}
-            <div className="flex items-center gap-4">
-              {/* 3 Golden Leaves Icon */}
-              <div className="relative w-11 h-11 shrink-0 drop-shadow-xs">
-                <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-                  {/* Bilwa 3 Golden Leaves */}
-                  <path
-                    d="M 22 4 C 18 10, 18 20, 22 25 C 26 20, 26 10, 22 4 Z"
-                    fill="#C5A059"
-                  />
-                  <path
-                    d="M 20 23 C 13 18, 5 21, 6 29 C 13 32, 19 28, 20 23 Z"
-                    fill="#C5A059"
-                  />
-                  <path
-                    d="M 24 23 C 31 18, 39 21, 38 29 C 31 32, 25 28, 24 23 Z"
-                    fill="#C5A059"
-                  />
-                  {/* Stem */}
-                  <path d="M 22 24 L 22 36" stroke="#C5A059" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
-              </div>
-
-              {/* Vertical Divider */}
-              <div className="w-[1px] h-10 bg-[#25685B] shrink-0" />
-
-              {/* Wordmark & Tagline */}
-              <div>
-                <h3 className="font-serif text-[24px] sm:text-[26px] tracking-[0.08em] text-white font-medium leading-none">
-                  BILWA
-                </h3>
-                <p className="font-sans text-[12px] sm:text-[13px] text-[#AEC7BD] tracking-[0.01em] mt-1">
-                  Precious pieces. Thoughtfully chosen.
-                </p>
-              </div>
-            </div>
+            {/* Left: Brand Identity — Standard Logo */}
+            <Link href="/" className="inline-flex shrink-0" aria-label="Sri Bilwa Jewels Home">
+              <BilvaLogo variant="footer" />
+            </Link>
 
             {/* Right: Newsletter Signup */}
             <div className="w-full lg:w-auto">

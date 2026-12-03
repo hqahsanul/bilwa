@@ -13,9 +13,9 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["shopping", "lifestyle", "luxury"],
     icons: [
       {
-        src: "/images/bilva/emblem.png",
+        src: "/assets/logo/sri-bilwa-favicon.svg",
         sizes: "any",
-        type: "image/png",
+        type: "image/svg+xml",
         purpose: "any",
       },
     ],

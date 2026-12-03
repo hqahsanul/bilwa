@@ -11,7 +11,7 @@ export const GIFTING_DETAIL_DATA: CorporateGiftingPageData = {
   hero: {
     headline: "Give something\ntimeless.",
     eyebrow: "THE BILWA\nGIFTING COLLECTION",
-    imageSrc: "/images/bilva/gifting-hero.png",
+    imageSrc: "/images/bilva/brand/category-gifting.png",
     imageAlt: "Bilwa premium gifting collection presentation with precious metal keepsakes",
   },
   signatureSection: {

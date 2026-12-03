@@ -141,12 +141,12 @@ function SilverAssuranceOrnament() {
 
 const SILVER_ASSURANCE_VISUALS = [
   {
-    src: "/images/bilva/confidence-details.png",
+    src: "/images/bilva/brand/category-gold-silver.png",
     alt: "Heritage craftsmanship",
     className: "object-cover object-[42%_58%]",
   },
   {
-    src: "/images/bilva/how-it-works-coin.png",
+    src: "/images/bilva/brand/gold-bar-front-back.jpeg",
     alt: "999 fine silver purity",
     className: "object-cover object-center",
   },

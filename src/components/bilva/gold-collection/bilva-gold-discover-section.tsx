@@ -9,6 +9,10 @@ import { ChevronDown, ChevronUp, Heart, X, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useBilvaBag } from "@/lib/bilva-bag-store";
+import {
+  fetchCatalogFilters,
+  type CatalogFilterSurface,
+} from "@/lib/bilva-catalog-filters";
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
 import { useBilvaToast } from "@/lib/bilva-toast";
 import { useBilvaWishlist } from "@/lib/bilva-wishlist-store";
@@ -725,12 +729,45 @@ export function BilvaMetalDiscoverSection({
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
   const [isSortOpen, setIsSortOpen] = useState(false);
   const [currentSort, setCurrentSort] = useState<string>(SORT_OPTIONS[0]);
+  const [filterGroups, setFilterGroups] = useState<FilterGroupConfig[]>(
+    currentPreset.filters,
+  );
 
   // Selected values per filter ID: Record<filterId, string[]>
   const [selectedFilters, setSelectedFilters] = useState<Record<string, string[]>>({});
 
   // Active filter chips (pill tags below the bar)
   const [activeChips, setActiveChips] = useState<string[]>(currentPreset.initialChips);
+
+  useEffect(() => {
+    setFilterGroups(currentPreset.filters);
+    setActiveChips(currentPreset.initialChips);
+    setSelectedFilters({});
+  }, [currentPreset]);
+
+  useEffect(() => {
+    const surface: CatalogFilterSurface | null =
+      presetKey === "coins-bars" || presetKey === "silver-coins-bars"
+        ? presetKey
+        : null;
+    if (!surface) return;
+    let cancelled = false;
+    void fetchCatalogFilters(surface).then((live) => {
+      if (cancelled || !live?.length) return;
+      setFilterGroups(
+        live.map((g) => ({
+          id: g.key,
+          label: g.label,
+          type: (g.type as FilterGroupConfig["type"]) || "checkbox",
+          note: g.note,
+          options: g.options.map((o) => ({ label: o.label })),
+        })),
+      );
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [presetKey]);
 
   const { has: isWishlisted, toggle: toggleWishlistItem } = useBilvaWishlist();
   const { add: addToBag, has: isInBag, remove: removeFromBag } = useBilvaBag();
@@ -770,7 +807,7 @@ export function BilvaMetalDiscoverSection({
     if (!weightFromUrl) return;
 
     const weightOptions =
-      currentPreset.filters.find((filter) => filter.id === "weight")?.options.map((o) => o.label) ??
+      filterGroups.find((filter) => filter.id === "weight")?.options.map((o) => o.label) ??
       [];
     const matchedWeight =
       weightOptions.find((label) => label === weightFromUrl) ??
@@ -784,7 +821,7 @@ export function BilvaMetalDiscoverSection({
         ? withoutWeight
         : [...withoutWeight, matchedWeight];
     });
-  }, [currentPreset.filters, searchParams]);
+  }, [filterGroups, searchParams]);
 
   // Close dropdown on click outside
   useEffect(() => {
@@ -819,7 +856,7 @@ export function BilvaMetalDiscoverSection({
     setActiveChips((prev) => {
       // Remove previous chips that belong to this filter group
       const otherGroupChips = prev.filter(
-        (chip) => !currentPreset.filters.find((f) => f.id === filterId)?.options.some((o) => o.label === chip)
+        (chip) => !filterGroups.find((f) => f.id === filterId)?.options.some((o) => o.label === chip)
       );
       return [...otherGroupChips, ...selected];
     });
@@ -831,7 +868,7 @@ export function BilvaMetalDiscoverSection({
     setSelectedFilters((prev) => ({ ...prev, [filterId]: [] }));
     setActiveChips((prev) =>
       prev.filter(
-        (chip) => !currentPreset.filters.find((f) => f.id === filterId)?.options.some((o) => o.label === chip)
+        (chip) => !filterGroups.find((f) => f.id === filterId)?.options.some((o) => o.label === chip)
       )
     );
   };
@@ -895,9 +932,9 @@ export function BilvaMetalDiscoverSection({
           <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5 lg:gap-3">
             {/* Left Filter Pill Buttons */}
             <div className="flex flex-1 min-w-0 flex-wrap items-center gap-2 overflow-visible lg:flex-nowrap lg:gap-2.5">
-              {currentPreset.filters.map((filter) => {
+              {filterGroups.map((filter) => {
                 const isOpen = openDropdownId === filter.id;
-                const panelAlignEnd = filter.id === currentPreset.filters.at(-1)?.id;
+                const panelAlignEnd = filter.id === filterGroups.at(-1)?.id;
 
                 return (
                   <div key={filter.id} className="relative min-w-[5.25rem] lg:min-w-0 lg:flex-1">

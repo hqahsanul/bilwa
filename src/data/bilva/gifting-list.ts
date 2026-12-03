@@ -33,7 +33,7 @@ export type GiftingListFilterOption = {
 };
 
 export type GiftingListFilterGroup = {
-  id: GiftingFilterKey;
+  id: GiftingFilterKey | string;
   label: string;
   options: readonly GiftingListFilterOption[];
 };
@@ -133,7 +133,7 @@ export const GIFTING_LIST_DATA = {
       "Meaningful choices",
       "Legacy of trust",
     ] as const,
-    imageSrc: "/images/bilva/gifting-hero.png",
+    imageSrc: "/images/bilva/brand/category-gifting.png",
     imageAlt:
       "Open cream gift box with gold BILWA coin, satin ribbon on stone against cream silk",
   },
@@ -151,7 +151,7 @@ export const GIFTING_LIST_DATA = {
 
   milestone: {
     title: "Find the perfect gift",
-    imageSrc: "/images/bilva/gifting-hero-alt-2.png",
+    imageSrc: "/images/bilva/brand/hero-rudraksh-gift.png",
     imageAlt: "Gold coin in open gift box with ribbon and baby's-breath flowers",
     chips: [
       { id: "birthday", label: "Birthday", href: `${GIFTING_CATALOGUE_PATH}#collection` },
@@ -257,7 +257,7 @@ export const GIFTING_LIST_DATA = {
       subtitle: "Gold coin · Premium case",
       price: "Price on enquiry",
       priceValue: null,
-      imageSrc: "/images/bilva/gifting-hero-alt-1.png",
+      imageSrc: "/images/bilva/brand/hero-gold-bars.png",
       imageAlt: "Gold coin in premium velvet case",
       href: GIFTING_SIGNATURE_PATH,
       quoteHref,
@@ -340,7 +340,7 @@ export const GIFTING_LIST_DATA = {
     primaryHref: "#collection",
     secondary: "Shop by occasion",
     secondaryHref: "#occasions",
-    imageSrc: "/images/bilva/collection-premium-gifting-raw.webp",
+    imageSrc: "/images/bilva/brand/category-gifting.png",
     imageAlt: "Cream gift box with gold ribbon and gold BILWA coin on green velvet",
   },
 

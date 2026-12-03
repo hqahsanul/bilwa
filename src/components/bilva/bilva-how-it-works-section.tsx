@@ -143,7 +143,7 @@ function ProductShowcaseCard({
         }}
       >
         <Image
-          src="/images/bilva/how-it-works-coin.png"
+          src="/images/bilva/brand/gold-bar-front-back.jpeg"
           alt="Bilwa 1g gold coin on travertine pedestal"
           fill
           className="object-cover object-[center_40%]"

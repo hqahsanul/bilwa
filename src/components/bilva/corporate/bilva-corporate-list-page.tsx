@@ -7,13 +7,19 @@ import { ArrowRight, ArrowUpRight, Check, ChevronDown, ChevronUp, Heart, Star, X
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
 import { useBilvaWishlist } from "@/lib/bilva-wishlist-store";
 import {
+  CORPORATE_FILTER_GROUPS,
   CORPORATE_LIST_DATA,
   type CorporateFilterKey,
+  type CorporateListFilterGroup,
   type CorporateSortOption,
 } from "@/data/bilva/corporate-gifting-list";
+import {
+  fetchCatalogFilters,
+  toListFilterGroups,
+} from "@/lib/bilva-catalog-filters";
 import styles from "./bilva-corporate-list-page.module.css";
 
-type SelectedFilters = Partial<Record<CorporateFilterKey, string[]>>;
+type SelectedFilters = Partial<Record<string, string[]>>;
 
 function FeatureIcon({ name }: { name: "award" | "gift" | "headset" }) {
   if (name === "gift") {
@@ -104,26 +110,41 @@ export function BilvaCorporateListPage() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [selectedFilters, setSelectedFilters] = useState<SelectedFilters>({});
   const [sortId, setSortId] = useState<CorporateSortOption["id"]>("featured");
+  const [filterGroups, setFilterGroups] = useState<readonly CorporateListFilterGroup[]>(
+    CORPORATE_FILTER_GROUPS,
+  );
   const filterBarRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetchCatalogFilters("corporate").then((live) => {
+      if (cancelled || !live?.length) return;
+      setFilterGroups(toListFilterGroups(live) as CorporateListFilterGroup[]);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const totalCount = products.length;
 
   const activeChips = useMemo(() => {
-    const chips: { key: CorporateFilterKey; label: string }[] = [];
-    for (const group of discover.filters) {
+    const chips: { key: string; label: string }[] = [];
+    for (const group of filterGroups) {
       for (const label of selectedFilters[group.id] ?? []) {
         chips.push({ key: group.id, label });
       }
     }
     return chips;
-  }, [discover.filters, selectedFilters]);
+  }, [filterGroups, selectedFilters]);
 
   const filteredProducts = useMemo(() => {
     const next = products.filter((product) =>
-      discover.filters.every((group) => {
+      filterGroups.every((group) => {
         const selected = selectedFilters[group.id] ?? [];
         if (selected.length === 0) return true;
-        return selected.some((label) => product.facets[group.id].includes(label));
+        const facetValues = product.facets[group.id as CorporateFilterKey] ?? [];
+        return selected.some((label) => facetValues.includes(label));
       }),
     );
 
@@ -136,7 +157,7 @@ export function BilvaCorporateListPage() {
       sorted.sort((a, b) => a.title.localeCompare(b.title));
     }
     return sorted;
-  }, [discover.filters, products, selectedFilters, sortId]);
+  }, [filterGroups, products, selectedFilters, sortId]);
 
   const showingLabel = `Showing ${filteredProducts.length} of ${totalCount} pieces`;
   const currentSortLabel =
@@ -159,7 +180,7 @@ export function BilvaCorporateListPage() {
     };
   }, []);
 
-  const toggleFilterOption = (key: CorporateFilterKey, label: string) => {
+  const toggleFilterOption = (key: string, label: string) => {
     setSelectedFilters((prev) => {
       const current = prev[key] ?? [];
       const next = current.includes(label)
@@ -175,7 +196,7 @@ export function BilvaCorporateListPage() {
     setOpenMenu(null);
   };
 
-  const removeChip = (key: CorporateFilterKey, label: string) => {
+  const removeChip = (key: string, label: string) => {
     setSelectedFilters((prev) => ({
       ...prev,
       [key]: (prev[key] ?? []).filter((item) => item !== label),
@@ -294,10 +315,10 @@ export function BilvaCorporateListPage() {
             aria-label="Collection filters"
           >
             <div className={styles["filterGroup"]}>
-              {discover.filters.map((filter, index) => {
+              {filterGroups.map((filter, index) => {
                 const isOpen = openMenu === filter.id;
                 const selectedCount = selectedFilters[filter.id]?.length ?? 0;
-                const alignEnd = index >= discover.filters.length - 2;
+                const alignEnd = index >= filterGroups.length - 2;
 
                 return (
                   <div key={filter.id} className={styles["filterItem"]}>

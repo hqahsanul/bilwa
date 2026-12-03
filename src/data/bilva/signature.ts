@@ -214,7 +214,7 @@ export const SIGNATURE_CATALOGUE_PRODUCTS: GoldCollectionProduct[] = [
     title: "Heritage Gift Presentation",
     subtitle: "Gold coin with signature box",
     price: "₹68,500",
-    image: "/images/bilva/collection-premium-gifting-raw.webp",
+    image: "/images/bilva/brand/category-gifting.png",
     alt: "Heritage gift presentation set",
     href: GIFTING_CATALOGUE_PATH,
     badge: "Gift set",
