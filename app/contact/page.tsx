@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ContactRoute from "@/routes/contact";
+import { loadPageChrome } from "@/lib/bilva-landing-chrome-server";
 
 export const metadata: Metadata = {
   title: "Contact | Sri Bilva Jewels",
@@ -7,4 +8,7 @@ export const metadata: Metadata = {
     "Reach Sri Bilwa Jewels for product guidance, certification & documentation, gifting enquiries, and order assistance.",
 };
 
-export default ContactRoute;
+export default async function ContactPage() {
+  const { rich, global } = await loadPageChrome("contact");
+  return <ContactRoute nav={global.nav} footer={global.footer} rich={rich} />;
+}

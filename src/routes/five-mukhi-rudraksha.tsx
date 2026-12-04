@@ -8,18 +8,27 @@ import { BilvaFiveMukhiAuthenticity } from "@/components/bilva/five-mukhi/bilva-
 import { BilvaFiveMukhiReviews } from "@/components/bilva/five-mukhi/bilva-five-mukhi-reviews";
 import { BilvaFiveMukhiRelated } from "@/components/bilva/five-mukhi/bilva-five-mukhi-related";
 import { BilvaFiveMukhiFaq } from "@/components/bilva/five-mukhi/bilva-five-mukhi-faq";
+import type { BilvaPdpChromePageProps } from "@/lib/bilva-pdp-chrome-props";
 
-export default function FiveMukhiRudrakshaPage() {
+export default function FiveMukhiRudrakshaPage({
+  nav,
+  footer,
+  pdp,
+  relatedProducts,
+}: BilvaPdpChromePageProps) {
   return (
     <main className="bilva-page">
-      <BilvaNavbar />
+      <BilvaNavbar data={nav ?? undefined} />
       <BilvaFiveMukhiHero />
       <BilvaFiveMukhiPurchase />
       <BilvaFiveMukhiAuthenticity />
       <BilvaFiveMukhiReviews />
-      <BilvaFiveMukhiRelated />
+      <BilvaFiveMukhiRelated
+        relatedTitle={pdp?.relatedTitle}
+        products={relatedProducts ?? undefined}
+      />
       <BilvaFiveMukhiFaq />
-      <BilvaFooter showPreFooterCta={false} />
+      <BilvaFooter showPreFooterCta={false} data={footer ?? undefined} />
     </main>
   );
 }

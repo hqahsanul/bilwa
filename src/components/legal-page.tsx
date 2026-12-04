@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { BilvaFooter } from "@/components/bilva/bilva-footer";
 import { BilvaNavbar } from "@/components/bilva/bilva-navbar";
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
+import type { BilvaShellCmsProps } from "@/lib/bilva-landing-page-props";
 import { cn } from "@/lib/utils";
 
 type LegalSection = {
@@ -16,15 +17,17 @@ export function LegalPage({
   intro,
   sections,
   lastUpdated = "November 2026",
+  nav,
+  footer,
 }: {
   title: string;
   intro: string;
   sections: LegalSection[];
   lastUpdated?: string;
-}) {
+} & BilvaShellCmsProps) {
   return (
     <main className="bilva-page">
-      <BilvaNavbar />
+      <BilvaNavbar data={nav ?? undefined} />
       <article className={cn(BILVA_SITE_SHELL_CLASS, "py-12 sm:py-16")}>
         <div className="mx-auto max-w-3xl">
         <p className="bilva-eyebrow mb-3">
@@ -59,7 +62,7 @@ export function LegalPage({
         </p>
         </div>
       </article>
-      <BilvaFooter showPreFooterCta={false} />
+      <BilvaFooter showPreFooterCta={false} data={footer ?? undefined} />
     </main>
   );
 }

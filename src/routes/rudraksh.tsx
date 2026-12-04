@@ -1,7 +1,10 @@
 "use client";
 
 import { BilvaRudrakshPage } from "@/components/bilva/rudraksh/bilva-rudraksh-page";
+import type { BilvaCatalogPageProps } from "@/lib/bilva-catalog-page-props";
 
-export default function RudrakshPage() {
-  return <BilvaRudrakshPage />;
+export type { BilvaCatalogPageProps };
+
+export default function RudrakshPage(props: BilvaCatalogPageProps) {
+  return <BilvaRudrakshPage {...props} />;
 }

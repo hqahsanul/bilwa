@@ -24,6 +24,7 @@ import {
   type PolicyIconName,
   type PolicyKey,
 } from "@/data/bilva/policies";
+import type { RichPagePayload } from "@/lib/bilva-landing-chrome-server";
 import styles from "./bilva-policies-page.module.css";
 
 function PolicyIcon({
@@ -60,16 +61,18 @@ function PolicyIcon({
   }
 }
 
-export function BilvaPoliciesPage() {
+export function BilvaPoliciesPage({ rich }: { rich?: RichPagePayload | null } = {}) {
   const {
-    heroTitle,
-    heroSubtitle,
+    heroTitle: staticHeroTitle,
+    heroSubtitle: staticHeroSubtitle,
     heroLeafImageSrc,
     sidebarHeading,
     draftPill,
     cta,
     policies,
   } = POLICIES_DATA;
+  const heroTitle = rich?.title?.trim() || staticHeroTitle;
+  const heroSubtitle = rich?.subtitle?.trim() || staticHeroSubtitle;
 
   const headingId = useId();
   const mainRef = useRef<HTMLDivElement>(null);

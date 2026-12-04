@@ -7,13 +7,18 @@ import { HERO_SLIDES, type BilvaHeroSlide } from "@/data/bilva/hero";
 import { BILVA_SITE_FRAME_CLASS } from "@/lib/bilva-site-shell";
 import { cn } from "@/lib/utils";
 
-export function BilvaHero() {
+export function BilvaHero({
+  data,
+}: {
+  data?: { slides?: BilvaHeroSlide[] } | null;
+} = {}) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [progress, setProgress] = useState(0);
   const touchStartX = useRef<number | null>(null);
 
-  const slides = HERO_SLIDES;
+  const slides =
+    data?.slides && data.slides.length > 0 ? data.slides : HERO_SLIDES;
   const currentSlide = slides[currentIndex] as BilvaHeroSlide;
   const totalSlides = slides.length;
 
@@ -32,7 +37,6 @@ export function BilvaHero() {
     setProgress(0);
   };
 
-  // Autoplay timer with smooth segmented progress
   useEffect(() => {
     if (isPaused) return;
 
@@ -53,7 +57,6 @@ export function BilvaHero() {
     return () => clearInterval(timer);
   }, [isPaused, goToNext]);
 
-  // Keyboard arrow navigation
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "ArrowRight") goToNext();
@@ -63,7 +66,6 @@ export function BilvaHero() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [goToNext, goToPrev]);
 
-  // Touch swipe support
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
   };
@@ -83,7 +85,7 @@ export function BilvaHero() {
 
   return (
     <section
-      className="bilva-section relative select-none"
+      className="bilva-section relative select-none bg-[#FAF7F2]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
@@ -91,142 +93,81 @@ export function BilvaHero() {
       aria-roledescription="carousel"
       aria-label="Bilwa Signature Collection Hero"
     >
-      {/* Same max-w-7xl column as navbar / signature / legacy / footer */}
       <div
         className={cn(
           BILVA_SITE_FRAME_CLASS,
-          "relative overflow-hidden h-[min(72svh,640px)] min-h-[440px] max-h-[640px] sm:h-[calc(100svh-110px)] sm:min-h-[520px] sm:max-h-[780px] lg:max-h-[860px] flex flex-col justify-start pt-20 pb-24 sm:justify-center sm:pt-0 sm:pb-0",
+          "relative grid h-[min(54svh,500px)] min-h-[380px] max-h-[500px] overflow-hidden sm:h-[calc(100svh-180px)] sm:min-h-[440px] sm:max-h-[580px] lg:max-h-[640px]",
+          "grid-cols-1 lg:grid-cols-[minmax(0,0.68fr)_minmax(0,1.32fr)]",
         )}
       >
-      {/* 1. BACKGROUND PHOTO — clipped to content column */}
-      <div className="absolute inset-0 pointer-events-none">
-        {slides.map((s, idx) => {
-          const isActive = idx === currentIndex;
-          return (
-            <div
-              key={s.id}
-              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                isActive ? "opacity-100 z-0" : "opacity-0 -z-10"
-              }`}
-            >
-              <div className="relative w-full h-full">
-                <Image
-                  src={s.imageSrc}
-                  alt={s.imageAlt}
-                  fill
-                  priority={idx === 0}
-                  className="object-cover object-right"
-                  sizes="(max-width: 1280px) 100vw, 1280px"
-                />
-
-                {/* Very subtle left-side fade to let text sit cleanly on the warm stone background of the photo */}
-                <div className="absolute inset-y-0 left-0 w-[55%] lg:w-[48%] bg-gradient-to-r from-[#FAF7F2]/90 via-[#FAF7F2]/30 to-transparent pointer-events-none" />
-
-                {/* Mobile: stronger overlay for legibility */}
-                <div className="absolute inset-0 bg-[#FAF7F2]/65 sm:hidden pointer-events-none" />
-
-                {/* Gentle vignette on bottom for bottom control bar contrast */}
-                <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
-              </div>
+        {/* LEFT — cream copy panel; right edge fades into the photo */}
+        <div className="relative z-20 flex flex-col justify-between bg-transparent px-4 pb-24 pt-16 sm:px-8 sm:pb-28 sm:pt-20 lg:justify-center lg:bg-gradient-to-r lg:from-[#FAF7F2] lg:from-[64%] lg:via-[#FAF7F2]/80 lg:via-[84%] lg:to-transparent lg:px-12 lg:pb-10 lg:pt-0">
+          <div className="max-w-[520px] lg:max-w-[560px]">
+            <div className="mb-3 sm:mb-4">
+              <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.24em] text-[#B6914C] sm:text-[12.5px]">
+                {currentSlide.eyebrow}
+              </span>
             </div>
-          );
-        })}
-      </div>
 
-      {/* 2. Vertical series label — dynamic text overlay (admin `seriesTag`), not baked into image */}
-      {currentSlide.seriesTag.trim() ? (
-        <div
-          className="pointer-events-none absolute right-3 top-[18%] z-30 flex select-none flex-col items-center sm:right-6 sm:top-[16%] lg:right-10 xl:right-12"
-          aria-label={currentSlide.seriesTag}
-        >
-          <span
-            className="mb-2 h-5 w-px shrink-0 bg-[#C9A96A] opacity-95 sm:mb-2.5 sm:h-6"
-            aria-hidden
-          />
-          <span className="font-sans text-[9px] font-semibold uppercase tracking-[0.28em] text-[#C9A96A] [writing-mode:vertical-rl] [text-orientation:mixed] drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)] sm:text-[11px] sm:tracking-[0.32em]">
-            {currentSlide.seriesTag}
-          </span>
-        </div>
-      ) : null}
+            <h1 className="mb-3 font-serif text-[32px] font-semibold leading-[1.1] tracking-[-0.015em] text-[#0A2D23] sm:mb-5 sm:text-[48px] lg:text-[58px] xl:text-[64px]">
+              <span>{currentSlide.headlineLine1}</span>
+              <br />
+              <span>{currentSlide.headlineLine2}</span>
+            </h1>
 
-      {/* 3. MAIN EDITORIAL CONTENT (Left Column) */}
-      <div className="relative w-full px-4 sm:px-8 lg:px-12 z-10">
-        <div className="max-w-[520px] lg:max-w-[580px]">
-          {/* Eyebrow in warm gold mustard */}
-          <div className="mb-3 sm:mb-4">
-            <span className="text-[11px] sm:text-[12.5px] font-sans font-semibold tracking-[0.24em] text-[#B6914C] uppercase">
-              {currentSlide.eyebrow}
-            </span>
+            <p className="mb-6 max-w-md font-sans text-[14.5px] font-normal leading-relaxed text-[#334D44] sm:mb-8 sm:text-[16px]">
+              <span>{currentSlide.descriptionLine1}</span>
+              <br className="hidden sm:inline" />
+              <span>{currentSlide.descriptionLine2}</span>
+            </p>
+
+            <div className="flex flex-wrap items-center gap-5 sm:gap-7">
+              <a
+                href={currentSlide.primaryCtaHref}
+                className="inline-flex cursor-pointer items-center justify-center rounded-[3px] bg-[#064E3B] px-6 py-3 font-sans text-[13.5px] font-medium tracking-[0.02em] text-white shadow-xs transition-all duration-200 hover:bg-[#033629] hover:shadow-md active:scale-[0.98] sm:px-7 sm:py-3.5 sm:text-[14px]"
+              >
+                <span>{currentSlide.primaryCtaText}</span>
+              </a>
+
+              <a
+                href={currentSlide.secondaryCtaHref}
+                className="group inline-flex cursor-pointer items-center gap-2 py-1 text-[14.5px] font-medium text-[#0A2D23] transition-colors hover:text-[#B6914C]"
+              >
+                <span className="border-b border-[#0A2D23] pb-0.5 transition-colors group-hover:border-[#B6914C]">
+                  {currentSlide.secondaryCtaText}
+                </span>
+                <span className="text-[16px] leading-none transition-transform group-hover:translate-x-1">
+                  →
+                </span>
+              </a>
+            </div>
           </div>
 
-          {/* Headline in Deep Green Serif */}
-          <h1 className="font-serif text-[32px] sm:text-[48px] lg:text-[58px] xl:text-[64px] leading-[1.1] tracking-[-0.015em] text-[#0A2D23] font-semibold mb-3 sm:mb-5">
-            <span>{currentSlide.headlineLine1}</span>
-            <br />
-            <span>{currentSlide.headlineLine2}</span>
-          </h1>
-
-          {/* Subheading */}
-          <p className="font-sans text-[14.5px] sm:text-[16px] text-[#334D44] font-normal leading-relaxed max-w-md mb-6 sm:mb-8">
-            <span>{currentSlide.descriptionLine1}</span>
-            <br className="hidden sm:inline" />
-            <span>{currentSlide.descriptionLine2}</span>
-          </p>
-
-          {/* Action CTAs */}
-          <div className="flex flex-wrap items-center gap-5 sm:gap-7">
-            {/* Primary Emerald Button */}
-            <a
-              href={currentSlide.primaryCtaHref}
-              className="inline-flex items-center justify-center rounded-[3px] bg-[#064E3B] hover:bg-[#033629] active:scale-[0.98] text-[#FFFFFF] px-6 sm:px-7 py-3 sm:py-3.5 text-[13.5px] sm:text-[14px] font-sans font-medium tracking-[0.02em] transition-all duration-200 shadow-xs hover:shadow-md cursor-pointer"
-            >
-              <span>{currentSlide.primaryCtaText}</span>
-            </a>
-
-            {/* Secondary Underlined Heritage Link */}
-            <a
-              href={currentSlide.secondaryCtaHref}
-              className="inline-flex items-center gap-2 text-[14.5px] font-medium text-[#0A2D23] hover:text-[#B6914C] transition-colors py-1 group cursor-pointer"
-            >
-              <span className="border-b border-[#0A2D23] group-hover:border-[#B6914C] transition-colors pb-0.5">
-                {currentSlide.secondaryCtaText}
-              </span>
-              <span className="text-[16px] leading-none transition-transform group-hover:translate-x-1">
-                →
-              </span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* 4. EXACT BOTTOM CONTROLS ROW */}
-      <div className="absolute bottom-4 sm:bottom-7 left-0 right-0 z-20 pointer-events-none">
-        <div className="px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-2 max-sm:gap-1">
-          {/* Left Controls: Slide Number + 3 Segmented Pill Bars */}
-          <div className="pointer-events-auto flex items-center gap-2 sm:gap-5 min-w-0">
-            <span className="font-sans text-[11px] sm:text-[13px] tracking-wider text-[#0A2D23] font-semibold shrink-0">
+          {/* Slide progress — lives on the cream panel */}
+          <div className="pointer-events-auto absolute bottom-5 left-4 z-30 flex items-center gap-2 sm:bottom-7 sm:left-8 sm:gap-5 lg:left-12">
+            <span className="shrink-0 font-sans text-[11px] font-semibold tracking-wider text-[#0A2D23] sm:text-[13px]">
               {currentSlide.number} / 0{totalSlides}
             </span>
 
-            {/* 3 Segmented Progress Bars (Active is warm gold, inactive is soft sage) */}
             <div className="flex items-center gap-1.5 sm:gap-2">
               {slides.map((s, idx) => {
                 const isCurrent = idx === currentIndex;
                 return (
                   <button
                     key={s.id}
+                    type="button"
                     onClick={() => goToSlide(idx)}
-                    className="relative h-1 w-8 sm:w-14 rounded-full bg-[#CAD5CF] overflow-hidden cursor-pointer transition-colors shrink-0"
+                    className="relative h-1 w-8 shrink-0 cursor-pointer overflow-hidden rounded-full bg-[#CAD5CF] transition-colors sm:w-14"
                     aria-label={`Go to slide ${idx + 1}`}
                   >
                     {isCurrent ? (
                       <div
-                        className="absolute top-0 left-0 bottom-0 bg-[#C29648] transition-all duration-100 ease-linear rounded-full"
+                        className="absolute bottom-0 left-0 top-0 rounded-full bg-[#C29648] transition-all duration-100 ease-linear"
                         style={{ width: `${progress}%` }}
                       />
                     ) : (
                       <div
-                        className={`w-full h-full rounded-full transition-colors ${
+                        className={`h-full w-full rounded-full transition-colors ${
                           idx < currentIndex ? "bg-[#C29648]/80" : "bg-transparent"
                         }`}
                       />
@@ -236,69 +177,125 @@ export function BilvaHero() {
               })}
             </div>
           </div>
+        </div>
 
-          {/* Right Controls: 'UP NEXT / The art of silver' + Circular Arrow Buttons */}
-          <div className="pointer-events-auto flex items-center gap-3 sm:gap-5">
-            {/* UP NEXT Text (Hidden on mobile < sm, visible on tablet and desktop) */}
-            <button
-              onClick={goToNext}
-              className="hidden sm:inline-flex items-center gap-1.5 sm:gap-2 transition-opacity cursor-pointer group hover:opacity-90"
-              aria-label={`Next: ${currentSlide.upNextTitle}`}
-            >
-              <span className="text-white/75 font-sans text-[11px] font-medium tracking-[0.18em] uppercase drop-shadow-xs">
-                UP NEXT
-              </span>
-              <span className="text-white/40 text-[11px] font-light">/</span>
-              <span className="text-white font-sans text-[13px] sm:text-[13.5px] font-medium tracking-[0.02em] drop-shadow-xs">
-                {currentSlide.upNextTitle}
-              </span>
-            </button>
-
-            {/* Circular Arrow Buttons with Thin White Circular Border */}
-            <div className="flex items-center gap-2">
-              <button
-                onClick={goToPrev}
-                aria-label="Previous slide"
-                className="flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-white/75 bg-white/5 hover:bg-white/20 hover:border-white text-white transition-all duration-200 active:scale-95 cursor-pointer backdrop-blur-[1px]"
-              >
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+        {/* RIGHT — hero photography; pulled slightly under the cream fade */}
+        <div className="pointer-events-none absolute inset-0 z-10 lg:pointer-events-auto lg:relative lg:inset-auto lg:-ml-16 xl:-ml-20">
+          <div className="absolute inset-0 lg:relative lg:h-full lg:min-h-full">
+            {slides.map((s, idx) => {
+              const isActive = idx === currentIndex;
+              return (
+                <div
+                  key={s.id}
+                  className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                    isActive ? "z-0 opacity-100" : "-z-10 opacity-0"
+                  }`}
                 >
-                  <line x1="19" y1="12" x2="5" y2="12" />
-                  <polyline points="12 19 5 12 12 5" />
-                </svg>
-              </button>
+                  <div className="relative h-full w-full">
+                    <Image
+                      src={s.imageSrc}
+                      alt={s.imageAlt}
+                      fill
+                      priority={idx === 0}
+                      className="object-cover object-[48%_center] sm:object-[38%_center] lg:object-[24%_center]"
+                      sizes="(max-width: 1024px) 100vw, 65vw"
+                    />
 
+                    {/* Soft edge into the cream copy panel */}
+                    <div
+                      className="pointer-events-none absolute inset-y-0 left-0 w-[72%] bg-gradient-to-r from-[#FAF7F2] via-[#FAF7F2]/80 to-transparent sm:w-[58%] lg:w-[50%] lg:from-[#FAF7F2]/95 lg:via-[#FAF7F2]/40 lg:via-[50%] lg:to-transparent"
+                      aria-hidden
+                    />
+
+                    {/* Mobile: keep copy readable over the photo */}
+                    <div
+                      className="pointer-events-none absolute inset-0 bg-[#FAF7F2]/70 lg:hidden"
+                      aria-hidden
+                    />
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* Vertical series label on the image edge */}
+            {currentSlide.seriesTag.trim() ? (
+              <div
+                className="pointer-events-none absolute right-3 top-[18%] z-30 hidden select-none flex-col items-center sm:right-6 sm:top-[16%] lg:flex xl:right-10"
+                aria-label={currentSlide.seriesTag}
+              >
+                <span
+                  className="mb-2.5 h-6 w-px shrink-0 bg-[#C9A96A] opacity-95"
+                  aria-hidden
+                />
+                <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.32em] text-[#C9A96A] [text-orientation:mixed] [writing-mode:vertical-rl] drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)]">
+                  {currentSlide.seriesTag}
+                </span>
+              </div>
+            ) : null}
+
+            {/* UP NEXT + arrows — sit on the image panel */}
+            <div className="pointer-events-auto absolute bottom-5 right-4 z-30 flex items-center gap-3 sm:bottom-7 sm:right-8 sm:gap-5 lg:right-10">
               <button
+                type="button"
                 onClick={goToNext}
-                aria-label="Next slide"
-                className="flex h-7 w-7 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-white/75 bg-white/5 hover:bg-white/20 hover:border-white text-white transition-all duration-200 active:scale-95 cursor-pointer backdrop-blur-[1px]"
+                className="group hidden cursor-pointer items-center gap-1.5 transition-opacity hover:opacity-90 sm:inline-flex sm:gap-2"
+                aria-label={`Next: ${currentSlide.upNextTitle}`}
               >
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
+                <span className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-white/80 drop-shadow-xs">
+                  UP NEXT
+                </span>
+                <span className="text-[11px] font-light text-white/45">/</span>
+                <span className="font-sans text-[13px] font-medium tracking-[0.02em] text-white drop-shadow-xs sm:text-[13.5px]">
+                  {currentSlide.upNextTitle}
+                </span>
               </button>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={goToPrev}
+                  aria-label="Previous slide"
+                  className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#0A2D23]/35 bg-[#FAF7F2]/70 text-[#0A2D23] backdrop-blur-[1px] transition-all duration-200 hover:border-[#0A2D23] hover:bg-[#FAF7F2] active:scale-95 sm:h-9 sm:w-9 lg:border-white/75 lg:bg-white/10 lg:text-white lg:hover:border-white lg:hover:bg-white/20"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <line x1="19" y1="12" x2="5" y2="12" />
+                    <polyline points="12 19 5 12 12 5" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={goToNext}
+                  aria-label="Next slide"
+                  className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[#0A2D23]/35 bg-[#FAF7F2]/70 text-[#0A2D23] backdrop-blur-[1px] transition-all duration-200 hover:border-[#0A2D23] hover:bg-[#FAF7F2] active:scale-95 sm:h-9 sm:w-9 lg:border-white/75 lg:bg-white/10 lg:text-white lg:hover:border-white lg:hover:bg-white/20"
+                >
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </button>
+              </div>
             </div>
           </div>
         </div>
-      </div>
       </div>
     </section>
   );

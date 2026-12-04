@@ -6,13 +6,35 @@ import Link from "next/link";
 
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
 import { cn } from "@/lib/utils";
+import type { BilvaLandingPageProps } from "@/lib/bilva-landing-page-props";
+import { GOLD_COINS_AND_BARS_PATH } from "@/lib/bilva-collection-routes";
 
 type WeightOption = "0.5 g" | "1 g" | "2 g" | "5 g";
 type MetalOption = "gold" | "silver";
 
-export function BilvaSmallDenominations() {
+export function BilvaSmallDenominations({
+  data,
+}: {
+  data?: BilvaLandingPageProps["smallDenominations"];
+} = {}) {
   const [selectedWeight, setSelectedWeight] = useState<WeightOption>("1 g");
   const [selectedMetal, setSelectedMetal] = useState<MetalOption>("gold");
+
+  const eyebrow = data?.eyebrow ?? "PRECIOUS STARTS HERE";
+  const cmsTitle = data?.title;
+  const titleLines = cmsTitle
+    ? cmsTitle.split("\n")
+        .flatMap((line) => line.trim().split(/\s{2,}/))
+        .filter(Boolean)
+    : ["Every beginning", "deserves something", "precious."];
+  const subtitle =
+    data?.subtitle ??
+    "Discover smaller gold and silver pieces designed for meaningful gifts and thoughtful milestones.";
+  const backdropSrc =
+    data?.backdropSrc ?? "/images/bilva/small-denominations-backdrop-master.webp";
+  const imageSrc = data?.imageSrc ?? "/images/bilva/small-denominations-master.webp";
+  const ctaHref = data?.ctaHref ?? `${GOLD_COINS_AND_BARS_PATH}?weight=1–10 g`;
+  const ctaLabel = data?.ctaLabel ?? "Explore small denominations";
 
   const purityText = selectedMetal === "gold" ? "24K (999)" : "Silver 999";
   const coinName = `${selectedWeight} ${selectedMetal === "gold" ? "Gold coin" : "Silver coin"}`;
@@ -32,7 +54,7 @@ export function BilvaSmallDenominations() {
           {/* Desktop Master Photographic Backdrop (Full bleed within container) */}
           <div className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-0">
             <Image
-              src="/images/bilva/small-denominations-backdrop-master.webp"
+              src={backdropSrc}
               alt="Bilwa 24K pure gold coins in 0.5g, 1g, 2g, and 5g denominations on travertine pedestals with emerald silk drapery"
               fill
               className="object-cover object-center"
@@ -43,7 +65,7 @@ export function BilvaSmallDenominations() {
           {/* Mobile/Tablet Photographic Header (< lg screens) */}
           <div className="block lg:hidden relative w-full h-[250px] sm:h-[360px] mb-6 sm:mb-8 overflow-hidden rounded-[8px]">
             <Image
-              src="/images/bilva/small-denominations-master.webp"
+              src={imageSrc}
               alt="Bilwa gold coins in 0.5g, 1g, 2g, and 5g denominations"
               fill
               className="object-cover object-[center_35%]"
@@ -81,7 +103,7 @@ export function BilvaSmallDenominations() {
               {/* Eyebrow with gold divider line */}
               <div className="flex items-center gap-3 mb-2.5 sm:mb-3">
                 <span className="font-sans text-[11px] sm:text-[11.5px] font-semibold tracking-[0.22em] text-[#A67C44] uppercase">
-                  PRECIOUS STARTS HERE
+                  {eyebrow}
                 </span>
                 <span className="w-12 sm:w-16 h-[1px] bg-[#C5A059]/70 inline-block" />
               </div>
@@ -91,14 +113,16 @@ export function BilvaSmallDenominations() {
                 id="small-denominations-heading"
                 className="font-serif text-[30px] sm:text-[42px] lg:text-[45px] leading-[1.1] tracking-[-0.015em] text-[#0A2D23] font-normal mb-3 sm:mb-3.5"
               >
-                Every beginning
-                <span className="block font-serif text-[#0A2D23]">deserves something</span>
-                <span className="block font-serif text-[#0A2D23]">precious.</span>
+                {titleLines.map((line, i) => (
+                  <span key={`${line}-${i}`} className={i > 0 ? "block font-serif text-[#0A2D23]" : undefined}>
+                    {line}
+                  </span>
+                ))}
               </h2>
 
               {/* Subhead narrative */}
               <p className="font-sans text-[14px] sm:text-[15px] leading-[1.65] text-[#3E5B50] font-normal max-w-[370px] mb-5 sm:mb-6">
-                Discover smaller gold and silver pieces designed for meaningful gifts and thoughtful milestones.
+                {subtitle}
               </p>
 
               {/* Interactive "Explore by weight" Control Panel Card */}

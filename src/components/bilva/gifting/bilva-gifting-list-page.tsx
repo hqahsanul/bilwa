@@ -19,6 +19,11 @@ import {
   toListFilterGroups,
 } from "@/lib/bilva-catalog-filters";
 import styles from "./bilva-gifting-list-page.module.css";
+import { mergeHeroChrome } from "@/lib/bilva-list-page-chrome";
+import type {
+  ListPageChromePayload,
+  ProductShelfCms,
+} from "@/lib/bilva-landing-chrome-server";
 
 type SelectedFilters = Partial<Record<string, string[]>>;
 
@@ -188,10 +193,16 @@ function FeatureIcon({ name }: { name: "award" | "gift" | "store" }) {
   );
 }
 
-export function BilvaGiftingListPage() {
+export function BilvaGiftingListPage({
+  chrome,
+  shelf,
+}: {
+  chrome?: ListPageChromePayload | null;
+  shelf?: ProductShelfCms | null;
+} = {}) {
   const {
-    hero,
-    strip,
+    hero: staticHero,
+    strip: staticStrip,
     milestone,
     discover,
     products,
@@ -201,6 +212,12 @@ export function BilvaGiftingListPage() {
     cta,
     actions,
   } = GIFTING_LIST_DATA;
+
+  const hero = mergeHeroChrome(staticHero, chrome);
+  const strip =
+    shelf?.title != null && shelf.title !== ""
+      ? { ...staticStrip, title: shelf.title }
+      : staticStrip;
 
   const searchParams = useSearchParams();
   const { has: isWishlisted, toggle: toggleWishlistItem } = useBilvaWishlist();

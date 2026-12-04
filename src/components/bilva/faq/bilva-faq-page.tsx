@@ -7,21 +7,37 @@ import { Minus, Plus } from "lucide-react";
 import {
   FAQ_PAGE,
   type FaqCategoryId,
+  type FaqItem,
 } from "@/data/bilva/faq";
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
+import type { RichPagePayload } from "@/lib/bilva-landing-chrome-server";
 import { cn } from "@/lib/utils";
 
-export function BilvaFaqPage() {
+function faqItemsFromRich(rich?: RichPagePayload | null): FaqItem[] | null {
+  const blocks = rich?.blocks?.filter((b) => b.heading?.trim() || b.body?.trim());
+  if (!blocks?.length) return null;
+  return blocks.map((block, index) => ({
+    id: `cms-${index}`,
+    category: "products" as const,
+    question: block.heading?.trim() || `Question ${index + 1}`,
+    answer: block.body?.trim() || "",
+  }));
+}
+
+export function BilvaFaqPage({ rich }: { rich?: RichPagePayload | null } = {}) {
   const {
     breadcrumbCurrent,
     eyebrow,
-    title,
-    description,
+    title: staticTitle,
+    description: staticDescription,
     categories,
-    items,
+    items: staticItems,
     emptyLabel,
     contactCta,
   } = FAQ_PAGE;
+  const title = rich?.title?.trim() || staticTitle;
+  const description = rich?.subtitle?.trim() || staticDescription;
+  const items = faqItemsFromRich(rich) ?? staticItems;
 
   const [activeCategory, setActiveCategory] = useState<FaqCategoryId | "all">("all");
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({});

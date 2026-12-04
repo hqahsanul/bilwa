@@ -37,16 +37,62 @@ import {
   NAV_ACCOUNT_MENU,
   NAV_GUIDE_LINKS,
   NAV_GIFTING_PERSONALISE,
-  NAV_PRIMARY_ITEMS,
+  NAV_MENU_FEATURES,
 } from "@/data/bilva/navigation";
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
 import { cn } from "@/lib/utils";
+import { mergeNavPrimaryItems } from "@/lib/bilva-cms-nav";
+import type { BilvaNavCmsPayload } from "@/lib/bilva-landing-page-props";
 
 const GOLD_COLLECTION_PATH = GOLD_COINS_AND_BARS_PATH;
 const SILVER_COLLECTION_PATH = SILVER_COINS_AND_BARS_PATH;
 const RUDRAKSH_PATH = RUDRAKSH_COLLECTION_PATH;
 
-export function BilvaNavbar() {
+type MenuFeature = (typeof NAV_MENU_FEATURES)[keyof typeof NAV_MENU_FEATURES];
+
+function MegaMenuFeatureCard({
+  feature,
+  onNavigate,
+}: {
+  feature: MenuFeature;
+  onNavigate: () => void;
+}) {
+  return (
+    <Link
+      href={feature.href}
+      className="group relative block w-full aspect-[342/160] overflow-hidden rounded-[6px] border border-[#E8E1D5] shadow-xs transition-opacity hover:opacity-95"
+      onClick={onNavigate}
+    >
+      <Image
+        src={feature.imageSrc}
+        alt={feature.imageAlt}
+        fill
+        className="object-cover object-[72%_50%]"
+        sizes="(min-width: 1024px) 36vw, 100vw"
+        priority
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F7F2EA]/92 via-[#F7F2EA]/55 to-transparent" />
+      <div className="absolute inset-0 flex flex-col justify-center px-5 py-4 sm:px-6">
+        <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#B08A4A]">
+          {feature.eyebrow}
+        </p>
+        <div className="mt-1.5 h-px w-10 bg-[#D4C4A8]" />
+        <p className="mt-2 max-w-[11.5rem] font-serif text-[17px] leading-[1.25] tracking-[-0.01em] text-[#2C2C2C]">
+          {feature.headline}
+        </p>
+        <span className="mt-3 text-[12px] font-medium text-[#387C71] transition-colors group-hover:underline">
+          {feature.cta} →
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+export function BilvaNavbar({
+  data,
+}: {
+  data?: BilvaNavCmsPayload | null;
+} = {}) {
   const pathname = usePathname();
   const router = useRouter();
   const frameClass = BILVA_SITE_SHELL_CLASS;
@@ -200,7 +246,9 @@ export function BilvaNavbar() {
     router.push(q ? `${SEARCH_PATH}?q=${encodeURIComponent(q)}` : SEARCH_PATH);
   };
 
-  const menuList = NAV_PRIMARY_ITEMS;
+  const menuList = mergeNavPrimaryItems(data?.primaryLinks);
+  const brandHref = data?.brandHref ?? "/";
+  const brandLabel = data?.brandLabel ?? "BILWA Home";
 
   return (
     <div ref={navRef} className="w-full relative z-50 select-none">
@@ -234,7 +282,7 @@ export function BilvaNavbar() {
             </button>
 
             {/* Exact BILWA Logo (Golden 3-leaf emblem + BILWA wordmark) */}
-            <Link href="/" className="flex items-center cursor-pointer" aria-label="BILWA Home">
+            <Link href={brandHref} className="flex items-center cursor-pointer" aria-label={brandLabel}>
               <BilvaLogo variant="navbar" />
             </Link>
 
@@ -551,19 +599,10 @@ export function BilvaNavbar() {
 
                       {/* Col 4: Featured Signature Card */}
                       <div className="w-[36%] pl-4 flex items-center justify-end">
-                        <Link
-                          href={GOLD_COLLECTION_PATH}
-                          className="block relative w-full aspect-[342/160] rounded-[6px] overflow-hidden shadow-xs border border-[#E8E1D5] hover:opacity-95 transition-opacity"
-                          onClick={() => setOpenMenu(null)}
-                        >
-                          <Image
-                            src="/images/bilva/banner-exact-gold-2x.jpg"
-                            alt="The Bilwa Signature - Precious metals, thoughtfully made."
-                            fill
-                            className="object-cover"
-                            priority
-                          />
-                        </Link>
+                        <MegaMenuFeatureCard
+                          feature={NAV_MENU_FEATURES.goldSilver}
+                          onNavigate={() => setOpenMenu(null)}
+                        />
                       </div>
                     </div>
 
@@ -657,19 +696,10 @@ export function BilvaNavbar() {
 
                       {/* Col 4: Featured Rudraksh Card */}
                       <div className="w-[36%] pl-4 flex items-center justify-end">
-                        <Link
-                          href={RUDRAKSH_PATH}
-                          className="block relative w-full aspect-[342/160] rounded-[6px] overflow-hidden shadow-xs border border-[#E8E1D5] hover:opacity-95 transition-opacity"
-                          onClick={() => setOpenMenu(null)}
-                        >
-                          <Image
-                            src="/images/bilva/banner-exact-rudraksh-2x.jpg"
-                            alt="The Bilwa Selection - Chosen with care. Rooted in meaning."
-                            fill
-                            className="object-cover"
-                            priority
-                          />
-                        </Link>
+                        <MegaMenuFeatureCard
+                          feature={NAV_MENU_FEATURES.rudraksh}
+                          onNavigate={() => setOpenMenu(null)}
+                        />
                       </div>
                     </div>
 
@@ -763,19 +793,10 @@ export function BilvaNavbar() {
 
                       {/* Col 4: Featured Gemstone Card */}
                       <div className="w-[36%] pl-4 flex items-center justify-end">
-                        <Link
-                          href={GEMSTONES_PATH}
-                          className="block relative w-full aspect-[342/160] rounded-[6px] overflow-hidden shadow-xs border border-[#E8E1D5] hover:opacity-95 transition-opacity"
-                          onClick={() => setOpenMenu(null)}
-                        >
-                          <Image
-                            src="/images/bilva/banner-exact-gemstones-2x.jpg"
-                            alt="Stone Selection - Character in every stone."
-                            fill
-                            className="object-cover"
-                            priority
-                          />
-                        </Link>
+                        <MegaMenuFeatureCard
+                          feature={NAV_MENU_FEATURES.gemstones}
+                          onNavigate={() => setOpenMenu(null)}
+                        />
                       </div>
                     </div>
 
@@ -869,19 +890,10 @@ export function BilvaNavbar() {
 
                       {/* Col 4: Featured Gifting Card */}
                       <div className="w-[36%] pl-4 flex items-center justify-end">
-                        <Link
-                          href={GIFTING_PATH}
-                          className="block relative w-full aspect-[342/160] rounded-[6px] overflow-hidden shadow-xs border border-[#E8E1D5] hover:opacity-95 transition-opacity"
-                          onClick={() => setOpenMenu(null)}
-                        >
-                          <Image
-                            src="/images/bilva/banner-exact-gifting-2x.jpg"
-                            alt="The Art of Giving - Meaningful gifts, beautifully presented."
-                            fill
-                            className="object-cover"
-                            priority
-                          />
-                        </Link>
+                        <MegaMenuFeatureCard
+                          feature={NAV_MENU_FEATURES.gifting}
+                          onNavigate={() => setOpenMenu(null)}
+                        />
                       </div>
                     </div>
 

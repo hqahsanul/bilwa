@@ -15,13 +15,22 @@ import {
   BEST_SELLERS_CATALOGUE_PRODUCTS,
   BEST_SELLERS_HERO,
 } from "@/data/bilva/best-sellers";
+import type { BilvaCatalogPageProps } from "@/lib/bilva-catalog-page-props";
+import { mergeHeroChrome, shelfProductsToGoldCollection } from "@/lib/bilva-list-page-chrome";
 
-export function BilvaBestSellersPage() {
-  const hero = BEST_SELLERS_HERO;
+export function BilvaBestSellersPage({
+  chrome,
+  shelf,
+  nav,
+  footer,
+}: BilvaCatalogPageProps = {}) {
+  const hero = mergeHeroChrome(BEST_SELLERS_HERO, chrome);
+  const catalogueProducts =
+    shelfProductsToGoldCollection(shelf?.products) ?? BEST_SELLERS_CATALOGUE_PRODUCTS;
 
   return (
     <main className="bilva-page">
-      <BilvaNavbar />
+      <BilvaNavbar data={nav ?? undefined} />
       <MetalCollectionPageShell>
         <section className="relative w-full bg-[#FAF7F2]">
           <div className="grid w-full items-stretch lg:grid-cols-[minmax(0,44%)_minmax(0,1fr)]">
@@ -99,12 +108,9 @@ export function BilvaBestSellersPage() {
         <BilvaMetalBrowseWay config={BEST_SELLERS_BROWSE} />
       </MetalCollectionPageShell>
 
-      <BilvaMetalDiscoverSection
-        presetKey="best-sellers"
-        products={BEST_SELLERS_CATALOGUE_PRODUCTS}
-      />
+      <BilvaMetalDiscoverSection presetKey="best-sellers" products={catalogueProducts} />
       <BilvaMetalAssuranceBand variant="gold" />
-      <BilvaFooter showPreFooterCta />
+      <BilvaFooter showPreFooterCta data={footer ?? undefined} />
     </main>
   );
 }

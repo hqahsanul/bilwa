@@ -16,14 +16,30 @@ import {
   FOOTER_SHOP_LINKS,
 } from "@/data/bilva/footer";
 import { BilvaLogo } from "./bilva-logo";
+import type { BilvaFooterCmsPayload } from "@/lib/bilva-landing-page-props";
 
 export function BilvaFooter({
   showPreFooterCta = true,
   fullBleedEmerald = false,
+  data,
 }: {
   showPreFooterCta?: boolean;
   fullBleedEmerald?: boolean;
+  data?: BilvaFooterCmsPayload | null;
 }) {
+  const preCta = { ...FOOTER_PRE_CTA, ...data?.preCta };
+  const shopLinks = data?.shopLinks?.length ? data.shopLinks : FOOTER_SHOP_LINKS;
+  const careLinks = data?.careLinks?.length ? data.careLinks : FOOTER_CARE_LINKS;
+  const accountLinks = data?.accountLinks?.length ? data.accountLinks : FOOTER_ACCOUNT_LINKS;
+  const aboutLinks = data?.aboutLinks?.length ? data.aboutLinks : FOOTER_ABOUT_LINKS;
+  const legalLinks = data?.legalLinks?.length ? data.legalLinks : FOOTER_LEGAL_LINKS;
+  const newsletterPrompt =
+    data?.newsletterPrompt ??
+    "Product stories, new collections and thoughtful inspiration.";
+  const preCtaImageSrc = preCta.imageSrc ?? "/images/bilva/prefooter-lakshmi-ganesha-coins-raw.webp";
+  const preCtaImageAlt =
+    preCta.imageAlt ??
+    "Lakshmi 24K Gold Coin and Ganesha 999 Silver Coin on Limestone Pedestal";
   const [email, setEmail] = useState("");
   const [isSubscribed, setIsSubscribed] = useState(false);
 
@@ -46,34 +62,34 @@ export function BilvaFooter({
               {/* Eyebrow with gold horizontal rule */}
               <div className="flex items-center gap-3 mb-3">
                 <span className="text-[11px] sm:text-[12px] font-sans font-semibold tracking-[0.2em] text-[#A67C44] uppercase">
-                  THE NEXT CHAPTER IS YOURS
+                  {preCta.eyebrow}
                 </span>
                 <span className="w-14 sm:w-20 h-[1px] bg-[#C5A059]/70 inline-block" />
               </div>
 
               {/* Headline */}
               <h2 className="font-serif text-[34px] sm:text-[44px] lg:text-[50px] leading-[1.08] tracking-[-0.015em] text-[#0A2D23] font-semibold mb-4">
-                Find something worth keeping.
+                {preCta.headline}
               </h2>
 
               {/* Subheading */}
               <p className="font-sans text-[15px] sm:text-[16.5px] text-[#3D574D] font-normal leading-relaxed max-w-lg mb-8">
-                Explore thoughtfully chosen precious pieces and meaningful gifts.
+                {preCta.subcopy}
               </p>
 
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 sm:gap-7 w-full sm:w-auto">
                 {/* Primary Emerald Button */}
                 <Link
-                  href={FOOTER_PRE_CTA.primary.href}
+                  href={preCta.primary.href}
                   className="inline-flex items-center justify-center bg-[#025342] hover:bg-[#014134] active:scale-[0.98] text-[#FFFFFF] px-7 py-3.5 rounded-[3px] font-sans font-medium text-[14px] tracking-[0.02em] transition-all shadow-xs hover:shadow-md cursor-pointer w-full sm:w-auto"
                 >
-                  {FOOTER_PRE_CTA.primary.label}
+                  {preCta.primary.label}
                 </Link>
 
                 {/* Secondary Underlined Link */}
                 <Link
-                  href={FOOTER_PRE_CTA.secondary.href}
+                  href={preCta.secondary.href}
                   className="inline-flex items-center gap-2 text-[14.5px] font-serif font-medium text-[#0A2D23] hover:text-[#A67C44] transition-colors py-1 group cursor-pointer"
                 >
                   <span className="border-b border-[#0A2D23] group-hover:border-[#A67C44] transition-colors pb-0.5">
@@ -90,8 +106,8 @@ export function BilvaFooter({
             <div className="w-full lg:w-1/2 flex items-center justify-center lg:justify-end">
               <div className="relative w-full max-w-[500px] aspect-[504/278] rounded-[8px] overflow-hidden drop-shadow-lg">
                 <Image
-                  src="/images/bilva/prefooter-lakshmi-ganesha-coins-raw.webp"
-                  alt="Lakshmi 24K Gold Coin and Ganesha 999 Silver Coin on Limestone Pedestal"
+                  src={preCtaImageSrc}
+                  alt={preCtaImageAlt}
                   fill
                   className="object-cover object-center"
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -124,7 +140,7 @@ export function BilvaFooter({
               ? cn(BILVA_SITE_SHELL_CLASS, "bg-[#0C4338] pb-10 pt-6 text-[#E6EFE9] sm:pb-8 sm:pt-7")
               : cn(
                   BILVA_SITE_SHELL_CLASS,
-                  "bg-[#083D35] pb-10 pt-12 text-[#FFFFFF] sm:pt-14 sm:pb-12 lg:pt-14 lg:pb-12 overflow-hidden rounded-t-none rounded-b-[14px]",
+                  "bg-[#083D35] pb-10 pt-12 text-[#FFFFFF] sm:pt-14 sm:pb-12 lg:pt-14 lg:pb-12 overflow-hidden rounded-none",
                 )
           }
         >
@@ -143,7 +159,7 @@ export function BilvaFooter({
             {/* Right: Newsletter Signup */}
             <div className="w-full lg:w-auto">
               <p className="font-sans text-[13px] sm:text-[14px] text-[#B8D3C8] mb-2.5">
-                Product stories, new collections and thoughtful inspiration.
+                {newsletterPrompt}
               </p>
 
               {isSubscribed ? (
@@ -185,7 +201,7 @@ export function BilvaFooter({
               </h4>
               <div className="w-7 h-[1px] bg-[#C5A059] mt-1 mb-4" />
               <ul className="space-y-2.5 text-[13px] text-[#B8D3C8]">
-                {FOOTER_SHOP_LINKS.map((link) => (
+                {shopLinks.map((link) => (
                   <li key={link.label}>
                     <Link href={link.href} className="hover:text-white transition-colors block">
                       {link.label}
@@ -202,7 +218,7 @@ export function BilvaFooter({
               </h4>
               <div className="w-7 h-[1px] bg-[#C5A059] mt-1 mb-4" />
               <ul className="space-y-2.5 text-[13px] text-[#B8D3C8]">
-                {FOOTER_CARE_LINKS.map((link) => (
+                {careLinks.map((link) => (
                   <li key={link.label}>
                     <Link href={link.href} className="hover:text-white transition-colors block">
                       {link.label}
@@ -219,7 +235,7 @@ export function BilvaFooter({
               </h4>
               <div className="w-7 h-[1px] bg-[#C5A059] mt-1 mb-4" />
               <ul className="space-y-2.5 text-[13px] text-[#B8D3C8]">
-                {FOOTER_ACCOUNT_LINKS.map((link) => (
+                {accountLinks.map((link) => (
                   <li key={link.label}>
                     <Link href={link.href} className="hover:text-white transition-colors block">
                       {link.label}
@@ -236,7 +252,7 @@ export function BilvaFooter({
               </h4>
               <div className="w-7 h-[1px] bg-[#C5A059] mt-1 mb-4" />
               <ul className="space-y-2.5 text-[13px] text-[#B8D3C8]">
-                {FOOTER_ABOUT_LINKS.map((link) => (
+                {aboutLinks.map((link) => (
                   <li key={link.label}>
                     <Link href={link.href} className="hover:text-white transition-colors block">
                       {link.label}
@@ -253,7 +269,7 @@ export function BilvaFooter({
               </h4>
               <div className="w-7 h-[1px] bg-[#C5A059] mt-1 mb-4" />
               <ul className="space-y-2.5 text-[13px] text-[#B8D3C8]">
-                {FOOTER_LEGAL_LINKS.map((link) => (
+                {legalLinks.map((link) => (
                   <li key={link.label}>
                     <Link href={link.href} className="hover:text-white transition-colors block">
                       {link.label}

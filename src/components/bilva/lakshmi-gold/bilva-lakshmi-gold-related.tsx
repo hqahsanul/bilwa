@@ -6,6 +6,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, Heart } from "lucide-react";
 import { BILVA_SITE_FRAME_CLASS, BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
 import { GOLD_COINS_AND_BARS_PATH } from "@/lib/bilva-collection-routes";
 import { LAKSHMI_GOLD_COIN_DATA } from "@/data/bilva/lakshmi-gold-coin";
+import type { CatalogProductCard } from "@/lib/bilva-landing-content";
 
 function LeafMark() {
   return (
@@ -29,9 +30,29 @@ function HeartButton() {
   );
 }
 
-export function BilvaLakshmiGoldRelated() {
+export function BilvaLakshmiGoldRelated({
+  relatedTitle,
+  products,
+}: {
+  relatedTitle?: string;
+  products?: CatalogProductCard[] | null;
+} = {}) {
   const { related } = LAKSHMI_GOLD_COIN_DATA;
-  const items = related.items;
+  const title = relatedTitle?.trim() || related.title;
+  const items =
+    products?.length ?
+      products.map((product, index) => ({
+        id: product.sku,
+        featured: index === 0,
+        title: product.title,
+        meta: product.subtitle,
+        price: product.price,
+        priceNote: "",
+        imageSrc: product.imageSrc,
+        imageAlt: product.imageAlt,
+        href: product.href,
+      }))
+    : related.items;
 
   return (
     <section className="w-full select-none bg-[#F7F3EC]">
@@ -43,7 +64,7 @@ export function BilvaLakshmiGoldRelated() {
                 <span className="inline-block h-px w-5 bg-[#143028]" />
                 {related.eyebrow}
               </p>
-              <h2 className="mt-2 font-serif text-[clamp(2.15rem,3.5vw,2.85rem)] font-medium leading-[1.05] text-[#143028]">{related.title}</h2>
+              <h2 className="mt-2 font-serif text-[clamp(2.15rem,3.5vw,2.85rem)] font-medium leading-[1.05] text-[#143028]">{title}</h2>
               <p className="mt-2 font-sans text-[15px] text-[#6A736C]">{related.intro}</p>
             </div>
             <div className="flex items-center gap-3 pb-1">

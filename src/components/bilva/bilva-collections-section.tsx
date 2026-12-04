@@ -7,9 +7,22 @@ import { HOME_COLLECTIONS } from "@/data/bilva/collections";
 import { GOLD_COINS_AND_BARS_PATH } from "@/lib/bilva-collection-routes";
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
 
-const COLLECTIONS = HOME_COLLECTIONS;
+import type { BilvaLandingPageProps } from "@/lib/bilva-landing-page-props";
 
-export function BilvaCollectionsSection() {
+export function BilvaCollectionsSection({
+  data,
+}: {
+  data?: BilvaLandingPageProps["collections"];
+} = {}) {
+  const collections =
+    data?.tiles && data.tiles.length > 0 ? data.tiles : [...HOME_COLLECTIONS];
+  const eyebrow = data?.eyebrow ?? "CURATED WITH INTENTION";
+  const title = data?.title ?? "Explore our collections";
+  const subtitle =
+    data?.subtitle ?? "Precious metals, meaningful treasures, exceptional gifts.";
+  const viewAllHref = data?.viewAllHref ?? GOLD_COINS_AND_BARS_PATH;
+  const viewAllLabel = data?.viewAllLabel ?? "View all collections";
+
   return (
     <section
       id="explore-collections"
@@ -23,27 +36,27 @@ export function BilvaCollectionsSection() {
           <div>
             {/* Kicker / Eyebrow */}
             <span className="text-[11px] sm:text-[12px] font-sans font-semibold tracking-[0.22em] text-[#A67C44] uppercase block mb-1.5">
-              CURATED WITH INTENTION
+              {eyebrow}
             </span>
 
             {/* Main Headline */}
             <h2 className="font-serif text-[32px] sm:text-[40px] lg:text-[46px] leading-[1.12] tracking-[-0.015em] text-[#0A2D23] font-semibold">
-              Explore our collections
+              {title}
             </h2>
 
             {/* Subhead */}
             <p className="font-sans text-[14px] sm:text-[15.5px] text-[#425E53] font-normal mt-1">
-              Precious metals, meaningful treasures, exceptional gifts.
+              {subtitle}
             </p>
           </div>
 
           {/* Right Action: View all collections */}
           <div className="shrink-0 pb-1 w-full sm:w-auto">
             <Link
-              href={GOLD_COINS_AND_BARS_PATH}
+              href={viewAllHref}
               className="inline-flex items-center gap-1.5 text-[14px] sm:text-[15px] font-sans font-medium text-[#0A2D23] hover:text-[#A67C44] transition-colors border-b border-[#0A2D23] hover:border-[#A67C44] pb-0.5 group cursor-pointer max-sm:w-full max-sm:justify-between"
             >
-              <span>View all collections</span>
+              <span>{viewAllLabel}</span>
               <span className="text-[16px] leading-none transition-transform group-hover:translate-x-1">
                 →
               </span>
@@ -61,7 +74,7 @@ export function BilvaCollectionsSection() {
             gridTemplateRows: "212fr 187fr 173fr",
           }}
         >
-          {COLLECTIONS.map((item) => (
+          {collections.map((item) => (
             <Link
               key={item.id}
               href={item.href}
@@ -109,13 +122,13 @@ export function BilvaCollectionsSection() {
         <div className="hidden sm:grid lg:hidden grid-cols-2 gap-4">
           {/* Card 1: Gold coins & bars */}
           <Link
-            href={COLLECTIONS[0].href}
-            aria-label={`Explore ${COLLECTIONS[0].title} collection`}
+            href={collections[0].href}
+            aria-label={`Explore ${collections[0].title} collection`}
             className="group relative block w-full aspect-[4/3.5] overflow-hidden rounded-[2px] bg-[#0A2D23] cursor-pointer shadow-xs hover:shadow-lg"
           >
             <Image
-              src={COLLECTIONS[0].image}
-              alt={COLLECTIONS[0].alt}
+              src={collections[0].image}
+              alt={collections[0].alt}
               fill
               className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
               sizes="50vw"
@@ -123,7 +136,7 @@ export function BilvaCollectionsSection() {
             <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#02281F] via-[#02281F]/75 to-transparent pointer-events-none" />
             <div className="absolute inset-x-0 bottom-0 p-5 z-10 flex flex-col justify-end">
               <h3 className="font-serif text-[24px] font-semibold text-white tracking-[-0.01em] leading-tight">
-                {COLLECTIONS[0].title}
+                {collections[0].title}
               </h3>
               <div className="inline-flex items-center gap-1.5 font-sans text-[13px] text-white/90 group-hover:text-white mt-1.5">
                 <span>Explore collection</span>
@@ -136,13 +149,13 @@ export function BilvaCollectionsSection() {
 
           {/* Card 2: Silver coins & bars */}
           <Link
-            href={COLLECTIONS[1].href}
-            aria-label={`Explore ${COLLECTIONS[1].title} collection`}
+            href={collections[1].href}
+            aria-label={`Explore ${collections[1].title} collection`}
             className="group relative block w-full aspect-[4/3.5] overflow-hidden rounded-[2px] bg-[#0A2D23] cursor-pointer shadow-xs hover:shadow-lg"
           >
             <Image
-              src={COLLECTIONS[1].image}
-              alt={COLLECTIONS[1].alt}
+              src={collections[1].image}
+              alt={collections[1].alt}
               fill
               className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
               sizes="50vw"
@@ -150,7 +163,7 @@ export function BilvaCollectionsSection() {
             <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#02281F] via-[#02281F]/75 to-transparent pointer-events-none" />
             <div className="absolute inset-x-0 bottom-0 p-5 z-10 flex flex-col justify-end">
               <h3 className="font-serif text-[22px] font-semibold text-white tracking-[-0.01em] leading-tight">
-                {COLLECTIONS[1].title}
+                {collections[1].title}
               </h3>
               <div className="inline-flex items-center gap-1.5 font-sans text-[13px] text-white/90 group-hover:text-white mt-1.5">
                 <span>Explore collection</span>
@@ -163,13 +176,13 @@ export function BilvaCollectionsSection() {
 
           {/* Card 3: Rudraksh */}
           <Link
-            href={COLLECTIONS[2].href}
-            aria-label={`Explore ${COLLECTIONS[2].title} collection`}
+            href={collections[2].href}
+            aria-label={`Explore ${collections[2].title} collection`}
             className="group relative block w-full aspect-[4/3] overflow-hidden rounded-[2px] bg-[#0A2D23] cursor-pointer shadow-xs hover:shadow-lg"
           >
             <Image
-              src={COLLECTIONS[2].image}
-              alt={COLLECTIONS[2].alt}
+              src={collections[2].image}
+              alt={collections[2].alt}
               fill
               className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
               sizes="50vw"
@@ -177,7 +190,7 @@ export function BilvaCollectionsSection() {
             <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#02281F] via-[#02281F]/75 to-transparent pointer-events-none" />
             <div className="absolute inset-x-0 bottom-0 p-4 z-10 flex flex-col justify-end">
               <h3 className="font-serif text-[20px] font-semibold text-white tracking-[-0.01em] leading-tight">
-                {COLLECTIONS[2].title}
+                {collections[2].title}
               </h3>
               <div className="inline-flex items-center gap-1.5 font-sans text-[12.5px] text-white/90 group-hover:text-white mt-1">
                 <span>Explore collection</span>
@@ -190,13 +203,13 @@ export function BilvaCollectionsSection() {
 
           {/* Card 4: Gemstones */}
           <Link
-            href={COLLECTIONS[3].href}
-            aria-label={`Explore ${COLLECTIONS[3].title} collection`}
+            href={collections[3].href}
+            aria-label={`Explore ${collections[3].title} collection`}
             className="group relative block w-full aspect-[4/3] overflow-hidden rounded-[2px] bg-[#0A2D23] cursor-pointer shadow-xs hover:shadow-lg"
           >
             <Image
-              src={COLLECTIONS[3].image}
-              alt={COLLECTIONS[3].alt}
+              src={collections[3].image}
+              alt={collections[3].alt}
               fill
               className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
               sizes="50vw"
@@ -204,7 +217,7 @@ export function BilvaCollectionsSection() {
             <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#02281F] via-[#02281F]/75 to-transparent pointer-events-none" />
             <div className="absolute inset-x-0 bottom-0 p-4 z-10 flex flex-col justify-end">
               <h3 className="font-serif text-[20px] font-semibold text-white tracking-[-0.01em] leading-tight">
-                {COLLECTIONS[3].title}
+                {collections[3].title}
               </h3>
               <div className="inline-flex items-center gap-1.5 font-sans text-[12.5px] text-white/90 group-hover:text-white mt-1">
                 <span>Explore collection</span>
@@ -217,13 +230,13 @@ export function BilvaCollectionsSection() {
 
           {/* Card 5: Corporate gifting (Full width banner on tablet) */}
           <Link
-            href={COLLECTIONS[5].href}
-            aria-label={`Explore ${COLLECTIONS[5].title} collection`}
+            href={collections[5].href}
+            aria-label={`Explore ${collections[5].title} collection`}
             className="col-span-2 group relative block w-full aspect-[16/7] overflow-hidden rounded-[2px] bg-[#0A2D23] cursor-pointer shadow-xs hover:shadow-lg"
           >
             <Image
-              src={COLLECTIONS[5].image}
-              alt={COLLECTIONS[5].alt}
+              src={collections[5].image}
+              alt={collections[5].alt}
               fill
               className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
               sizes="100vw"
@@ -231,7 +244,7 @@ export function BilvaCollectionsSection() {
             <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#02281F] via-[#02281F]/75 to-transparent pointer-events-none" />
             <div className="absolute inset-x-0 bottom-0 p-5 z-10 flex flex-col justify-end">
               <h3 className="font-serif text-[24px] font-semibold text-white tracking-[-0.01em] leading-tight">
-                {COLLECTIONS[5].title}
+                {collections[5].title}
               </h3>
               <div className="inline-flex items-center gap-1.5 font-sans text-[13px] text-white/90 group-hover:text-white mt-1.5">
                 <span>Explore collection</span>
@@ -244,13 +257,13 @@ export function BilvaCollectionsSection() {
 
           {/* Card 6: Premium gifting (Full width banner on tablet) */}
           <Link
-            href={COLLECTIONS[4].href}
-            aria-label={`Explore ${COLLECTIONS[4].title} collection`}
+            href={collections[4].href}
+            aria-label={`Explore ${collections[4].title} collection`}
             className="col-span-2 group relative block w-full aspect-[16/7.5] overflow-hidden rounded-[2px] bg-[#0A2D23] cursor-pointer shadow-xs hover:shadow-lg"
           >
             <Image
-              src={COLLECTIONS[4].image}
-              alt={COLLECTIONS[4].alt}
+              src={collections[4].image}
+              alt={collections[4].alt}
               fill
               className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
               sizes="100vw"
@@ -258,7 +271,7 @@ export function BilvaCollectionsSection() {
             <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#02281F] via-[#02281F]/75 to-transparent pointer-events-none" />
             <div className="absolute inset-x-0 bottom-0 p-5 z-10 flex flex-col justify-end">
               <h3 className="font-serif text-[24px] font-semibold text-white tracking-[-0.01em] leading-tight">
-                {COLLECTIONS[4].title}
+                {collections[4].title}
               </h3>
               <div className="inline-flex items-center gap-1.5 font-sans text-[13px] text-white/90 group-hover:text-white mt-1.5">
                 <span>Explore collection</span>
@@ -274,7 +287,7 @@ export function BilvaCollectionsSection() {
         {/* 3. MOBILE ADAPTIVE STACK (< 640px)                                    */}
         {/* ===================================================================== */}
         <div className="grid sm:hidden grid-cols-1 gap-4">
-          {COLLECTIONS.map((item) => (
+          {collections.map((item) => (
             <Link
               key={`mobile-${item.id}`}
               href={item.href}

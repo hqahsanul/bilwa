@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CorporateGiftingPage from "@/routes/corporate-gifting";
+import { loadPageChrome } from "@/lib/bilva-landing-chrome-server";
 
 export const metadata: Metadata = {
   title: "Corporate Gifting | Sri Bilva Jewels",
@@ -7,4 +8,14 @@ export const metadata: Metadata = {
     "Recognition, beautifully given — distinctive precious-metal gifts for clients, teams and milestones. Explore Bilwa corporate gifting.",
 };
 
-export default CorporateGiftingPage;
+export default async function Page() {
+  const { chrome, shelf, global } = await loadPageChrome("corporate-gifting");
+  return (
+    <CorporateGiftingPage
+      chrome={chrome}
+      shelf={shelf}
+      nav={global.nav}
+      footer={global.footer}
+    />
+  );
+}

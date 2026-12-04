@@ -16,8 +16,10 @@ import { useBilvaBag } from "@/lib/bilva-bag-store";
 import { useBilvaToast } from "@/lib/bilva-toast";
 import { useBilvaWishlist } from "@/lib/bilva-wishlist-store";
 
+import type { BilvaLandingPageProps } from "@/lib/bilva-landing-page-props";
+
 /** Homepage strip: featured four first, then more catalogue items so arrows can scroll. */
-const products: BestSellerProduct[] = (() => {
+function buildDefaultBestSellerProducts(): BestSellerProduct[] {
   const featured = [...BEST_SELLER_PRODUCTS];
   const featuredIds = new Set(featured.map((p) => p.id));
   const extras = BEST_SELLERS_CATALOGUE_PRODUCTS.filter((p) => !featuredIds.has(p.id))
@@ -35,9 +37,22 @@ const products: BestSellerProduct[] = (() => {
       }),
     );
   return [...featured, ...extras];
-})();
+}
 
-export function BilvaBestSellers() {
+export function BilvaBestSellers({
+  data,
+}: {
+  data?: BilvaLandingPageProps["bestSellers"];
+} = {}) {
+  const products =
+    data?.products && data.products.length > 0
+      ? data.products
+      : buildDefaultBestSellerProducts();
+  const eyebrow = data?.eyebrow ?? "CUSTOMER FAVOURITES";
+  const title = data?.title ?? "Best Sellers";
+  const subtitle = data?.subtitle ?? "Treasured choices from our retail collections.";
+  const viewAllHref = data?.viewAllHref ?? BEST_SELLERS_PATH;
+  const viewAllLabel = data?.viewAllLabel ?? "View all best sellers";
   const [activeSlide, setActiveSlide] = useState(0);
   const { has: isWishlisted, toggle: toggleWishlistItem } = useBilvaWishlist();
   const { add: addToBag, has: isInBag, remove: removeFromBag } = useBilvaBag();
@@ -141,7 +156,7 @@ export function BilvaBestSellers() {
           {/* Eyebrow with gold divider line */}
           <div className="flex items-center gap-3 mb-2">
             <span className="text-[11px] sm:text-[12px] font-sans font-semibold tracking-[0.22em] text-[#A67C44] uppercase">
-              CUSTOMER FAVOURITES
+              {eyebrow}
             </span>
             <span className="w-10 sm:w-12 h-[1px] bg-[#C5A059]/70" />
           </div>
@@ -153,7 +168,7 @@ export function BilvaBestSellers() {
                   id="best-sellers-heading"
                   className="font-serif text-[34px] sm:text-[42px] lg:text-[46px] leading-[1.1] tracking-[-0.015em] text-[#0A2D23] font-semibold"
                 >
-                  Best Sellers
+                  {title}
                 </h2>
 
                 {/* Mobile: arrows beside title (aligned to headline) */}
@@ -178,15 +193,15 @@ export function BilvaBestSellers() {
               </div>
 
               <p className="font-sans text-[14.5px] sm:text-[16px] text-[#425E53] font-normal mt-1.5">
-                Treasured choices from our retail collections.
+                {subtitle}
               </p>
 
               {/* Mobile-only view-all (desktop uses the right-side link) */}
               <Link
-                href={BEST_SELLERS_PATH}
+                href={viewAllHref}
                 className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-sans font-medium text-[#0A2D23] hover:text-[#A67C44] transition-colors border-b border-[#0A2D23] hover:border-[#A67C44] pb-0.5 group cursor-pointer sm:hidden"
               >
-                <span>View all best sellers</span>
+                <span>{viewAllLabel}</span>
                 <span className="text-[15px] leading-none transition-transform group-hover:translate-x-1">
                   →
                 </span>
@@ -196,10 +211,10 @@ export function BilvaBestSellers() {
             {/* Tablet/desktop: view-all + arrows */}
             <div className="hidden sm:flex items-center gap-6 shrink-0 pb-1">
               <Link
-                href={BEST_SELLERS_PATH}
+                href={viewAllHref}
                 className="text-[14.5px] font-sans font-medium text-[#0A2D23] hover:text-[#A67C44] transition-colors border-b border-[#0A2D23] hover:border-[#A67C44] pb-0.5 group cursor-pointer inline-flex items-center gap-1.5"
               >
-                <span>View all best sellers</span>
+                <span>{viewAllLabel}</span>
                 <span className="text-[15px] leading-none transition-transform group-hover:translate-x-1">
                   →
                 </span>
@@ -244,7 +259,7 @@ export function BilvaBestSellers() {
                 className="group flex w-full min-w-full max-w-full shrink-0 snap-start flex-[0_0_100%] flex-col bg-[#FAF8F5] rounded-[8px] border border-[#E7DFD3] hover:border-[#C5A059]/80 shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition-all duration-300 overflow-hidden select-text sm:min-w-0 sm:max-w-none sm:flex-[0_0_calc((100%-1.25rem)/2)] lg:flex-[0_0_calc((100%-4.5rem)/4)]"
               >
                 {/* 1. TOP PHOTO CONTAINER */}
-                <div className="relative w-full aspect-[238/248] overflow-hidden bg-[#EAE2D5]">
+                <div className="relative w-full aspect-[238/200] overflow-hidden bg-[#EAE2D5]">
                   <Image
                     src={item.imageSrc}
                     alt={item.imageAlt}
@@ -284,32 +299,32 @@ export function BilvaBestSellers() {
                 </div>
 
                 {/* 2. CARD CONTENT CONTAINER */}
-                <div className="flex flex-col flex-1 p-5 sm:p-5.5 justify-between">
+                <div className="flex flex-col flex-1 px-4 pb-3.5 pt-3.5 sm:px-4.5 sm:pb-4 sm:pt-4 justify-between">
                   <div>
                     {/* Title */}
-                    <h3 className="font-serif text-[20px] sm:text-[22px] text-[#0A2D23] font-semibold leading-snug group-hover:text-[#8D6B30] transition-colors">
+                    <h3 className="font-serif text-[18px] sm:text-[20px] text-[#0A2D23] font-semibold leading-snug group-hover:text-[#8D6B30] transition-colors">
                       {item.title}
                     </h3>
 
                     {/* Specifications */}
-                    <p className="font-sans text-[13.5px] sm:text-[14.5px] text-[#4F675D] font-normal mt-1 mb-3">
+                    <p className="font-sans text-[13px] sm:text-[13.5px] text-[#4F675D] font-normal mt-0.5 mb-2">
                       {item.subtitle}
                     </p>
 
                     {/* Price */}
-                    <div className="font-sans text-[24px] sm:text-[25px] font-bold text-[#0A2D23] tracking-tight">
+                    <div className="font-sans text-[21px] sm:text-[22px] font-bold text-[#0A2D23] tracking-tight">
                       {item.price}
                     </div>
                   </div>
 
                   {/* Actions: Add to bag + View details */}
-                  <div className="mt-5 space-y-2.5">
+                  <div className="mt-3.5 space-y-1.5">
                     {/* Add to bag Button */}
                     <button
                       type="button"
                       onClick={() => handleAddToBag(item)}
                       aria-disabled={isAdded}
-                      className={`w-full py-2.5 sm:py-3 px-4 rounded-[6px] text-[14.5px] font-sans font-medium tracking-[0.02em] transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 active:scale-[0.99] shadow-xs ${
+                      className={`w-full py-2 sm:py-2.5 px-4 rounded-[6px] text-[13.5px] sm:text-[14px] font-sans font-medium tracking-[0.02em] transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 active:scale-[0.99] shadow-xs ${
                         isAdded
                           ? "bg-[#1E5D48] text-white"
                           : "bg-[#064E3B] hover:bg-[#033629] text-white hover:shadow-md"
@@ -326,10 +341,10 @@ export function BilvaBestSellers() {
                     </button>
 
                     {/* View details Link */}
-                    <div className="text-center pt-0.5">
+                    <div className="text-center">
                       <Link
                         href={item.href}
-                        className="inline-flex items-center gap-1 text-[14px] font-sans font-medium text-[#0A2D23] hover:text-[#A67C44] underline hover:no-underline transition-colors pb-0.5"
+                        className="inline-flex items-center gap-1 text-[13px] font-sans font-medium text-[#0A2D23] hover:text-[#A67C44] underline hover:no-underline transition-colors pb-0.5"
                       >
                         <span>View details</span>
                       </Link>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { LEGACY_STATS } from "@/data/bilva/legacy";
+import type { BilvaLandingPageProps } from "@/lib/bilva-landing-page-props";
 import { BILVA_SITE_FRAME_CLASS } from "@/lib/bilva-site-shell";
 import { cn } from "@/lib/utils";
 
@@ -128,7 +129,26 @@ function StoryOrnament() {
 /**
  * Port of bilwa-story-section.html — photo + copy top band, clarity bottom band.
  */
-export function BilvaLegacySection() {
+export function BilvaLegacySection({
+  data,
+}: {
+  data?: BilvaLandingPageProps["legacy"];
+} = {}) {
+  const imageSrc = data?.imageSrc ?? "/images/bilva/legacy-story-workshop.png";
+  const imageAlt =
+    data?.imageAlt ?? "Master jeweler examining a gold coin with a loupe at a workshop bench";
+  const photoCaption = data?.caption ?? "A century in\nprecious metals";
+  const eyebrow = data?.eyebrow ?? "Rooted in experience";
+  const headline = data?.headline ?? "A legacy of trust.\nA new way to treasure.";
+  const body =
+    data?.body ??
+    "Bilwa brings generations of bullion experience into a thoughtful online experience — combining trusted sourcing with more expressive coins, bars and gifts.";
+  const ctaHref = data?.ctaHref ?? "#our-story";
+  const ctaLabel = data?.ctaLabel ?? "Discover our story →";
+  const stats =
+    data?.stats?.map((s) => ({ title: s.value, body: s.label })) ?? [...LEGACY_STATS];
+  const headlineLines = headline.split("\n");
+
   return (
     <section
       id="legacy-trust"
@@ -144,8 +164,8 @@ export function BilvaLegacySection() {
           <div className="story-media relative z-[2] min-h-0 min-w-0 bg-[#3a2412] max-md:aspect-[4/3.4] md:min-h-full">
             <div className="photo absolute inset-0 overflow-hidden">
               <Image
-                src="/images/bilva/legacy-story-workshop.png"
-                alt="Master jeweler examining a gold coin with a loupe at a workshop bench"
+                src={imageSrc}
+                alt={imageAlt}
                 fill
                 className="block h-full w-full object-cover"
                 sizes="(max-width: 760px) 100vw, 536px"
@@ -168,9 +188,12 @@ export function BilvaLegacySection() {
                   "linear-gradient(90deg, rgba(8,58,44,.96) 0%, rgba(8,58,44,.9) 65%, rgba(8,58,44,0) 100%)",
               }}
             >
-              A century in
-              <br />
-              precious metals
+              {photoCaption.split("\n").map((line, i, arr) => (
+                <span key={`${line}-${i}`}>
+                  {line}
+                  {i < arr.length - 1 ? <br /> : null}
+                </span>
+              ))}
             </div>
           </div>
 
@@ -193,7 +216,7 @@ export function BilvaLegacySection() {
                 fontSize: "clamp(0.7rem, 1.5cqw, 1.1rem)",
               }}
             >
-              Rooted in experience
+              {eyebrow}
             </p>
 
             <h2
@@ -205,23 +228,26 @@ export function BilvaLegacySection() {
                 margin: "2.2cqw 0",
               }}
             >
-              A legacy of trust.
-              <br />A new way to treasure.
+              {headlineLines.map((line, i) => (
+                <span key={`${line}-${i}`}>
+                  {line}
+                  {i < headlineLines.length - 1 ? <br /> : null}
+                </span>
+              ))}
             </h2>
 
             <p
               className="max-w-[29em] leading-[1.55] text-[#f1f4f1]"
               style={{ fontSize: "clamp(0.85rem, 1.72cqw, 1.25rem)" }}
             >
-              Bilwa brings generations of bullion experience into a thoughtful online experience —
-              combining trusted sourcing with more expressive coins, bars and gifts.
+              {body}
             </p>
 
             <div
               className="stats grid items-start max-md:gap-[18px] md:grid-cols-[0.9fr_0.95fr_1.25fr]"
               style={{ margin: "3.2cqw 0 3.4cqw" }}
             >
-              {LEGACY_STATS.map((stat, index) => (
+              {stats.map((stat, index) => (
                 <div
                   key={stat.title}
                   className={[
@@ -253,7 +279,7 @@ export function BilvaLegacySection() {
             </div>
 
             <Link
-              href="#our-story"
+              href={ctaHref}
               className="btn inline-block self-start border-0 transition-[filter] hover:brightness-[1.06]"
               style={{
                 padding: "max(1.5cqw, 14px) max(2.2cqw, 22px)",
@@ -267,7 +293,7 @@ export function BilvaLegacySection() {
                   "0 0.6cqw 1.8cqw rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.5)",
               }}
             >
-              Discover our story →
+              {ctaLabel}
             </Link>
           </div>
         </div>

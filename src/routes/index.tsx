@@ -12,22 +12,38 @@ import { BilvaGiftingSection } from "@/components/bilva/bilva-gifting-section";
 import { BilvaHowItWorksSection } from "@/components/bilva/bilva-how-it-works-section";
 import { BilvaConfidenceSection } from "@/components/bilva/bilva-confidence-section";
 import { BilvaFooter } from "@/components/bilva/bilva-footer";
+import type { BilvaLandingPageProps } from "@/lib/bilva-landing-page-props";
 
-export default function BilvaLandingPage() {
+export type { BilvaLandingPageProps, BilvaNavCmsPayload, BilvaFooterCmsPayload } from "@/lib/bilva-landing-page-props";
+
+export default function BilvaLandingPage({
+  hero,
+  metalRates,
+  collections,
+  bestSellers,
+  signature,
+  legacy,
+  smallDenominations,
+  gifting,
+  howItWorks,
+  confidence,
+  nav,
+  footer,
+}: BilvaLandingPageProps) {
   return (
     <main className="bilva-page">
-      <BilvaNavbar />
-      <BilvaHero />
-      <BilvaMetalRates />
-      <BilvaCollectionsSection />
-      <BilvaBestSellers />
-      <BilvaSignatureCollection />
-      <BilvaLegacySection />
-      <BilvaSmallDenominations />
-      <BilvaGiftingSection />
-      <BilvaHowItWorksSection />
-      <BilvaConfidenceSection />
-      <BilvaFooter />
+      <BilvaNavbar data={nav ?? undefined} />
+      <BilvaHero data={hero ?? undefined} />
+      <BilvaMetalRates data={metalRates ?? undefined} />
+      <BilvaCollectionsSection data={collections ?? undefined} />
+      <BilvaBestSellers data={bestSellers ?? undefined} />
+      <BilvaSignatureCollection data={signature ?? undefined} />
+      <BilvaLegacySection data={legacy ?? undefined} />
+      <BilvaSmallDenominations data={smallDenominations ?? undefined} />
+      <BilvaGiftingSection data={gifting ?? undefined} />
+      <BilvaHowItWorksSection data={howItWorks ?? undefined} />
+      <BilvaConfidenceSection data={confidence ?? undefined} />
+      <BilvaFooter data={footer ?? undefined} />
     </main>
   );
 }

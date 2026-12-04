@@ -5,9 +5,28 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
 import { LAKSHMI_SILVER_COIN_DATA } from "@/data/bilva/lakshmi-silver-coin";
+import type { CatalogProductCard } from "@/lib/bilva-landing-content";
 
-export function BilvaLakshmiSilverRelated() {
+export function BilvaLakshmiSilverRelated({
+  relatedTitle,
+  products,
+}: {
+  relatedTitle?: string;
+  products?: CatalogProductCard[] | null;
+} = {}) {
   const { related } = LAKSHMI_SILVER_COIN_DATA;
+  const title = relatedTitle?.trim() || related.title;
+  const shelfItems =
+    products?.length ?
+      products.map((product) => ({
+        id: product.sku,
+        title: product.title,
+        subtitle: product.subtitle,
+        imageSrc: product.imageSrc,
+        imageAlt: product.imageAlt,
+        href: product.href,
+      }))
+    : related.items;
 
   return (
     <section
@@ -25,7 +44,7 @@ export function BilvaLakshmiSilverRelated() {
           id="silver-related-heading"
           className="mt-2 font-serif text-[clamp(2.1rem,3.4vw,2.85rem)] font-medium leading-[1.12] tracking-[-0.015em] text-[#12352A]"
         >
-          {related.title}
+          {title}
         </h2>
 
         {/* Gold accent bar matching Figma */}
@@ -33,7 +52,7 @@ export function BilvaLakshmiSilverRelated() {
 
         {/* 3 Related Items Grid with Parallelogram Clipped Images */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-6 lg:gap-8">
-          {related.items.map((item) => (
+          {shelfItems.map((item) => (
             <article key={item.id} className="group">
               <Link
                 href={item.href}

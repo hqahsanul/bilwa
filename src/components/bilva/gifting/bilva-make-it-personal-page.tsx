@@ -15,14 +15,15 @@ import {
   MAKE_IT_PERSONAL_DATA,
   type PresentationOption,
 } from "@/data/bilva/make-it-personal";
+import type { RichPagePayload } from "@/lib/bilva-landing-chrome-server";
 import styles from "./bilva-make-it-personal-page.module.css";
 
-export function BilvaMakeItPersonalPage() {
+export function BilvaMakeItPersonalPage({ rich }: { rich?: RichPagePayload | null } = {}) {
   const {
-    heading,
-    subtitle,
-    heroImageSrc,
-    heroImageAlt,
+    heading: staticHeading,
+    subtitle: staticSubtitle,
+    heroImageSrc: staticHeroImageSrc,
+    heroImageAlt: staticHeroImageAlt,
     presentationTitle,
     presentationSubtitle,
     presentationOptions,
@@ -45,6 +46,10 @@ export function BilvaMakeItPersonalPage() {
     addedStatus,
     skippedStatus,
   } = MAKE_IT_PERSONAL_DATA;
+  const heading = rich?.title?.trim() || staticHeading;
+  const subtitle = rich?.subtitle?.trim() || staticSubtitle;
+  const heroImageSrc = rich?.heroImageSrc?.trim() || staticHeroImageSrc;
+  const heroImageAlt = rich?.heroImageAlt?.trim() || staticHeroImageAlt;
 
   const headingId = useId();
   const messageInputId = useId();

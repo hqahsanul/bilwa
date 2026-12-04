@@ -64,6 +64,42 @@ export const NAV_GIFTING_PERSONALISE = [
   { label: "Corporate Enquiries", href: CORPORATE_ENQUIRY_PATH },
 ] as const;
 
+/** Mega-menu featured cards — photos from Sri Bilwa-eComm/Category Images */
+export const NAV_MENU_FEATURES = {
+  goldSilver: {
+    href: GOLD_COINS_AND_BARS_PATH,
+    imageSrc: "/images/bilva/menu/gold-silver.png",
+    imageAlt: "Bilwa gold coin and silver bar keepsakes",
+    eyebrow: "THE BILWA SIGNATURE",
+    headline: "Precious metals, thoughtfully made.",
+    cta: "Explore the collection",
+  },
+  rudraksh: {
+    href: RUDRAKSH_COLLECTION_PATH,
+    imageSrc: "/images/bilva/menu/rudraksh.png",
+    imageAlt: "Rudraksha bead on ivory silk",
+    eyebrow: "THE BILWA SELECTION",
+    headline: "Chosen with care. Rooted in meaning.",
+    cta: "Explore Rudraksh",
+  },
+  gemstones: {
+    href: GEMSTONES_PATH,
+    imageSrc: "/images/bilva/menu/gemstones.png",
+    imageAlt: "Emerald, sapphire and ruby on silk and stone",
+    eyebrow: "STONE SELECTION",
+    headline: "Character in every stone.",
+    cta: "Explore Stones",
+  },
+  gifting: {
+    href: GIFTING_PATH,
+    imageSrc: "/images/bilva/menu/gifting.png",
+    imageAlt: "Bilwa gift box with gold ribbon and coin",
+    eyebrow: "THE ART OF GIVING",
+    headline: "Meaningful gifts, beautifully presented.",
+    cta: "Explore Gifts",
+  },
+} as const;
+
 export type NavAccountMenuItem = {
   id: string;
   label: string;

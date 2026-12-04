@@ -7,17 +7,26 @@ import { BilvaLakshmiGoldSelection } from "@/components/bilva/lakshmi-gold/bilva
 import { BilvaLakshmiGoldAuthenticity } from "@/components/bilva/lakshmi-gold/bilva-lakshmi-gold-authenticity";
 import { BilvaLakshmiGoldReviews } from "@/components/bilva/lakshmi-gold/bilva-lakshmi-gold-reviews";
 import { BilvaLakshmiGoldRelated } from "@/components/bilva/lakshmi-gold/bilva-lakshmi-gold-related";
+import type { BilvaPdpChromePageProps } from "@/lib/bilva-pdp-chrome-props";
 
-export default function LakshmiGoldCoinPage() {
+export default function LakshmiGoldCoinPage({
+  nav,
+  footer,
+  pdp,
+  relatedProducts,
+}: BilvaPdpChromePageProps) {
   return (
     <main className="bilva-page">
-      <BilvaNavbar />
+      <BilvaNavbar data={nav ?? undefined} />
       <BilvaLakshmiGoldHero />
       <BilvaLakshmiGoldSelection />
       <BilvaLakshmiGoldAuthenticity />
       <BilvaLakshmiGoldReviews />
-      <BilvaLakshmiGoldRelated />
-      <BilvaFooter showPreFooterCta={false} />
+      <BilvaLakshmiGoldRelated
+        relatedTitle={pdp?.relatedTitle}
+        products={relatedProducts ?? undefined}
+      />
+      <BilvaFooter showPreFooterCta={false} data={footer ?? undefined} />
     </main>
   );
 }

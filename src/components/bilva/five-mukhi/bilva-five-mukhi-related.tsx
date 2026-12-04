@@ -5,9 +5,28 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BILVA_SITE_FRAME_CLASS, BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
 import { FIVE_MUKHI_DATA } from "@/data/bilva/five-mukhi-rudraksha";
+import type { CatalogProductCard } from "@/lib/bilva-landing-content";
 
-export function BilvaFiveMukhiRelated() {
+export function BilvaFiveMukhiRelated({
+  relatedTitle,
+  products,
+}: {
+  relatedTitle?: string;
+  products?: CatalogProductCard[] | null;
+} = {}) {
   const { related } = FIVE_MUKHI_DATA;
+  const title = relatedTitle?.trim() || related.title;
+  const shelfItems =
+    products?.length ?
+      products.map((product) => ({
+        id: product.sku,
+        title: product.title,
+        subtitle: product.subtitle,
+        imageSrc: product.imageSrc,
+        imageAlt: product.imageAlt,
+        href: product.href,
+      }))
+    : related.items;
 
   return (
     <section
@@ -20,11 +39,11 @@ export function BilvaFiveMukhiRelated() {
             id="related-rudraksha-heading"
             className="font-serif text-[clamp(2rem,3.5vw,2.85rem)] font-medium leading-[1.14] tracking-[-0.01em] text-[#0A2D23]"
           >
-            {related.title}
+            {title}
           </h2>
 
           <div className="mt-8 grid grid-cols-1 gap-7 md:grid-cols-3 md:gap-6 lg:mt-10 lg:gap-8">
-            {related.items.map((item) => (
+            {shelfItems.map((item) => (
               <article key={item.id} className="group flex flex-col">
                 <Link
                   href={item.href}

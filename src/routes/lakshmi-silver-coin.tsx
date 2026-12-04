@@ -8,18 +8,27 @@ import { BilvaLakshmiSilverAuthenticity } from "@/components/bilva/lakshmi-silve
 import { BilvaLakshmiSilverReviews } from "@/components/bilva/lakshmi-silver/bilva-lakshmi-silver-reviews";
 import { BilvaLakshmiSilverRelated } from "@/components/bilva/lakshmi-silver/bilva-lakshmi-silver-related";
 import { BilvaLakshmiSilverFaq } from "@/components/bilva/lakshmi-silver/bilva-lakshmi-silver-faq";
+import type { BilvaPdpChromePageProps } from "@/lib/bilva-pdp-chrome-props";
 
-export default function LakshmiSilverCoinPage() {
+export default function LakshmiSilverCoinPage({
+  nav,
+  footer,
+  pdp,
+  relatedProducts,
+}: BilvaPdpChromePageProps) {
   return (
     <main className="bilva-page">
-      <BilvaNavbar />
+      <BilvaNavbar data={nav ?? undefined} />
       <BilvaLakshmiSilverHero />
       <BilvaLakshmiSilverPurchase />
       <BilvaLakshmiSilverAuthenticity />
       <BilvaLakshmiSilverReviews />
-      <BilvaLakshmiSilverRelated />
+      <BilvaLakshmiSilverRelated
+        relatedTitle={pdp?.relatedTitle}
+        products={relatedProducts ?? undefined}
+      />
       <BilvaLakshmiSilverFaq />
-      <BilvaFooter showPreFooterCta={false} />
+      <BilvaFooter showPreFooterCta={false} data={footer ?? undefined} />
     </main>
   );
 }

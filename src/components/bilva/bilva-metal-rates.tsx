@@ -10,7 +10,19 @@ import { cn } from "@/lib/utils";
 
 const SMALL_DENOMINATIONS_GOLD_HREF = `${GOLD_COINS_AND_BARS_PATH}?weight=${encodeURIComponent("1–10 g")}#collection`;
 
-export function BilvaMetalRates() {
+export function BilvaMetalRates({
+  data,
+}: {
+  data?: Record<string, string> | null;
+} = {}) {
+  const sectionEyebrow = data?.["eyebrow"] ?? "TRANSPARENCY IN EVERY GRAM";
+  const sectionTitle = data?.["title"] ?? "Today’s precious metal rates";
+  const sectionSubtitle =
+    data?.["disclaimer"] ??
+    "Market intelligence to help you make an informed buying decision.";
+  const ctaHref = data?.["ctaHref"] ?? SMALL_DENOMINATIONS_GOLD_HREF;
+  const ctaLabel = data?.["ctaLabel"] ?? "Begin with a smaller piece";
+
   return (
     <section className="relative w-full bg-[#FAF7F2] py-6 sm:py-8 lg:py-10 select-none border-t border-[#EAE3D6]">
       <div
@@ -55,19 +67,19 @@ export function BilvaMetalRates() {
             {/* Kicker / Eyebrow with gold horizontal trailing rule */}
             <div className="flex items-center gap-3 mb-2">
               <span className="text-[11px] sm:text-[12px] font-sans font-semibold tracking-[0.22em] text-[#A67C44] uppercase">
-                TRANSPARENCY IN EVERY GRAM
+                {sectionEyebrow}
               </span>
               <span className="w-16 sm:w-20 h-[1px] bg-[#C5A059]/70 inline-block" />
             </div>
 
             {/* Main Headline */}
             <h2 className="font-serif text-[36px] sm:text-[44px] lg:text-[48px] leading-[1.1] tracking-[-0.015em] text-[#0A2D23] font-bold">
-              Today’s precious metal rates
+              {sectionTitle}
             </h2>
 
             {/* Subtitle */}
             <p className="font-sans text-[15px] sm:text-[16.5px] text-[#355046] font-medium mt-1">
-              Market intelligence to help you make an informed buying decision.
+              {sectionSubtitle}
             </p>
           </div>
 
@@ -446,7 +458,7 @@ export function BilvaMetalRates() {
           {/* Center: Editorial Copy */}
           <div className="flex-1 text-center md:text-left z-10">
             <h3 className="font-serif text-[23px] sm:text-[26px] lg:text-[28px] font-bold text-[#0A2D23] leading-snug">
-              Begin with a smaller piece
+              {ctaLabel}
             </h3>
             <p className="font-sans text-[14px] sm:text-[15.5px] font-medium text-[#2E4B40] mt-0.5 max-w-xl">
               Explore thoughtfully sized gold and silver coins, made for meaningful beginnings.
@@ -456,7 +468,7 @@ export function BilvaMetalRates() {
           {/* Right: CTA Pill Button */}
           <div className="shrink-0 z-10">
             <Link
-              href={SMALL_DENOMINATIONS_GOLD_HREF}
+              href={ctaHref}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-full bg-[#0B4437] hover:bg-[#07352B] active:scale-[0.98] text-[#FFFFFF] font-sans text-[14px] sm:text-[15px] font-semibold tracking-[0.02em] shadow-xs hover:shadow-md transition-all cursor-pointer"
             >
               <span className="sm:hidden">Small denominations</span>

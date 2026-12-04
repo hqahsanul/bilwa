@@ -10,11 +10,20 @@ import { BilvaMetalAssuranceBand } from "@/components/bilva/gold-collection/bilv
 import { BilvaMetalCollectionCta } from "@/components/bilva/gold-collection/bilva-gold-collection-cta";
 import type { MetalCollectionPageConfig } from "@/components/bilva/gold-collection/metal-collection-page-config";
 import { MetalCollectionPageShell } from "@/components/bilva/gold-collection/metal-collection-page-shell";
+import type { BilvaFooterCmsPayload, BilvaNavCmsPayload } from "@/lib/bilva-landing-page-props";
 
-export function BilvaMetalCollectionPage({ config }: { config: MetalCollectionPageConfig }) {
+export function BilvaMetalCollectionPage({
+  config,
+  nav,
+  footer,
+}: {
+  config: MetalCollectionPageConfig;
+  nav?: BilvaNavCmsPayload | null;
+  footer?: BilvaFooterCmsPayload | null;
+}) {
   return (
     <main className="bilva-page">
-      <BilvaNavbar />
+      <BilvaNavbar data={nav ?? undefined} />
       <MetalCollectionPageShell>
           <BilvaMetalCollectionHero
             config={config.hero}
@@ -34,6 +43,7 @@ export function BilvaMetalCollectionPage({ config }: { config: MetalCollectionPa
       <BilvaFooter
         showPreFooterCta={config.showFooterPreCta}
         fullBleedEmerald={config.footerFullBleed}
+        data={footer ?? undefined}
       />
     </main>
   );

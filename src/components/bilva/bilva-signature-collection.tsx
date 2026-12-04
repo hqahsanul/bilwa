@@ -12,10 +12,23 @@ import {
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
 import { useBilvaWishlist } from "@/lib/bilva-wishlist-store";
 import { cn } from "@/lib/utils";
+import type { BilvaLandingPageProps } from "@/lib/bilva-landing-page-props";
 
-export function BilvaSignatureCollection() {
+export function BilvaSignatureCollection({
+  data,
+}: {
+  data?: BilvaLandingPageProps["signature"];
+} = {}) {
+  const sectionEyebrow = data?.eyebrow ?? SIGNATURE_SECTION.eyebrow;
+  const sectionHeadline = data?.title ?? SIGNATURE_SECTION.headline;
+  const sectionSubcopy = data?.subtitle ?? SIGNATURE_SECTION.subcopy;
+  const exploreAllHref = data?.viewAllHref ?? SIGNATURE_SECTION.exploreAllHref;
+  const exploreAllLabel = data?.viewAllLabel ?? SIGNATURE_SECTION.exploreAllLabel;
+  const featured = data?.signatureProducts?.featured ?? SIGNATURE_FEATURED;
+  const stack = data?.signatureProducts?.stack ?? SIGNATURE_STACK;
+
   const { has: isWishlisted, toggle: toggleWishlistItem } = useBilvaWishlist();
-  const featuredSaved = isWishlisted(SIGNATURE_FEATURED.id);
+  const featuredSaved = isWishlisted(featured.id);
 
   return (
     <section
@@ -27,25 +40,25 @@ export function BilvaSignatureCollection() {
         <div className="mb-7 flex flex-col gap-4 sm:mb-9 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <span className="mb-1.5 block font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-[#A67C44] sm:text-[12px]">
-              {SIGNATURE_SECTION.eyebrow}
+              {sectionEyebrow}
             </span>
             <h2
               id="signature-heading"
               className="font-serif text-[32px] font-semibold leading-[1.12] tracking-[-0.015em] text-[#0A2D23] sm:text-[40px] lg:text-[46px]"
             >
-              {SIGNATURE_SECTION.headline}
+              {sectionHeadline}
             </h2>
             <p className="mt-1 font-sans text-[14px] font-normal text-[#425E53] sm:text-[15.5px]">
-              {SIGNATURE_SECTION.subcopy}
+              {sectionSubcopy}
             </p>
           </div>
 
           <div className="shrink-0 pb-1">
             <Link
-              href={SIGNATURE_SECTION.exploreAllHref}
+              href={exploreAllHref}
               className="group inline-flex cursor-pointer items-center gap-1.5 border-b border-[#0A2D23] pb-0.5 font-sans text-[14px] font-medium text-[#0A2D23] transition-colors hover:border-[#A67C44] hover:text-[#A67C44] sm:text-[15px]"
             >
-              <span>{SIGNATURE_SECTION.exploreAllLabel}</span>
+              <span>{exploreAllLabel}</span>
               <span className="text-[16px] leading-none transition-transform group-hover:translate-x-1">
                 →
               </span>
@@ -56,8 +69,8 @@ export function BilvaSignatureCollection() {
         <div className="grid grid-cols-1 items-stretch gap-5 sm:gap-6 lg:grid-cols-2 lg:gap-7">
           <div className="group relative flex min-h-[380px] flex-col justify-end overflow-hidden rounded-[6px] border border-[#E5DDD0] p-5 shadow-[0_4px_16px_rgba(0,0,0,0.04)] sm:min-h-[540px] sm:p-7 lg:min-h-[620px]">
             <Image
-              src={SIGNATURE_FEATURED.imageSrc}
-              alt={SIGNATURE_FEATURED.imageAlt}
+              src={featured.imageSrc}
+              alt={featured.imageAlt}
               fill
               className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
               priority
@@ -67,20 +80,20 @@ export function BilvaSignatureCollection() {
 
             <div className="relative z-10 w-full max-w-[340px] rounded-[4px] border border-white/80 bg-[#FAF8F5]/92 p-5 shadow-[0_8px_24px_rgba(0,0,0,0.08)] backdrop-blur-md transition-all duration-300 sm:w-[85%] sm:p-6">
               <span className="mb-1 block font-sans text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#B6914C]">
-                {SIGNATURE_FEATURED.badge}
+                {featured.badge}
               </span>
               <h3 className="font-serif text-[21px] font-semibold leading-tight text-[#0A2D23] sm:text-[23px]">
-                {SIGNATURE_FEATURED.title}
+                {featured.title}
               </h3>
               <p className="mb-2 mt-1 font-sans text-[12.5px] font-normal text-[#476156]">
-                {SIGNATURE_FEATURED.subtitle}
+                {featured.subtitle}
               </p>
               <div className="mb-4 font-sans text-[22px] font-bold text-[#0A2D23] sm:text-[24px]">
-                {SIGNATURE_FEATURED.price}
+                {featured.price}
               </div>
               <div className="flex items-center gap-3">
                 <Link
-                  href={SIGNATURE_FEATURED.href}
+                  href={featured.href}
                   className="inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] bg-[#064E3B] px-5 py-2.5 font-sans text-[13px] font-medium text-white shadow-xs transition-all duration-200 hover:bg-[#033629] hover:shadow-md active:scale-95"
                 >
                   <span>View piece</span>
@@ -89,17 +102,17 @@ export function BilvaSignatureCollection() {
                   type="button"
                   onClick={() =>
                     toggleWishlistItem({
-                      id: SIGNATURE_FEATURED.id,
-                      title: SIGNATURE_FEATURED.title,
-                      subtitle: SIGNATURE_FEATURED.subtitle,
-                      href: SIGNATURE_FEATURED.href,
-                      image: SIGNATURE_FEATURED.imageSrc,
-                      alt: SIGNATURE_FEATURED.imageAlt,
-                      price: SIGNATURE_FEATURED.price,
+                      id: featured.id,
+                      title: featured.title,
+                      subtitle: featured.subtitle,
+                      href: featured.href,
+                      image: featured.imageSrc,
+                      alt: featured.imageAlt,
+                      price: featured.price,
                     })
                   }
                   aria-pressed={featuredSaved}
-                  aria-label={`${featuredSaved ? "Remove from" : "Add to"} wishlist: ${SIGNATURE_FEATURED.title}`}
+                  aria-label={`${featuredSaved ? "Remove from" : "Add to"} wishlist: ${featured.title}`}
                   className="cursor-pointer rounded-full p-2 text-[#0A2D23] transition-colors hover:bg-black/5"
                 >
                   <Heart
@@ -118,7 +131,7 @@ export function BilvaSignatureCollection() {
           </div>
 
           <div className="flex flex-col justify-between gap-4 sm:gap-5">
-            {SIGNATURE_STACK.map((piece) => (
+            {stack.map((piece) => (
               <div
                 key={piece.id}
                 className={cn(

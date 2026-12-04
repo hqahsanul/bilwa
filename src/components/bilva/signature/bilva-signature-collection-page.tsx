@@ -15,13 +15,22 @@ import {
   SIGNATURE_CATALOGUE_PRODUCTS,
   SIGNATURE_HERO,
 } from "@/data/bilva/signature";
+import type { BilvaCatalogPageProps } from "@/lib/bilva-catalog-page-props";
+import { mergeHeroChrome, shelfProductsToGoldCollection } from "@/lib/bilva-list-page-chrome";
 
-export function BilvaSignatureCollectionPage() {
-  const hero = SIGNATURE_HERO;
+export function BilvaSignatureCollectionPage({
+  chrome,
+  shelf,
+  nav,
+  footer,
+}: BilvaCatalogPageProps = {}) {
+  const hero = mergeHeroChrome(SIGNATURE_HERO, chrome);
+  const catalogueProducts =
+    shelfProductsToGoldCollection(shelf?.products) ?? SIGNATURE_CATALOGUE_PRODUCTS;
 
   return (
     <main className="bilva-page">
-      <BilvaNavbar />
+      <BilvaNavbar data={nav ?? undefined} />
       <MetalCollectionPageShell>
         <section className="relative w-full bg-[#FAF7F2]">
           <div className="grid w-full items-stretch lg:grid-cols-[minmax(0,44%)_minmax(0,1fr)]">
@@ -99,12 +108,9 @@ export function BilvaSignatureCollectionPage() {
         <BilvaMetalBrowseWay config={SIGNATURE_BROWSE} />
       </MetalCollectionPageShell>
 
-      <BilvaMetalDiscoverSection
-        presetKey="signature"
-        products={SIGNATURE_CATALOGUE_PRODUCTS}
-      />
+      <BilvaMetalDiscoverSection presetKey="signature" products={catalogueProducts} />
       <BilvaMetalAssuranceBand variant="gold" />
-      <BilvaFooter showPreFooterCta />
+      <BilvaFooter showPreFooterCta data={footer ?? undefined} />
     </main>
   );
 }

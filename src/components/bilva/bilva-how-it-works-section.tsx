@@ -10,6 +10,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 
 import styles from "./bilva-how-it-works-section.module.css";
+import type { BilvaLandingPageProps } from "@/lib/bilva-landing-page-props";
 
 /** Connector coordinate space — matches bilwa-how-it-works.html */
 const DIAGRAM_VIEWBOX = { w: 1487, h: 550 };
@@ -143,10 +144,10 @@ function ProductShowcaseCard({
         }}
       >
         <Image
-          src="/images/bilva/brand/gold-bar-front-back.jpeg"
+          src="/images/bilva/how-it-works-coin.png"
           alt="Bilwa 1g gold coin on travertine pedestal"
           fill
-          className="object-cover object-[center_40%]"
+          className="object-cover object-center"
           sizes={isDesktop ? "335px" : "100vw"}
           priority
         />
@@ -314,7 +315,27 @@ function ProductShowcaseCard({
   );
 }
 
-function DiagramDesktop() {
+function resolveHowItWorksSteps(
+  cms?: NonNullable<BilvaLandingPageProps["howItWorks"]>["steps"],
+): (typeof HOW_IT_WORKS_STEPS)[number][] {
+  if (!cms?.length) return [...HOW_IT_WORKS_STEPS];
+  const placementById = Object.fromEntries(
+    HOW_IT_WORKS_STEPS.map((s) => [s.id, s.placement]),
+  );
+  return cms.map((step) => ({
+    ...step,
+    placement: placementById[step.id] ?? HOW_IT_WORKS_STEPS[0].placement,
+  }));
+}
+
+function resolveTrustPoints(
+  cms?: NonNullable<BilvaLandingPageProps["howItWorks"]>["trustPoints"],
+) {
+  if (!cms?.length) return [...HOW_IT_WORKS_TRUST_POINTS];
+  return cms;
+}
+
+function DiagramDesktop({ steps }: { steps: (typeof HOW_IT_WORKS_STEPS)[number][] }) {
   return (
     <div
       className="relative mx-auto hidden w-full md:block"
@@ -340,7 +361,7 @@ function DiagramDesktop() {
         ))}
       </svg>
 
-      {HOW_IT_WORKS_STEPS.map((step) => {
+      {steps.map((step) => {
         const layout = STEP_LAYOUT[step.placement];
         return (
           <section
@@ -379,7 +400,20 @@ function DiagramDesktop() {
   );
 }
 
-export function BilvaHowItWorksSection() {
+export function BilvaHowItWorksSection({
+  data,
+}: {
+  data?: BilvaLandingPageProps["howItWorks"];
+} = {}) {
+  const steps = resolveHowItWorksSteps(data?.steps);
+  const trustPoints = resolveTrustPoints(data?.trustPoints);
+  const eyebrow = data?.eyebrow ?? "Confidence at every step";
+  const title = data?.title ?? "A considered way to buy precious.";
+  const lede =
+    "Understand the piece, know the price, and stay informed after purchase.";
+  const exploreHref = data?.ctaHref ?? GOLD_COINS_AND_BARS_PATH;
+  const exploreLabel = data?.ctaLabel ?? "Explore products";
+
   return (
     <section
       id="how-it-works"
@@ -396,20 +430,20 @@ export function BilvaHowItWorksSection() {
               className="mb-3 font-medium uppercase tracking-[0.14em] text-[#b8893a]"
               style={{ fontSize: "clamp(0.7rem, 1.5cqw, 0.85rem)" }}
             >
-              Confidence at every step
+              {eyebrow}
             </p>
             <h2
               id="how-it-works-heading"
               className="font-medium leading-[1.1] tracking-[-0.01em] text-[#0f3d33]"
               style={{ fontSize: "clamp(2rem, 4.55cqw, 4.25rem)" }}
             >
-              A considered way to buy precious.
+              {title}
             </h2>
             <p
               className="mt-3 max-w-2xl font-normal leading-[1.45] text-[#555555]"
               style={{ fontSize: "clamp(0.95rem, 1.9cqw, 1.15rem)" }}
             >
-              Understand the piece, know the price, and stay informed after purchase.
+              {lede}
             </p>
           </div>
           <Link
@@ -422,12 +456,12 @@ export function BilvaHowItWorksSection() {
           </Link>
         </div>
 
-        <DiagramDesktop />
+        <DiagramDesktop steps={steps} />
 
         <div className="mb-8 md:hidden">
           <ProductShowcaseCard layout="mobile" />
           <ol className="mt-8 list-none space-y-8">
-            {HOW_IT_WORKS_STEPS.map((step) => (
+            {steps.map((step) => (
               <li key={step.id}>
                 <StepBlock
                   num={step.num}
@@ -450,7 +484,7 @@ export function BilvaHowItWorksSection() {
           aria-label="Purchase confidence highlights"
         >
           <ul className="flex list-none flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-0">
-            {HOW_IT_WORKS_TRUST_POINTS.map((point, index) => (
+            {trustPoints.map((point, index) => (
               <li
                 key={point.lines.join(" ")}
                 className={`flex min-w-0 items-center gap-3 font-medium leading-[1.18] text-[#0f3d33] ${
@@ -470,14 +504,14 @@ export function BilvaHowItWorksSection() {
             ))}
           </ul>
           <Link
-            href={GOLD_COINS_AND_BARS_PATH}
+            href={exploreHref}
             className="inline-flex shrink-0 items-center justify-center rounded-md border border-[#b8893a] bg-transparent font-medium text-[#0f3d33] transition-colors hover:bg-[rgba(184,137,58,0.08)]"
             style={{
               fontSize: "clamp(0.95rem, 1.85cqw, 1.1rem)",
               padding: "clamp(0.65rem, 1.35cqw, 0.85rem) clamp(1rem, 2cqw, 1.25rem)",
             }}
           >
-            Explore products
+            {exploreLabel}
           </Link>
         </div>
       </div>

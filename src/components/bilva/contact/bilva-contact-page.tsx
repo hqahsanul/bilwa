@@ -18,6 +18,7 @@ import {
 import { FAQ_PATH } from "@/lib/bilva-collection-routes";
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
 import { CONTACT_DATA } from "@/data/bilva/contact";
+import type { RichPagePayload } from "@/lib/bilva-landing-chrome-server";
 import styles from "./bilva-contact-page.module.css";
 
 interface ContactErrors {
@@ -55,10 +56,10 @@ function StripIcon({ id }: { id: string }) {
   }
 }
 
-export function BilvaContactPage() {
+export function BilvaContactPage({ rich }: { rich?: RichPagePayload | null } = {}) {
   const router = useRouter();
   const {
-    hero,
+    hero: baseHero,
     sidebarTitle,
     enquiryOptions,
     topics,
@@ -67,6 +68,13 @@ export function BilvaContactPage() {
     done,
     quickStrip,
   } = CONTACT_DATA;
+  const hero = {
+    ...baseHero,
+    ...(rich?.title ? { heading: rich.title } : null),
+    ...(rich?.subtitle ? { subtitle: rich.subtitle } : null),
+    ...(rich?.heroImageSrc ? { imageSrc: rich.heroImageSrc } : null),
+    ...(rich?.heroImageAlt ? { imageAlt: rich.heroImageAlt } : null),
+  };
 
   const headingId = useId();
   const nameId = useId();

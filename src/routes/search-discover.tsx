@@ -3,13 +3,21 @@
 import { BilvaNavbar } from "@/components/bilva/bilva-navbar";
 import { BilvaFooter } from "@/components/bilva/bilva-footer";
 import { BilvaSearchDiscoverPage } from "@/components/bilva/search/bilva-search-discover-page";
+import type { BilvaCatalogPageProps } from "@/lib/bilva-catalog-page-props";
 
-export default function SearchDiscoverRoute() {
+export type { BilvaCatalogPageProps };
+
+export default function SearchDiscoverRoute({
+  chrome,
+  shelf,
+  nav,
+  footer,
+}: BilvaCatalogPageProps) {
   return (
     <main className="bilva-page">
-      <BilvaNavbar />
-      <BilvaSearchDiscoverPage />
-      <BilvaFooter showPreFooterCta={false} />
+      <BilvaNavbar data={nav ?? undefined} />
+      <BilvaSearchDiscoverPage chrome={chrome} shelf={shelf} />
+      <BilvaFooter showPreFooterCta={false} data={footer ?? undefined} />
     </main>
   );
 }

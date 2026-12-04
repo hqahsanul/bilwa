@@ -22,6 +22,11 @@ import {
 } from "@/data/bilva/search-discover";
 import { fetchCatalogFilters } from "@/lib/bilva-catalog-filters";
 import styles from "./bilva-search-discover-page.module.css";
+import type {
+  ListPageChromePayload,
+  ProductShelfCms,
+} from "@/lib/bilva-landing-chrome-server";
+import { mergeHeroChrome } from "@/lib/bilva-list-page-chrome";
 
 type FilterKey = string;
 type SortKey = (typeof SEARCH_DISCOVER_DATA.sortOptions)[number]["value"];
@@ -51,7 +56,14 @@ function matchesFilter(
   }
 }
 
-export function BilvaSearchDiscoverPage() {
+export function BilvaSearchDiscoverPage({
+  chrome,
+  shelf: _shelf,
+}: {
+  chrome?: ListPageChromePayload | null;
+  shelf?: ProductShelfCms | null;
+} = {}) {
+  const merged = mergeHeroChrome(SEARCH_DISCOVER_DATA, chrome);
   const {
     heading,
     defaultQuery,
@@ -68,7 +80,7 @@ export function BilvaSearchDiscoverPage() {
     askBilwaLabel,
     askBilwaHref,
     emptyMessage,
-  } = SEARCH_DISCOVER_DATA;
+  } = merged;
 
   const headingId = useId();
   const fbarRef = useRef<HTMLDivElement>(null);

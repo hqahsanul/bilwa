@@ -8,6 +8,7 @@ import { Flame, Mountain, HandHeart, Briefcase } from "lucide-react";
 import { CORPORATE_GIFTING_PATH, GIFTING_PATH } from "@/lib/bilva-collection-routes";
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
 import { cn } from "@/lib/utils";
+import type { BilvaLandingPageProps } from "@/lib/bilva-landing-page-props";
 
 type OccasionId = "weddings" | "festivals" | "milestones" | "blessings" | "corporate";
 
@@ -98,11 +99,41 @@ const OCCASIONS: OccasionItem[] = [
   },
 ];
 
-export function BilvaGiftingSection() {
-  const [activeId, setActiveId] = useState<OccasionId>("weddings");
+function mergeOccasions(
+  cms?: NonNullable<BilvaLandingPageProps["gifting"]>["occasions"],
+): OccasionItem[] {
+  if (!cms?.length) return OCCASIONS;
+  const iconById = Object.fromEntries(OCCASIONS.map((o) => [o.id, o.icon]));
+  return cms.map((item) => {
+    const id = item.id as OccasionId;
+    return {
+      id,
+      label: item.label,
+      imageSrc: item.imageSrc,
+      imageAlt: item.imageAlt,
+      description: item.description,
+      ctaHref: item.ctaHref || occasionCatalogueHref(id),
+      ctaLabel: item.ctaLabel,
+      icon: iconById[id] ?? OCCASIONS[0].icon,
+    };
+  });
+}
+
+export function BilvaGiftingSection({
+  data,
+}: {
+  data?: BilvaLandingPageProps["gifting"];
+} = {}) {
+  const occasions = mergeOccasions(data?.occasions);
+  const eyebrow = data?.eyebrow ?? "MADE FOR LIFE'S MOMENTS";
+  const title = data?.title ?? "A precious gesture, for every occasion.";
+  const exploreHref = data?.exploreHref ?? GIFTING_PATH;
+  const exploreLabel = data?.exploreLabel ?? "Explore gifting";
+
+  const [activeId, setActiveId] = useState<OccasionId>(occasions[0]?.id ?? "weddings");
   const pillStripRef = useRef<HTMLDivElement>(null);
 
-  const active = OCCASIONS.find((o) => o.id === activeId) ?? OCCASIONS[0];
+  const active = occasions.find((o) => o.id === activeId) ?? occasions[0];
 
   const scrollPillIntoView = useCallback((index: number) => {
     const strip = pillStripRef.current;
@@ -122,7 +153,7 @@ export function BilvaGiftingSection() {
   };
 
   useEffect(() => {
-    const index = OCCASIONS.findIndex((o) => o.id === activeId);
+    const index = occasions.findIndex((o) => o.id === activeId);
     if (index >= 0) scrollPillIntoView(index);
   }, [activeId, scrollPillIntoView]);
 
@@ -137,7 +168,7 @@ export function BilvaGiftingSection() {
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-3 mb-2.5">
               <span className="text-[11px] sm:text-[12px] font-serif font-semibold tracking-[0.2em] text-[#A67C44] uppercase shrink-0">
-                MADE FOR LIFE&apos;S MOMENTS
+                {eyebrow}
               </span>
               <span className="h-px w-16 sm:w-24 bg-[#C5A059]/80 shrink-0" aria-hidden />
             </div>
@@ -145,17 +176,17 @@ export function BilvaGiftingSection() {
               id="gifting-heading"
               className="font-serif text-[32px] sm:text-[40px] lg:text-[46px] leading-[1.08] tracking-[-0.02em] text-[#0A2D23] font-semibold"
             >
-              A precious gesture, for every occasion.
+              {title}
             </h2>
             <p className="font-serif text-[15px] sm:text-[16px] text-[#2F4A42] font-normal mt-2 max-w-xl leading-[1.55]">
               Choose the moment. We&apos;ll help you find something meaningful.
             </p>
           </div>
           <Link
-            href={GIFTING_PATH}
+            href={exploreHref}
             className="shrink-0 inline-flex items-center gap-1.5 text-[14px] sm:text-[15px] font-serif font-medium text-[#0A2D23] hover:text-[#A67C44] border-b border-[#C5A059] hover:border-[#A67C44] pb-0.5 transition-colors group"
           >
-            <span>Explore all gifting</span>
+            <span>{exploreLabel}</span>
             <span className="text-[16px] leading-none transition-transform group-hover:translate-x-0.5">
               →
             </span>
@@ -184,10 +215,10 @@ export function BilvaGiftingSection() {
                   Beautifully presented. Thoughtfully chosen.
                 </p>
                 <Link
-                  href={GIFTING_PATH}
+                  href={exploreHref}
                   className="mt-5 inline-flex items-center justify-center px-6 py-3 rounded-[3px] bg-[#064E3B] hover:bg-[#033629] text-white text-[13.5px] font-sans font-medium tracking-[0.02em] transition-colors"
                 >
-                  Explore gifting
+                  {exploreLabel}
                 </Link>
               </div>
             </div>
@@ -208,7 +239,7 @@ export function BilvaGiftingSection() {
             role="tablist"
             aria-label="Shop gifting by occasion"
           >
-            {OCCASIONS.map((occasion, index) => {
+            {occasions.map((occasion, index) => {
               const isActive = occasion.id === activeId;
               return (
                 <button

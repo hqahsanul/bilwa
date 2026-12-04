@@ -19,6 +19,8 @@ import {
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
 import { SEARCH_RESULTS_DATA } from "@/data/bilva/search-results";
 import styles from "./bilva-search-results-page.module.css";
+import type { ListPageChromePayload } from "@/lib/bilva-landing-chrome-server";
+import { mergeHeroChrome } from "@/lib/bilva-list-page-chrome";
 
 function CategoryIcon({ id }: { id: string }) {
   const className = "shrink-0 text-[#b98a3e]";
@@ -42,7 +44,12 @@ function AssuranceIcon({ id }: { id: string }) {
   }
 }
 
-export function BilvaSearchResultsPage() {
+export function BilvaSearchResultsPage({
+  chrome,
+}: {
+  chrome?: ListPageChromePayload | null;
+} = {}) {
+  const merged = mergeHeroChrome(SEARCH_RESULTS_DATA, chrome);
   const {
     heading,
     lead,
@@ -57,7 +64,7 @@ export function BilvaSearchResultsPage() {
     sortOptions,
     helpCta,
     assurances,
-  } = SEARCH_RESULTS_DATA;
+  } = merged;
 
   const headingId = useId();
   const sortListId = useId();
