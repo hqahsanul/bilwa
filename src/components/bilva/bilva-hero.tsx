@@ -102,23 +102,23 @@ export function BilvaHero({
       >
         {/* LEFT — cream copy panel; right edge fades into the photo */}
         <div className="relative z-20 flex flex-col justify-between bg-transparent px-4 pb-24 pt-16 sm:px-8 sm:pb-28 sm:pt-20 lg:justify-center lg:bg-gradient-to-r lg:from-[#FAF7F2] lg:from-[64%] lg:via-[#FAF7F2]/80 lg:via-[84%] lg:to-transparent lg:px-12 lg:pb-10 lg:pt-0">
-          <div className="max-w-[520px] lg:max-w-[560px]">
-            <div className="mb-3 sm:mb-4">
-              <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.24em] text-[#B6914C] sm:text-[12.5px]">
+          <div className="max-w-[34rem] lg:max-w-[36rem]">
+            <div className="mb-3 sm:mb-3.5">
+              <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.26em] text-[#B6914C] sm:text-[12px]">
                 {currentSlide.eyebrow}
               </span>
             </div>
 
-            <h1 className="mb-3 font-serif text-[32px] font-semibold leading-[1.1] tracking-[-0.015em] text-[#0A2D23] sm:mb-5 sm:text-[48px] lg:text-[58px] xl:text-[64px]">
-              <span>{currentSlide.headlineLine1}</span>
-              <br />
-              <span>{currentSlide.headlineLine2}</span>
+            <h1 className="mb-4 font-serif text-[30px] font-semibold leading-[1.08] tracking-[-0.02em] text-[#0A2D23] sm:mb-5 sm:text-[44px] lg:text-[52px] xl:text-[56px]">
+              <span className="block sm:whitespace-nowrap">{currentSlide.headlineLine1}</span>
+              <span className="block sm:whitespace-nowrap">{currentSlide.headlineLine2}</span>
             </h1>
 
-            <p className="mb-6 max-w-md font-sans text-[14.5px] font-normal leading-relaxed text-[#334D44] sm:mb-8 sm:text-[16px]">
-              <span>{currentSlide.descriptionLine1}</span>
-              <br className="hidden sm:inline" />
-              <span>{currentSlide.descriptionLine2}</span>
+            <p className="mb-7 max-w-[22.5rem] font-sans text-[15px] font-normal leading-[1.55] tracking-[0.01em] text-[#2F2F2F] sm:mb-8 sm:max-w-[24rem] sm:text-[16.5px] sm:leading-[1.6]">
+              {`${currentSlide.descriptionLine1} ${currentSlide.descriptionLine2}`.replace(
+                /\s+/g,
+                " ",
+              )}
             </p>
 
             <div className="flex flex-wrap items-center gap-5 sm:gap-7">
@@ -131,7 +131,7 @@ export function BilvaHero({
 
               <a
                 href={currentSlide.secondaryCtaHref}
-                className="group inline-flex cursor-pointer items-center gap-2 py-1 text-[14.5px] font-medium text-[#0A2D23] transition-colors hover:text-[#B6914C]"
+                className="group inline-flex cursor-pointer items-center gap-2 py-1 font-sans text-[14.5px] font-medium text-[#0A2D23] transition-colors hover:text-[#B6914C]"
               >
                 <span className="border-b border-[#0A2D23] pb-0.5 transition-colors group-hover:border-[#B6914C]">
                   {currentSlide.secondaryCtaText}
