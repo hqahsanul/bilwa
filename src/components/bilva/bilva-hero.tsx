@@ -151,28 +151,18 @@ export function BilvaHero({
 
             <div className="flex items-center gap-1.5 sm:gap-2">
               {slides.map((s, idx) => {
-                const isCurrent = idx === currentIndex;
+                const isActive = idx <= currentIndex;
                 return (
                   <button
                     key={s.id}
                     type="button"
                     onClick={() => goToSlide(idx)}
-                    className="relative h-1 w-8 shrink-0 cursor-pointer overflow-hidden rounded-full bg-[#CAD5CF] transition-colors sm:w-14"
+                    className={`h-1 w-8 shrink-0 cursor-pointer rounded-full transition-colors sm:w-14 ${
+                      isActive ? "bg-[#C29648]" : "bg-[#CAD5CF]"
+                    }`}
                     aria-label={`Go to slide ${idx + 1}`}
-                  >
-                    {isCurrent ? (
-                      <div
-                        className="absolute bottom-0 left-0 top-0 rounded-full bg-[#C29648] transition-all duration-100 ease-linear"
-                        style={{ width: `${progress}%` }}
-                      />
-                    ) : (
-                      <div
-                        className={`h-full w-full rounded-full transition-colors ${
-                          idx < currentIndex ? "bg-[#C29648]/80" : "bg-transparent"
-                        }`}
-                      />
-                    )}
-                  </button>
+                    aria-current={idx === currentIndex ? "true" : undefined}
+                  />
                 );
               })}
             </div>
@@ -234,7 +224,7 @@ export function BilvaHero({
             ) : null}
 
             {/* UP NEXT + arrows — sit on the image panel */}
-            <div className="pointer-events-auto absolute bottom-5 right-4 z-30 flex items-center gap-3 sm:bottom-7 sm:right-8 sm:gap-5 lg:right-10">
+            <div className="pointer-events-auto absolute bottom-5 right-4 z-30 flex items-center gap-2.5 sm:bottom-7 sm:right-8 sm:gap-3.5 lg:right-10">
               <button
                 type="button"
                 onClick={goToNext}
@@ -250,7 +240,7 @@ export function BilvaHero({
                 </span>
               </button>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1">
                 <button
                   type="button"
                   onClick={goToPrev}
