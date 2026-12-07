@@ -395,7 +395,7 @@
 }
 
 .btnCta {
-  min-height: 2.125rem;
+  min-height: 2.75rem;
   padding-inline: 1rem;
   font-size: 0.8125rem;
   background: linear-gradient(180deg, #0f8582, var(--ma-teal-dark));
@@ -525,7 +525,7 @@
 }
 
 .btnContact {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding-inline: 1.375rem;
   font-size: 0.9375rem;
   border-radius: 5px;

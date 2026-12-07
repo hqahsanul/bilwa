@@ -5,7 +5,7 @@ import { loadPageChrome } from "@/lib/bilva-landing-chrome-server";
 export const metadata: Metadata = {
   title: "FAQs | Sri Bilva Jewels",
   description:
-    "Find answers about Bilwa orders, delivery, product authenticity, pricing, returns, gifting and your account.",
+    "Find answers about Bilva orders, delivery, product authenticity, pricing, returns, gifting and your account.",
 };
 
 export default async function FaqPage() {

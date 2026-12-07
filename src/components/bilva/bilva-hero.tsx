@@ -91,7 +91,7 @@ export function BilvaHero({
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       aria-roledescription="carousel"
-      aria-label="Bilwa Signature Collection Hero"
+      aria-label="Bilva Signature Collection Hero"
     >
       <div
         className={cn(

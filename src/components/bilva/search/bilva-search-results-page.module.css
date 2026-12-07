@@ -512,7 +512,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 2.375rem;
+  min-height: 2.75rem;
   padding-inline: 1.5rem;
   border-radius: 6px;
   border: 1px solid var(--sr-green);
@@ -586,7 +586,7 @@
 
 .askBtn {
   margin: 0 1.75rem 1.25rem;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding-inline: 1.375rem;
   border-radius: 5px;
   background: var(--sr-gold-soft);

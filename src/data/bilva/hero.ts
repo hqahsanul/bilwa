@@ -17,12 +17,12 @@ export type BilvaHeroSlide = {
   seriesTag: string;
 };
 
-/** Homepage hero carousel — brand photography from Sri Bilwa-eComm. */
+/** Homepage hero carousel — brand photography from Sri Bilva-eComm. */
 export const HERO_SLIDES: readonly BilvaHeroSlide[] = [
   {
     id: "signature-collection",
     number: "01",
-    eyebrow: "BILWA SIGNATURE COLLECTION",
+    eyebrow: "BILVA SIGNATURE COLLECTION",
     headlineLine1: "More than precious.",
     headlineLine2: "Made meaningful.",
     descriptionLine1: "Gold and silver pieces crafted for gifting,",
@@ -33,7 +33,7 @@ export const HERO_SLIDES: readonly BilvaHeroSlide[] = [
     secondaryCtaHref: "/#legacy-trust",
     upNextTitle: "The art of silver",
     imageSrc: "/images/bilva/brand/hero-gold-bars.png",
-    imageAlt: "Sri Bilwa 999 fine gold bars in a velvet presentation case",
+    imageAlt: "Sri Bilva 999 fine gold bars in a velvet presentation case",
     seriesTag: "SIGNATURE SERIES",
   },
   {
@@ -50,7 +50,7 @@ export const HERO_SLIDES: readonly BilvaHeroSlide[] = [
     secondaryCtaHref: "/#legacy-trust",
     upNextTitle: "Gifts with meaning",
     imageSrc: "/images/bilva/brand/hero-silver-bars.png",
-    imageAlt: "Sri Bilwa silver bars nestled in a forest-green presentation case",
+    imageAlt: "Sri Bilva silver bars nestled in a forest-green presentation case",
     seriesTag: "SILVER EDIT",
   },
   {
@@ -67,7 +67,7 @@ export const HERO_SLIDES: readonly BilvaHeroSlide[] = [
     secondaryCtaHref: "/#legacy-trust",
     upNextTitle: "Signature collection",
     imageSrc: "/images/bilva/brand/hero-rudraksh-gift.png",
-    imageAlt: "Sri Bilwa gift set with gold bar and rudraksha bracelet",
+    imageAlt: "Sri Bilva gift set with gold bar and rudraksha bracelet",
     seriesTag: "GIFTING COLLECTION",
   },
 ];

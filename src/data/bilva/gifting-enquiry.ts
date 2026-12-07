@@ -24,7 +24,7 @@ export const GIFTING_ENQUIRY_DATA = {
     "Tell us about the recipient, metal preference, engraving, packaging, or any special notes.",
 
   consentText:
-    "I agree to be contacted by BILWA regarding this enquiry, including via email or phone, to share relevant gifting options and details.",
+    "I agree to be contacted by BILVA regarding this enquiry, including via email or phone, to share relevant gifting options and details.",
 
   submitLabel: "Submit enquiry",
   caption: "Our team will respond with options and timelines.",

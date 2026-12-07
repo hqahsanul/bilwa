@@ -94,7 +94,7 @@ export const GOLD_METAL_PAGE_CONFIG: MetalCollectionPageConfig = {
     secondaryCta: "View gold bars",
     trustLabels: ["24K / 999", "Thoughtful craftsmanship", "Legacy of trust"],
     heroImageSrc: GOLD_IMAGES.hero,
-    heroImageAlt: "Gold coins and bars from the Bilwa collection",
+    heroImageAlt: "Gold coins and bars from the Bilva collection",
   },
   ticker: {
     label: "Today's gold reference · 24K (999)",
@@ -137,11 +137,11 @@ const SILVER_BROWSE_CHIPS = [
 export const SILVER_COLLECTION_PRODUCTS: GoldCollectionProduct[] = [
   {
     id: "bilwa-leaf-silver-coin",
-    title: "Bilwa Leaf Silver Coin",
+    title: "Bilva Leaf Silver Coin",
     subtitle: "999 fine silver · 10 g",
     price: "₹1,450",
     image: GOLD_IMAGES.coinA,
-    alt: "Bilwa Leaf Silver Coin 10 g",
+    alt: "Bilva Leaf Silver Coin 10 g",
     href: LAKSHMI_SILVER_COIN_PATH,
   },
   {
@@ -209,7 +209,7 @@ export const SILVER_METAL_PAGE_CONFIG: MetalCollectionPageConfig = {
     secondaryCta: "View silver bars",
     trustLabels: ["999 fine silver", "Thoughtful craftsmanship", "Legacy of trust"],
     heroImageSrc: GOLD_IMAGES.hero,
-    heroImageAlt: "Silver coins and bars from the Bilwa collection",
+    heroImageAlt: "Silver coins and bars from the Bilva collection",
   },
   ticker: {
     label: "Silver reference · 999 fine",

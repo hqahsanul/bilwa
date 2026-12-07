@@ -3,11 +3,15 @@ import type { CollectionTile } from "@/data/bilva/collections";
 import type { BestSellerProduct } from "@/data/bilva/best-sellers";
 import type { SignatureFeaturedPiece, SignatureStackPiece } from "@/data/bilva/signature";
 import type { FooterLink } from "@/data/bilva/footer";
+import type { NavMenuItem } from "@/data/bilva/navigation";
 import type { RichPagePayload } from "@/lib/bilva-landing-chrome-server";
 
 export type BilvaNavCmsPayload = {
   brandLabel?: string;
   brandHref?: string;
+  announcement?: string;
+  menu?: NavMenuItem[];
+  /** Legacy: relabels the built-in menu when `menu` is not set. */
   primaryLinks?: FooterLink[];
 };
 

@@ -71,7 +71,7 @@ const BILVA_ROUTE_GROUPS: ReadonlyArray<RouteGroup> = [
     routes: [
       { label: "Login", href: "/login" },
       { label: "My Account", href: "/my-account" },
-      { label: "My Bilwa", href: "/my-bilwa" },
+      { label: "My Bilva", href: "/my-bilwa" },
       { label: "Policies", href: "/policies" },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Refund Policy", href: "/refund" },
@@ -183,7 +183,7 @@ export function BilvaRouteSwitcher() {
           {isOpen && (
             <div
               role="listbox"
-              aria-label="Select a Bilwa route"
+              aria-label="Select a Bilva route"
               className="absolute right-0 mt-2 w-[320px] sm:w-[390px] overflow-hidden rounded-[12px] border border-[#DDD3C3] bg-[#FBF9F5] text-[#0A2D23] shadow-[0_18px_45px_rgba(10,45,35,0.22)]"
             >
               {/* Search bar */}

@@ -61,7 +61,7 @@ export function BilvaSearchOverlay({
       className="relative mx-auto w-full max-w-[880px] rounded-[6px] border border-[#E2DDD5] bg-white px-4 pb-3 pt-3 shadow-[0_12px_28px_rgba(0,0,0,0.07)] sm:px-5 sm:pb-3.5 sm:pt-3.5 animate-in fade-in slide-in-from-top-1 duration-150"
       role="dialog"
       aria-modal="true"
-      aria-label="Search Bilwa"
+      aria-label="Search Bilva"
     >
       <button
         type="button"

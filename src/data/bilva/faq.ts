@@ -35,7 +35,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     category: "orders",
     question: "How do I track my order?",
     answer:
-      "Once your order is confirmed, you can follow its status in My Bilwa. You will also receive email updates at each key milestone — confirmation, dispatch and delivery.",
+      "Once your order is confirmed, you can follow its status in My Bilva. You will also receive email updates at each key milestone — confirmation, dispatch and delivery.",
   },
   {
     id: "order-timeline",
@@ -56,7 +56,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     category: "orders",
     question: "Are shipments insured?",
     answer:
-      "Yes. Eligible Bilwa deliveries are covered with insured shipping. Full details are outlined in our shipping and insurance policy.",
+      "Yes. Eligible Bilva deliveries are covered with insured shipping. Full details are outlined in our shipping and insurance policy.",
   },
   {
     id: "product-purity",
@@ -70,7 +70,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     category: "products",
     question: "Will I receive a certificate with my purchase?",
     answer:
-      "Hallmark and authenticity documentation accompany eligible purchases. You can also find related documents in your Bilwa account after delivery.",
+      "Hallmark and authenticity documentation accompany eligible purchases. You can also find related documents in your Bilva account after delivery.",
   },
   {
     id: "product-difference",
@@ -126,7 +126,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     category: "gifting",
     question: "Do you offer corporate or bulk gifting?",
     answer:
-      "Yes. Bilwa supports team, client and milestone gifting with curated sets and presentation options. Share your quantity and timeline through corporate enquiry for a tailored quote.",
+      "Yes. Bilva supports team, client and milestone gifting with curated sets and presentation options. Share your quantity and timeline through corporate enquiry for a tailored quote.",
   },
   {
     id: "gift-engrave",
@@ -140,7 +140,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     category: "account",
     question: "Where can I find invoices and certificates?",
     answer:
-      "After purchase, invoices and eligible product documents are available in your Bilwa account under Documents / My Bilwa.",
+      "After purchase, invoices and eligible product documents are available in your Bilva account under Documents / My Bilva.",
   },
   {
     id: "account-login",
@@ -156,7 +156,7 @@ export const FAQ_PAGE = {
   eyebrow: "HELP CENTRE",
   title: "Frequently asked questions",
   description:
-    "Quick answers on orders, products, pricing, gifting and your Bilwa account.",
+    "Quick answers on orders, products, pricing, gifting and your Bilva account.",
   categories: FAQ_CATEGORIES,
   items: FAQ_ITEMS,
   emptyLabel: "No questions in this category yet.",

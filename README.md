@@ -1,6 +1,6 @@
 # Sri Bilva Jewels — marketing site
 
-Next.js 15 frontend for Bilwa: home, gold/silver collection pages, and legal pages. Product data and checkout are illustrative until a commerce backend is connected.
+Next.js 15 frontend for Bilva: home, gold/silver collection pages, and legal pages. Product data and checkout are illustrative until a commerce backend is connected.
 
 ## Development
 
@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-App: [http://localhost:3000](http://localhost:3000)
+App: [http://localhost:8000](http://localhost:8000)
 
 ## Project layout
 
@@ -19,7 +19,7 @@ App: [http://localhost:3000](http://localhost:3000)
 |------|------|
 | `app/` | Next.js App Router routes |
 | `src/routes/` | Page compositions |
-| `src/components/bilva/` | Bilwa UI sections and chrome |
+| `src/components/bilva/` | Bilva UI sections and chrome |
 | `src/lib/bilva-site-shell.ts` | Shared content column class |
 | `src/data/bilva/` | Marketing content & demo catalogues |
 | `src/styles/bilva/` | Design tokens, layout, typography, shared chrome CSS |

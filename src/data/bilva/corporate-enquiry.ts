@@ -3,7 +3,7 @@ export const CORPORATE_ENQUIRY_DATA = {
     heading: "Gifts that honour the relationship.",
     subtitle: "Thoughtful gifting for teams, clients and milestones.",
     imageSrc: "/images/bilva/corporate/hero.png",
-    imageAlt: "Bilwa corporate gifting presentation",
+    imageAlt: "Bilva corporate gifting presentation",
   },
 
   heading: "Corporate Gifting Enquiry",
@@ -37,7 +37,7 @@ export const CORPORATE_ENQUIRY_DATA = {
   },
 
   consentText:
-    "I agree to be contacted by BILWA regarding this enquiry, including via email or phone, to share relevant gifting options and details.",
+    "I agree to be contacted by BILVA regarding this enquiry, including via email or phone, to share relevant gifting options and details.",
 
   submitLabel: "Request a tailored proposal",
   caption: "Our team will respond with options and timelines.",

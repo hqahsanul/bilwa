@@ -1,5 +1,5 @@
 /**
- * Bilwa marketing content — keep section components free of inline catalogues.
+ * Bilva marketing content — keep section components free of inline catalogues.
  * Swap these modules for API/CMS adapters when product data goes live.
  */
 

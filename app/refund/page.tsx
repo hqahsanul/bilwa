@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const REFUND_FALLBACK = {
   title: "Refund & Returns Policy",
   intro:
-    "We want you to be confident in every Bilwa purchase. Because precious metals and sealed bullion products have unique handling requirements, returns are limited as described below.",
+    "We want you to be confident in every Bilva purchase. Because precious metals and sealed bullion products have unique handling requirements, returns are limited as described below.",
   sections: [
     {
       title: "1. Eligible returns",

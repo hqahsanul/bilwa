@@ -35,7 +35,7 @@ export function BilvaLakshmiGoldAuthenticity() {
             {authenticity.cards.map((card, cardIndex) => (
               <article key={card.id} className={`rounded-[16px] p-4 ${cardIndex === index ? "bg-[#164A3E]" : "bg-[#123F35]"}`}>
                 <div className="rounded-[8px] border border-[#E4D3A8] bg-[#F8F3E8] px-5 py-6 text-[#143028]">
-                  <p className="text-center font-serif text-[13px] tracking-[0.18em]">BILWA</p>
+                  <p className="text-center font-serif text-[13px] tracking-[0.18em]">BILVA</p>
                   <p className="mt-3 text-center font-serif text-[18px] italic">{card.title}</p>
                   <div className="mt-4 space-y-2 font-sans text-[12px] text-[#5C6B62]">
                     {card.lines.map((line) => (

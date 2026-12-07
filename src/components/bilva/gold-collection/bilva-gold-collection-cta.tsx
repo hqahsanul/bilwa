@@ -80,7 +80,7 @@ export function BilvaMetalCollectionCta({
             <div className="relative min-h-[220px] w-full overflow-hidden sm:min-h-[250px] lg:min-h-[270px]">
               <Image
                 src={config.imageSrc}
-                alt="Bilwa silver coin and bar on stone pedestals"
+                alt="Bilva silver coin and bar on stone pedestals"
                 fill
                 className="object-cover object-[70%_center]"
                 sizes="(max-width: 1024px) 100vw, 420px"

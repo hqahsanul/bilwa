@@ -6,8 +6,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
+import { startCustomerOtp, verifyCustomerOtp } from "@/lib/bilva-customer-session";
 import { LOGIN_DATA } from "@/data/bilva/login";
 import styles from "./bilva-login-page.module.css";
+
+type Step = "mobile" | "otp";
 
 export function BilvaLoginPage() {
   const { hero, card } = LOGIN_DATA;
@@ -18,40 +21,67 @@ export function BilvaLoginPage() {
   const errorId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const [mode, setMode] = useState<"mobile" | "email">("mobile");
+  const [step, setStep] = useState<Step>("mobile");
   const [mobileValue, setMobileValue] = useState("");
-  const [emailValue, setEmailValue] = useState("");
+  const [codeValue, setCodeValue] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
-  const isMobile = mode === "mobile";
+  const isMobileStep = step === "mobile";
 
-  const handleToggleMode = () => {
-    setMode((prev) => (prev === "mobile" ? "email" : "mobile"));
+  const focusInput = () => window.setTimeout(() => inputRef.current?.focus(), 0);
+
+  const goBackToMobile = () => {
+    setStep("mobile");
+    setCodeValue("");
     setErrorMessage("");
-    window.setTimeout(() => inputRef.current?.focus(), 0);
+    focusInput();
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submitting) return;
 
-    if (isMobile) {
+    if (isMobileStep) {
       const digits = mobileValue.replace(/\D/g, "");
       if (digits.length < 10) {
         setErrorMessage(card.mobileError);
         inputRef.current?.focus();
         return;
       }
-    } else {
-      const trimmed = emailValue.trim();
-      if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-        setErrorMessage(card.emailError);
+      setSubmitting(true);
+      setErrorMessage("");
+      try {
+        await startCustomerOtp(digits.slice(-10));
+        setStep("otp");
+        setCodeValue("");
+        focusInput();
+      } catch (err) {
+        setErrorMessage(err instanceof Error ? err.message : card.mobileError);
         inputRef.current?.focus();
-        return;
+      } finally {
+        setSubmitting(false);
       }
+      return;
     }
 
+    const code = codeValue.replace(/\D/g, "");
+    if (code.length !== 6) {
+      setErrorMessage(card.otpError);
+      inputRef.current?.focus();
+      return;
+    }
+    setSubmitting(true);
     setErrorMessage("");
-    router.push(card.successRedirectHref);
+    try {
+      await verifyCustomerOtp(mobileValue.replace(/\D/g, "").slice(-10), code);
+      router.push(card.successRedirectHref);
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : card.otpError);
+      setCodeValue("");
+      inputRef.current?.focus();
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -85,39 +115,30 @@ export function BilvaLoginPage() {
                 {card.heading}
               </h1>
               <div className={styles["cardRule"]} aria-hidden="true" />
-              <p className={styles["sub"]}>
-                {isMobile ? card.subtitle : card.emailSubtitle}
-              </p>
+              <p className={styles["sub"]}>{isMobileStep ? card.subtitle : card.otpSubtitle}</p>
 
               <form onSubmit={handleSubmit} aria-labelledby={cardHeadingId} noValidate>
                 <label htmlFor={inputId} className={styles["label"]}>
-                  {isMobile ? card.mobileLabel : card.emailLabel}
+                  {isMobileStep ? card.mobileLabel : card.otpLabel}
                 </label>
 
                 <div className={styles["field"]}>
-                  {isMobile ? (
-                    <span className={styles["countryCode"]}>
-                      {card.countryCode}
-                    </span>
-                  ) : null}
+                  {isMobileStep ? <span className={styles["countryCode"]}>{card.countryCode}</span> : null}
                   <input
                     ref={inputRef}
                     id={inputId}
-                    name={isMobile ? "mobile" : "email"}
-                    type={isMobile ? "tel" : "email"}
-                    inputMode={isMobile ? "numeric" : "email"}
-                    autoComplete={isMobile ? "tel-national" : "email"}
-                    autoCapitalize={isMobile ? undefined : "none"}
-                    spellCheck={isMobile ? undefined : false}
-                    placeholder={
-                      isMobile ? card.mobilePlaceholder : card.emailPlaceholder
-                    }
-                    value={isMobile ? mobileValue : emailValue}
+                    name={isMobileStep ? "mobile" : "code"}
+                    type="tel"
+                    inputMode="numeric"
+                    autoComplete={isMobileStep ? "tel-national" : "one-time-code"}
+                    maxLength={isMobileStep ? 15 : 6}
+                    placeholder={isMobileStep ? card.mobilePlaceholder : card.otpPlaceholder}
+                    value={isMobileStep ? mobileValue : codeValue}
                     onChange={(e) => {
-                      if (isMobile) {
+                      if (isMobileStep) {
                         setMobileValue(e.target.value);
                       } else {
-                        setEmailValue(e.target.value);
+                        setCodeValue(e.target.value.replace(/\D/g, "").slice(0, 6));
                       }
                       if (errorMessage) setErrorMessage("");
                     }}
@@ -129,31 +150,30 @@ export function BilvaLoginPage() {
                 </div>
 
                 {errorMessage ? (
-                  <p
-                    id={errorId}
-                    className={styles["errorText"]}
-                    role="alert"
-                    aria-live="polite"
-                  >
+                  <p id={errorId} className={styles["errorText"]} role="alert" aria-live="polite">
                     {errorMessage}
                   </p>
                 ) : null}
 
-                <button type="submit" className={styles["submitBtn"]}>
-                  <span>{card.submitLabel}</span>
+                <button type="submit" className={styles["submitBtn"]} disabled={submitting}>
+                  <span>
+                    {isMobileStep
+                      ? submitting
+                        ? card.verifyingLabel
+                        : card.submitLabel
+                      : submitting
+                        ? card.verifyingLabel
+                        : card.verifyLabel}
+                  </span>
                   <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
                 </button>
               </form>
 
-              <div className={styles["orRow"]}>{card.dividerLabel}</div>
-
-              <button
-                type="button"
-                onClick={handleToggleMode}
-                className={styles["switchBtn"]}
-              >
-                {isMobile ? card.switchToEmailLabel : card.switchToMobileLabel}
-              </button>
+              {!isMobileStep ? (
+                <button type="button" onClick={goBackToMobile} className={styles["switchBtn"]}>
+                  {card.changeNumberLabel}
+                </button>
+              ) : null}
 
               <div className={styles["notice"]}>
                 <ShieldCheck

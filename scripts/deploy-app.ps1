@@ -6,7 +6,7 @@ if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
     Write-Error "Docker is not installed or not on PATH."
 }
 
-Write-Host "Building and starting Bilwa app (no nginx)..." -ForegroundColor Cyan
+Write-Host "Building and starting Bilva app (no nginx)..." -ForegroundColor Cyan
 docker compose -f docker-compose.app.yml up -d --build
 
 Write-Host ""

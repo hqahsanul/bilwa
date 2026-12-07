@@ -152,7 +152,7 @@ export function BilvaFooter({
             )}
           >
             {/* Left: Brand Identity — Standard Logo */}
-            <Link href="/" className="inline-flex shrink-0" aria-label="Sri Bilwa Jewels Home">
+            <Link href="/" className="inline-flex shrink-0" aria-label="Sri Bilva Jewels Home">
               <BilvaLogo variant="footer" />
             </Link>
 
@@ -245,10 +245,10 @@ export function BilvaFooter({
               </ul>
             </div>
 
-            {/* Col 4: About Bilwa */}
+            {/* Col 4: About Bilva */}
             <div>
               <h4 className="text-[14px] font-serif font-semibold text-white tracking-wide">
-                About Bilwa
+                About Bilva
               </h4>
               <div className="w-7 h-[1px] bg-[#C5A059] mt-1 mb-4" />
               <ul className="space-y-2.5 text-[13px] text-[#B8D3C8]">
@@ -284,7 +284,7 @@ export function BilvaFooter({
           <div className="pt-8 border-t border-[#1A574C] flex flex-col md:flex-row items-center justify-between text-[12px] text-[#A6C4B8] gap-4">
             {/* Left: Copyright */}
             <p className="order-1 md:order-1 text-center md:text-left">
-              © 2026 Bilwa. All rights reserved.
+              © 2026 Bilva. All rights reserved.
             </p>
 
             {/* Right: Social Icons + Payment Note */}

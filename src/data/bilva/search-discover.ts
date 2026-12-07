@@ -56,7 +56,7 @@ export const SEARCH_DISCOVER_DATA = {
   heading: "Find something worth keeping.",
   defaultQuery: "gold coin",
   heroImageSrc: "/images/bilva/lakshmi-gold/hero-scene.png",
-  heroImageAlt: "Sri Bilwa Jewels gold coin craftsmanship",
+  heroImageAlt: "Sri Bilva Jewels gold coin craftsmanship",
   suggestionsLabel: "Suggestions:",
   suggestions: ["Lakshmi", "Lotus", "1 g", "Festive"],
 
@@ -111,8 +111,8 @@ export const SEARCH_DISCOVER_DATA = {
   scrollLabel: "Scroll to discover more",
   noMatchPrompt: "No matches?",
   clearFiltersLabel: "Clear filters",
-  askBilwaLabel: "Ask Bilwa ›",
+  askBilwaLabel: "Ask Bilva ›",
   askBilwaHref: "/#contact-us",
   emptyMessage:
-    "No matches for these filters. Try clearing a filter or ask Bilwa.",
+    "No matches for these filters. Try clearing a filter or ask Bilva.",
 };

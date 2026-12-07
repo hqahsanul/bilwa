@@ -36,14 +36,14 @@ export const POLICIES_DATA = {
   heroTitle: "Clear terms. Considered purchases.",
   heroSubtitle: "Information to review before placing an order.",
   heroLeafImageSrc: "/images/bilva/checkout/summary-leaf-accent.png",
-  sidebarHeading: "BILWA POLICIES",
+  sidebarHeading: "BILVA POLICIES",
   draftPill: "Draft structure — policy approval pending",
 
   cta: {
     heading: "Need clarity before ordering?",
     description:
       "Have a question about shipping, insurance or any other policy? We’re here to help.",
-    buttonLabel: "Contact Bilwa",
+    buttonLabel: "Contact Bilva",
   },
 
   policies: [
@@ -59,18 +59,18 @@ export const POLICIES_DATA = {
         },
         {
           icon: "shield",
-          title: "Bilwa-covered delivery insurance",
-          body: "Select orders may include delivery insurance arranged by Bilwa for added peace of mind during transit, subject to the final policy terms.",
+          title: "Bilva-covered delivery insurance",
+          body: "Select orders may include delivery insurance arranged by Bilva for added peace of mind during transit, subject to the final policy terms.",
         },
         {
           icon: "warn",
           title: "Delivery exceptions",
-          body: "In certain situations, delivery may be affected by factors outside Bilwa’s direct control, such as service disruptions, access limitations or other unforeseen circumstances.",
+          body: "In certain situations, delivery may be affected by factors outside Bilva’s direct control, such as service disruptions, access limitations or other unforeseen circumstances.",
         },
         {
           icon: "head",
           title: "Contact and claims",
-          body: "If you experience an issue with delivery, please reach out to the Bilwa support team with your order details. We’ll guide you on the next steps in line with the final policy.",
+          body: "If you experience an issue with delivery, please reach out to the Bilva support team with your order details. We’ll guide you on the next steps in line with the final policy.",
         },
       ],
       note: "Coverage, exclusions and claim windows to be confirmed in the final policy.",
@@ -116,12 +116,12 @@ export const POLICIES_DATA = {
         {
           icon: "doc",
           title: "How we use it",
-          body: "Your information is used to fulfil orders, respond to enquiries and improve your experience with Bilwa.",
+          body: "Your information is used to fulfil orders, respond to enquiries and improve your experience with Bilva.",
         },
         {
           icon: "lock",
           title: "Consent and choices",
-          body: "You can review or withdraw your consent for communications at any time by contacting the Bilwa support team.",
+          body: "You can review or withdraw your consent for communications at any time by contacting the Bilva support team.",
         },
         {
           icon: "shield",
@@ -149,7 +149,7 @@ export const POLICIES_DATA = {
         {
           icon: "warn",
           title: "Limits of liability",
-          body: "Bilwa’s responsibility for events outside its control will be described in the final terms.",
+          body: "Bilva’s responsibility for events outside its control will be described in the final terms.",
         },
         {
           icon: "info",
@@ -167,7 +167,7 @@ export const POLICIES_DATA = {
         {
           icon: "head",
           title: "Customer support",
-          body: "Reach the Bilwa support team with your order details and we’ll guide you on the next steps.",
+          body: "Reach the Bilva support team with your order details and we’ll guide you on the next steps.",
         },
         {
           icon: "chat",

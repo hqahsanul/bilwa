@@ -118,7 +118,7 @@ export function BilvaMetalRates({
               <div className="relative w-24 h-24 sm:w-28 sm:h-28 lg:w-30 lg:h-30 shrink-0 drop-shadow-md mx-auto sm:mx-0">
                 <Image
                   src="/images/bilva/gold-coin-24k-master.png"
-                  alt="Bilwa Gold 24K 999 Coin"
+                  alt="Bilva Gold 24K 999 Coin"
                   fill
                   className="object-contain"
                   priority
@@ -273,7 +273,7 @@ export function BilvaMetalRates({
               <div className="relative w-24 h-24 sm:w-28 sm:h-28 lg:w-30 lg:h-30 shrink-0 drop-shadow-md mx-auto sm:mx-0">
                 <Image
                   src="/images/bilva/silver-coin-999-master.png"
-                  alt="Bilwa Silver 999 Coin"
+                  alt="Bilva Silver 999 Coin"
                   fill
                   className="object-contain"
                   priority
@@ -445,7 +445,7 @@ export function BilvaMetalRates({
             <div className="relative w-26 h-18 sm:w-30 sm:h-20 lg:w-32 lg:h-22 drop-shadow-sm">
               <Image
                 src="/images/bilva/coins-small-denominations-master.png"
-                alt="Bilwa 1g and 0.5g Gold Coins"
+                alt="Bilva 1g and 0.5g Gold Coins"
                 fill
                 className="object-contain"
               />

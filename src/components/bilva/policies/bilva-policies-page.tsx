@@ -132,7 +132,7 @@ export function BilvaPoliciesPage({ rich }: { rich?: RichPagePayload | null } = 
         {/* Body */}
         <div className={styles["body"]}>
           <div className={styles["topGrid"]}>
-            <aside className={styles["side"]} aria-label="Bilwa policies navigation">
+            <aside className={styles["side"]} aria-label="Bilva policies navigation">
               <h2 className={styles["sideHeading"]}>{sidebarHeading}</h2>
               <ul className={styles["navList"]}>
                 {policies.map((policy) => {

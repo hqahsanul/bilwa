@@ -220,7 +220,7 @@ export function BilvaMakeItPersonalPage({ rich }: { rich?: RichPagePayload | nul
                       className="text-[#b98a3e]"
                       aria-hidden="true"
                     />
-                    <span>BILWA</span>
+                    <span>BILVA</span>
                   </div>
                   <p
                     className={`${styles["previewMsg"]} ${

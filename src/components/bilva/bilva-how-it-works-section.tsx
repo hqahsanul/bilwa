@@ -145,7 +145,7 @@ function ProductShowcaseCard({
       >
         <Image
           src="/images/bilva/how-it-works-coin.png"
-          alt="Bilwa 1g gold coin on travertine pedestal"
+          alt="Bilva 1g gold coin on travertine pedestal"
           fill
           className="object-cover object-center"
           sizes={isDesktop ? "335px" : "100vw"}
@@ -174,7 +174,7 @@ function ProductShowcaseCard({
               : { fontSize: "0.8rem", letterSpacing: "0.28em" }
           }
         >
-          BILWA
+          BILVA
         </p>
         <h4
           className="font-medium text-[#0f3d33]"

@@ -10,15 +10,15 @@ import type { CorporateGiftingPageData } from "@/data/bilva/corporate-gifting";
 export const GIFTING_DETAIL_DATA: CorporateGiftingPageData = {
   hero: {
     headline: "Give something\ntimeless.",
-    eyebrow: "THE BILWA\nGIFTING COLLECTION",
+    eyebrow: "THE BILVA\nGIFTING COLLECTION",
     imageSrc: "/images/bilva/brand/category-gifting.png",
-    imageAlt: "Bilwa premium gifting collection presentation with precious metal keepsakes",
+    imageAlt: "Bilva premium gifting collection presentation with precious metal keepsakes",
   },
   signatureSection: {
     eyebrow: "PERSONAL GIFTING",
     title: "Signature Gift\nCollection",
     description:
-      "Precious metal pieces for milestones, celebrations, and the people who matter. Curated presentation, thoughtful detail, and distinctly Bilwa.",
+      "Precious metal pieces for milestones, celebrations, and the people who matter. Curated presentation, thoughtful detail, and distinctly Bilva.",
     features: [
       {
         id: "packaging",
@@ -35,7 +35,7 @@ export const GIFTING_DETAIL_DATA: CorporateGiftingPageData = {
       {
         id: "metal",
         title: "Metal options",
-        description: "Gold or silver coins, medallions, and limited keepsakes from the Bilwa catalogue.",
+        description: "Gold or silver coins, medallions, and limited keepsakes from the Bilva catalogue.",
         iconName: "metal",
       },
       {
@@ -80,21 +80,21 @@ export const GIFTING_DETAIL_DATA: CorporateGiftingPageData = {
         id: "product-certificate",
         title: "Product Certificate",
         imageSrc: "/images/bilva/corporate/doc-product-certificate.png",
-        imageAlt: "Bilwa Product Certificate placeholder document",
+        imageAlt: "Bilva Product Certificate placeholder document",
         caption: "PLACEHOLDER DOCUMENT (FOR LAYOUT ONLY)",
       },
       {
         id: "presentation-specification",
         title: "Presentation Specification",
         imageSrc: "/images/bilva/corporate/doc-presentation-specification.png",
-        imageAlt: "Bilwa Presentation Specification placeholder document",
+        imageAlt: "Bilva Presentation Specification placeholder document",
         caption: "PLACEHOLDER DOCUMENT (FOR LAYOUT ONLY)",
       },
       {
         id: "fulfilment-terms",
         title: "Fulfilment Terms",
         imageSrc: "/images/bilva/corporate/doc-fulfilment-terms.png",
-        imageAlt: "Bilwa Fulfilment Terms placeholder document",
+        imageAlt: "Bilva Fulfilment Terms placeholder document",
         caption: "PLACEHOLDER DOCUMENT (FOR LAYOUT ONLY)",
       },
     ] as CorporateDocumentItem[],

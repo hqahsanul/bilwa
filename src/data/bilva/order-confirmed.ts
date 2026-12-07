@@ -25,7 +25,7 @@ export interface OrderConfirmedProduct {
 export const ORDER_CONFIRMED_DATA = {
   eyebrow: "ORDER CONFIRMED",
   headline: "A beautiful choice. On its way.",
-  lead: "Thank you for choosing Bilwa. Your payment was successful and your order has been placed.",
+  lead: "Thank you for choosing Bilva. Your payment was successful and your order has been placed.",
 
   meta: [
     { id: "order-id", label: "SAMPLE ORDER ID", value: "BLW-2026-00428" },
@@ -62,13 +62,13 @@ export const ORDER_CONFIRMED_DATA = {
   ] as OrderTimelineStep[],
 
   insurance: {
-    title: "Delivery insurance: ₹0 charged to you — covered by Bilwa",
-    subtitle: "Your shipment will be insured in transit under Bilwa’s policy (policy terms to be verified).",
+    title: "Delivery insurance: ₹0 charged to you — covered by Bilva",
+    subtitle: "Your shipment will be insured in transit under Bilva’s policy (policy terms to be verified).",
   },
 
   actions: {
-    primaryLabel: "View order in My Bilwa →",
-    primaryNotice: "Illustrative order view — full My Bilwa order tracking will open once customer accounts are enabled.",
+    primaryLabel: "View order in My Bilva →",
+    primaryNotice: "Illustrative order view — full My Bilva order tracking will open once customer accounts are enabled.",
     secondaryLabel: "Continue shopping",
     secondaryHref: GOLD_COINS_AND_BARS_PATH,
     redirectPrefix: "Redirecting to your dashboard in",
@@ -91,18 +91,18 @@ export const ORDER_CONFIRMED_DATA = {
         id: "gold-bar",
         title: "Gold Bar · 5 g",
         imageSrc: "/images/bilva/lakshmi-gold/related-bar.png",
-        imageAlt: "Bilwa Gold Bar 5 g in velvet presentation box",
+        imageAlt: "Bilva Gold Bar 5 g in velvet presentation box",
       },
     ] as OrderConfirmedProduct[],
     receipt: {
       title: "Receipt (PDF) / Invoice",
       badge: "Available when issued",
-      description: "Your official receipt / tax invoice will be available in My Bilwa once it is issued.",
+      description: "Your official receipt / tax invoice will be available in My Bilva once it is issued.",
     },
   },
 
   hero: {
     imageSrc: "/images/bilva/hero-slide-1-master-2x.webp",
-    imageAlt: "Gold Bilwa coin in a velvet presentation box inside a sunlit arched alcove with leaves",
+    imageAlt: "Gold Bilva coin in a velvet presentation box inside a sunlit arched alcove with leaves",
   },
 } as const;

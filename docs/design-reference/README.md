@@ -1,4 +1,4 @@
-# Bilwa design reference
+# Bilva design reference
 
 Static HTML mocks used during layout implementation. They are **not** served by the Next.js app.
 

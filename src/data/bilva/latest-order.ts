@@ -36,7 +36,7 @@ export const LATEST_ORDER_DATA = {
     { id: "preferences", label: "Preferences", href: "#quick-links" },
   ] as LatestOrderNavPill[],
 
-  heading: "Welcome to My Bilwa, Rajesh.",
+  heading: "Welcome to My Bilva, Rajesh.",
   subtitle: "Your latest order and everything you need, in one place.",
   leafImageSrc: "/images/bilva/checkout/summary-leaf-accent.png",
 
@@ -59,7 +59,7 @@ export const LATEST_ORDER_DATA = {
         id: "gold-bar-5g",
         title: "Gold Bar • 5 g",
         imageSrc: "/images/bilva/lakshmi-gold/related-bar.png",
-        imageAlt: "Bilwa Gold Bar 5 g in velvet presentation box",
+        imageAlt: "Bilva Gold Bar 5 g in velvet presentation box",
       },
     ] as LatestOrderItem[],
     steps: [
@@ -92,7 +92,7 @@ export const LATEST_ORDER_DATA = {
     primaryCtaHref: "/checkout/confirmed",
     trackLabel: "Track delivery",
     trackHint: "Tracking appears after dispatch.",
-    insuranceTitle: "Delivery insurance included · Covered by Bilwa (₹0)",
+    insuranceTitle: "Delivery insurance included · Covered by Bilva (₹0)",
     insuranceNote: "Coverage details available in your order.",
   },
 

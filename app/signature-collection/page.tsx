@@ -5,7 +5,7 @@ import { loadPageChrome } from "@/lib/bilva-landing-chrome-server";
 export const metadata: Metadata = {
   title: "Signature Collection | Sri Bilva Jewels",
   description:
-    "Explore the Bilwa Signature Collection — distinctive gold, silver and curated gift pieces for the moments that matter.",
+    "Explore the Bilva Signature Collection — distinctive gold, silver and curated gift pieces for the moments that matter.",
 };
 
 export default async function Page() {

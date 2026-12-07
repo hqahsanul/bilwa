@@ -57,13 +57,13 @@ export const WISHLIST_DATA = {
     },
     {
       id: "bilwa-gold-bar",
-      name: "Bilwa Gold Bar",
+      name: "Bilva Gold Bar",
       meta: ["Gold", "24K (999.9)", "5 g"],
       priceFormatted: "₹53,250",
       indicative: true,
       stockLabel: "In stock",
       imageSrc: "/images/bilva/bestseller-gold-bar-master.webp",
-      imageAlt: "Bilwa Gold Bar 24K 5 g",
+      imageAlt: "Bilva Gold Bar 24K 5 g",
     },
     {
       id: "festive-gifting-piece",
@@ -146,12 +146,12 @@ export const WISHLIST_DATA = {
       },
       {
         id: "rec-gold-bar-10g",
-        name: "Bilwa Gold Bar",
+        name: "Bilva Gold Bar",
         meta: ["Gold", "24K (999.9)", "10 g"],
         priceFormatted: "₹1,06,550",
         indicative: true,
         imageSrc: "/images/bilva/lakshmi-gold/related-bar.png",
-        imageAlt: "Bilwa Gold Bar 10 g",
+        imageAlt: "Bilva Gold Bar 10 g",
       },
       {
         id: "rec-hamper",

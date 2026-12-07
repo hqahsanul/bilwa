@@ -55,7 +55,7 @@ export function BilvaSmallDenominations({
           <div className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-0">
             <Image
               src={backdropSrc}
-              alt="Bilwa 24K pure gold coins in 0.5g, 1g, 2g, and 5g denominations on travertine pedestals with emerald silk drapery"
+              alt="Bilva 24K pure gold coins in 0.5g, 1g, 2g, and 5g denominations on travertine pedestals with emerald silk drapery"
               fill
               className="object-cover object-center"
               priority
@@ -66,7 +66,7 @@ export function BilvaSmallDenominations({
           <div className="block lg:hidden relative w-full h-[250px] sm:h-[360px] mb-6 sm:mb-8 overflow-hidden rounded-[8px]">
             <Image
               src={imageSrc}
-              alt="Bilwa gold coins in 0.5g, 1g, 2g, and 5g denominations"
+              alt="Bilva gold coins in 0.5g, 1g, 2g, and 5g denominations"
               fill
               className="object-cover object-[center_35%]"
               priority

@@ -17,11 +17,11 @@ export type GoldCollectionProduct = {
 export const GOLD_COLLECTION_PRODUCTS: GoldCollectionProduct[] = [
   {
     id: "bilwa-leaf-coin",
-    title: "Bilwa Leaf Gold Coin",
+    title: "Bilva Leaf Gold Coin",
     subtitle: "24K (999) · 1 g",
     price: "₹12,450",
     image: "/images/bilva/bestseller-gold-coin-master.webp",
-    alt: "Bilwa Leaf Gold Coin 1 g",
+    alt: "Bilva Leaf Gold Coin 1 g",
     href: LAKSHMI_GOLD_COIN_PATH,
   },
   {

@@ -11,5 +11,5 @@ export const LEGACY_COPY = {
   ctaLabel: "Our story",
   ctaHref: "#our-story",
   imageSrc: "/images/bilva/legacy-story-master.webp",
-  imageAlt: "Bilwa artisan examining a gold coin under warm workshop light",
+  imageAlt: "Bilva artisan examining a gold coin under warm workshop light",
 } as const;

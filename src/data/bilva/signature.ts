@@ -72,7 +72,7 @@ export const SIGNATURE_STACK: readonly SignatureStackPiece[] = [
 
 export const SIGNATURE_SECTION = {
   eyebrow: "DESIGNED TO BE TREASURED",
-  headline: "The Bilwa Signature Collection",
+  headline: "The Bilva Signature Collection",
   subcopy: "Distinctive pieces for the moments that matter.",
   exploreAllHref: SIGNATURE_COLLECTION_PATH,
   exploreAllLabel: "Explore all pieces",
@@ -81,7 +81,7 @@ export const SIGNATURE_SECTION = {
 export const SIGNATURE_HERO = {
   breadcrumbCurrent: "Signature Collection",
   eyebrow: "DESIGNED TO BE TREASURED",
-  title: "The Bilwa Signature Collection",
+  title: "The Bilva Signature Collection",
   description:
     "Distinctive pieces for the moments that matter — gold, silver and curated gift sets chosen for lasting meaning.",
   primaryCta: "Explore signature pieces",
@@ -94,7 +94,7 @@ export const SIGNATURE_HERO = {
 export const SIGNATURE_BROWSE = {
   title: "Browse the signature collection",
   imageSrc: "/images/bilva/signature-celebration-gift-set-2x.webp",
-  imageAlt: "Bilwa signature gift set presentation",
+  imageAlt: "Bilva signature gift set presentation",
   chips: [
     { label: "Gold coins", href: `${SIGNATURE_COLLECTION_PATH}#collection` },
     { label: "Silver coins", href: `${SIGNATURE_COLLECTION_PATH}#collection` },
@@ -148,11 +148,11 @@ export const SIGNATURE_CATALOGUE_PRODUCTS: GoldCollectionProduct[] = [
   },
   {
     id: "bilwa-leaf-gold-coin",
-    title: "Bilwa Leaf Gold Coin",
+    title: "Bilva Leaf Gold Coin",
     subtitle: "24K (999) · 1 g",
     price: "₹12,450",
     image: "/images/bilva/bestseller-gold-coin-clean.webp",
-    alt: "Bilwa Leaf Gold Coin 1 g",
+    alt: "Bilva Leaf Gold Coin 1 g",
     href: LAKSHMI_GOLD_COIN_PATH,
   },
   {

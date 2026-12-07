@@ -8,7 +8,7 @@ export const LAKSHMI_SILVER_COIN_DATA = {
     imageAlt: "Lakshmi silver coin standing on stone with a lotus and temple arches",
   },
   product: {
-    eyebrow: "BILWA SILVER",
+    eyebrow: "BILVA SILVER",
     title: "Lakshmi Silver Coin",
     description:
       "A finely-crafted silver coin featuring Goddess Lakshmi, a timeless symbol of prosperity, grace and abundance.",
@@ -24,7 +24,7 @@ export const LAKSHMI_SILVER_COIN_DATA = {
       {
         id: "gift",
         label: "Gift Presentation",
-        value: "Comes in a premium Bilwa gift box, ideal for gifting and special occasions.",
+        value: "Comes in a premium Bilva gift box, ideal for gifting and special occasions.",
         icon: "gift" as const,
       },
     ],
@@ -34,7 +34,7 @@ export const LAKSHMI_SILVER_COIN_DATA = {
     weights: ["10 g", "20 g", "50 g", "100 g"],
     packagingLabel: "SELECT PACKAGING",
     packaging: [
-      { id: "box", title: "Bilwa Gift Box", detail: "Premium presentation" },
+      { id: "box", title: "Bilva Gift Box", detail: "Premium presentation" },
       { id: "pouch", title: "Protective Pouch", detail: "Refined & travel-friendly" },
     ],
     quantityLabel: "QUANTITY",
@@ -49,7 +49,7 @@ export const LAKSHMI_SILVER_COIN_DATA = {
   authenticity: {
     title: "Authenticity,\ndocumented.",
     intro:
-      "Your Bilwa silver coin is accompanied by key documents for assurance and complete transparency.",
+      "Your Bilva silver coin is accompanied by key documents for assurance and complete transparency.",
     cards: [
       { id: "assay", title: "ASSAY REPORT", detail: "Sample document\n(for layout only)", icon: "document" as const },
       { id: "note", title: "AUTHENTICITY NOTE", detail: "Sample document\n(for layout only)", icon: "shield" as const },
@@ -78,7 +78,7 @@ export const LAKSHMI_SILVER_COIN_DATA = {
         title: "Silver Bar",
         subtitle: "Silver 999 | 50 g",
         imageSrc: "/images/bilva/lakshmi-silver/related-bar.png",
-        imageAlt: "Bilwa 50 gram silver bar",
+        imageAlt: "Bilva 50 gram silver bar",
         href: LAKSHMI_SILVER_COIN_PATH,
       },
       {
@@ -86,7 +86,7 @@ export const LAKSHMI_SILVER_COIN_DATA = {
         title: "Lakshmi Gold Coin (Gift)",
         subtitle: "Gold | Gifting Edition",
         imageSrc: "/images/bilva/lakshmi-silver/related-gold.png",
-        imageAlt: "Lakshmi gold coin in a Bilwa presentation box",
+        imageAlt: "Lakshmi gold coin in a Bilva presentation box",
         href: LAKSHMI_SILVER_COIN_PATH,
       },
     ],
@@ -108,7 +108,7 @@ export const LAKSHMI_SILVER_COIN_DATA = {
       {
         id: "packaging",
         question: "Does it come in a gift packaging?",
-        answer: "Yes. Choose the Bilwa gift box for presentation, or the protective pouch.",
+        answer: "Yes. Choose the Bilva gift box for presentation, or the protective pouch.",
       },
       {
         id: "weight",

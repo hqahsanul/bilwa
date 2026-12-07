@@ -38,7 +38,7 @@ export const METAL_RATE_QUOTES: readonly MetalRateQuote[] = [
     changeTone: "positive",
     yesterdayLabel: "₹12,530",
     imageSrc: "/images/bilva/gold-coin-24k-master.png",
-    imageAlt: "Bilwa Gold 24K 999 Coin",
+    imageAlt: "Bilva Gold 24K 999 Coin",
     gradientId: "gold-trend-fill",
     stroke: "#0D695B",
     trendNodes: [
@@ -64,7 +64,7 @@ export const METAL_RATE_QUOTES: readonly MetalRateQuote[] = [
     changeTone: "negative",
     yesterdayLabel: "₹162",
     imageSrc: "/images/bilva/silver-coin-999-master.png",
-    imageAlt: "Bilwa Silver 999 Coin",
+    imageAlt: "Bilva Silver 999 Coin",
     gradientId: "silver-trend-fill",
     stroke: "#0D695B",
     trendNodes: [

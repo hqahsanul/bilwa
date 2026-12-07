@@ -5,7 +5,7 @@ import { loadPageChrome } from "@/lib/bilva-landing-chrome-server";
 export const metadata: Metadata = {
   title: "Best Sellers | Sri Bilva Jewels",
   description:
-    "Explore Bilwa best sellers — customer favourites across gold, silver and rudraksh from our retail collections.",
+    "Explore Bilva best sellers — customer favourites across gold, silver and rudraksh from our retail collections.",
 };
 
 export default async function Page() {

@@ -22,7 +22,7 @@ const buttonVariants = cva(
       size: {
         default: "h-9 gap-2 px-4",
         sm: "h-8 gap-1.5 px-3.5 text-xs",
-        lg: "h-10 gap-2 px-5 text-[15px]",
+        lg: "h-11 gap-2 px-5 text-[15px]",
         bilwaProduct: "h-9 min-w-[7rem] gap-1.5 px-3.5 text-[12.5px]",
         icon: "h-9 w-9 gap-0 p-0",
       },

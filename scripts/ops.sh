@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Bilwa landing — Docker ops (app + nginx)
+# Bilva landing — Docker ops (app + nginx)
 set -eu
 
 ROOT="$(CDPATH= cd "$(dirname "$0")/.." && pwd)"

@@ -142,7 +142,7 @@ export function BilvaLegacySection({
   const headline = data?.headline ?? "A legacy of trust.\nA new way to treasure.";
   const body =
     data?.body ??
-    "Bilwa brings generations of bullion experience into a thoughtful online experience — combining trusted sourcing with more expressive coins, bars and gifts.";
+    "Bilva brings generations of bullion experience into a thoughtful online experience — combining trusted sourcing with more expressive coins, bars and gifts.";
   const ctaHref = data?.ctaHref ?? "#our-story";
   const ctaLabel = data?.ctaLabel ?? "Discover our story →";
   const stats =

@@ -688,7 +688,7 @@ export function BilvaGiftingListPage({
         <div className={styles["scrollMark"]}>
           <span className={styles["scrollMarkLabel"]}>
             <BilvaLogoMark size={34} />
-            BILWA
+            BILVA
           </span>
         </div>
         <h3 className={styles["scrollTitle"]}>{scrollCue.title}</h3>
@@ -699,7 +699,7 @@ export function BilvaGiftingListPage({
         <SegmentSpinner />
       </section>
 
-      <section className={styles["trustBand"]} aria-label="Why choose Bilwa gifting">
+      <section className={styles["trustBand"]} aria-label="Why choose Bilva gifting">
         <div className={`${BILVA_SITE_SHELL_CLASS} ${styles["trustBandPanel"]}`}>
           <div className={styles["trustDivider"]}>
             <span className={styles["trustDividerIcon"]}>

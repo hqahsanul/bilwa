@@ -49,7 +49,7 @@ export const CHECKOUT_DELIVERY_DATA = {
     landmarkLabel: "Landmark (optional)",
     landmarkPlaceholder: "e.g. Near City Mall, Opp. Central Park",
     saveAddressCheckbox:
-      "Save this address to My Bilwa for a faster checkout next time",
+      "Save this address to My Bilva for a faster checkout next time",
     billingSameToggle: "Billing address same as delivery",
   },
 
@@ -106,10 +106,10 @@ export const CHECKOUT_DELIVERY_DATA = {
     taxesValue: "Calculated at checkout",
     insurance: {
       title: "Delivery insurance",
-      coveredText: "Covered by Bilwa",
+      coveredText: "Covered by Bilva",
       amountFormatted: "₹0",
       description:
-        "Insured while in transit under Bilwa's shipping cover. (Mockup policy – pending confirmation)",
+        "Insured while in transit under Bilva's shipping cover. (Mockup policy – pending confirmation)",
     },
     totalLabel: "Total",
     totalFormatted: "₹81,700",

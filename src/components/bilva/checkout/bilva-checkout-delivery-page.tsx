@@ -95,10 +95,10 @@ export function BilvaCheckoutDeliveryPage() {
       {/* ============================================================= */}
       <header className="w-full bg-[#FAF7F2] border-b border-[#EAE4D8] py-4 sm:py-5">
         <div className={`${BILVA_SITE_SHELL_CLASS} flex flex-wrap items-center justify-between gap-4`}>
-          {/* Left: Bilwa Brand & Secure Checkout */}
+          {/* Left: Bilva Brand & Secure Checkout */}
           <div className="flex items-center gap-3 sm:gap-4">
-            <Link href="/" className="flex items-center gap-2 group cursor-pointer" aria-label="Bilwa Home">
-              {/* Bilwa Branch / Leaves Icon */}
+            <Link href="/" className="flex items-center gap-2 group cursor-pointer" aria-label="Bilva Home">
+              {/* Bilva Branch / Leaves Icon */}
               <svg
                 width="34"
                 height="28"
@@ -112,7 +112,7 @@ export function BilvaCheckoutDeliveryPage() {
                 <path d="M23 20.5C29.5 18.2 33.8 13 31.8 6.5C25.2 9.8 24.2 15.2 23 20.5Z" fill="#2E6B57" />
               </svg>
               <span className="font-serif text-[22px] sm:text-[24px] tracking-[0.2em] font-medium text-[#13382C]">
-                BILWA
+                BILVA
               </span>
             </Link>
 

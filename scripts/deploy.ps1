@@ -6,7 +6,7 @@ if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
     Write-Error "Docker is not installed or not on PATH."
 }
 
-Write-Host "Building and starting Bilwa landing (app + nginx)..." -ForegroundColor Cyan
+Write-Host "Building and starting Bilva landing (app + nginx)..." -ForegroundColor Cyan
 & "$PSScriptRoot\ops.ps1" build-all
 
 Write-Host ""

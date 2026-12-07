@@ -33,13 +33,13 @@ export const CORPORATE_GIFTING_DATA = {
     headline: "Recognition,\nbeautifully\nexpressed.",
     eyebrow: "THE CORPORATE\nSIGNATURE COLLECTION",
     imageSrc: "/images/bilva/corporate/hero.png",
-    imageAlt: "Bilwa Corporate Signature Collection presentation boxes on classical stone architectural steps",
+    imageAlt: "Bilva Corporate Signature Collection presentation boxes on classical stone architectural steps",
   },
   signatureSection: {
     eyebrow: "CORPORATE GIFTING",
     title: "Corporate\nSignature Collection",
     description:
-      "A curated range of precious metal gifts for recognition, partnerships and milestone occasions. Elegant, bespoke and distinctly Bilwa.",
+      "A curated range of precious metal gifts for recognition, partnerships and milestone occasions. Elegant, bespoke and distinctly Bilva.",
     features: [
       {
         id: "packaging",
@@ -101,21 +101,21 @@ export const CORPORATE_GIFTING_DATA = {
         id: "product-certificate",
         title: "Product Certificate",
         imageSrc: "/images/bilva/corporate/doc-product-certificate.png",
-        imageAlt: "Bilwa Product Certificate placeholder document",
+        imageAlt: "Bilva Product Certificate placeholder document",
         caption: "PLACEHOLDER DOCUMENT (FOR LAYOUT ONLY)",
       },
       {
         id: "presentation-specification",
         title: "Presentation Specification",
         imageSrc: "/images/bilva/corporate/doc-presentation-specification.png",
-        imageAlt: "Bilwa Presentation Specification placeholder document",
+        imageAlt: "Bilva Presentation Specification placeholder document",
         caption: "PLACEHOLDER DOCUMENT (FOR LAYOUT ONLY)",
       },
       {
         id: "fulfilment-terms",
         title: "Fulfilment Terms",
         imageSrc: "/images/bilva/corporate/doc-fulfilment-terms.png",
-        imageAlt: "Bilwa Fulfilment Terms placeholder document",
+        imageAlt: "Bilva Fulfilment Terms placeholder document",
         caption: "PLACEHOLDER DOCUMENT (FOR LAYOUT ONLY)",
       },
     ] as CorporateDocumentItem[],

@@ -41,7 +41,7 @@ export const CONFIDENCE_STORIES = {
   eyebrow: "Customer experiences",
   headline: "Words worth keeping.",
   lede:
-    "Real feedback from our customers, across generations — a reflection of the trust, quality and personal service Bilwa has been known for as a longstanding family retail business.",
+    "Real feedback from our customers, across generations — a reflection of the trust, quality and personal service Bilva has been known for as a longstanding family retail business.",
   ctaLabel: "Explore more stories",
   ctaHref: "#customer-experiences",
 } as const;
@@ -58,7 +58,7 @@ export const CONFIDENCE_REVIEWS: readonly ConfidenceReview[] = [
     role: "Collector",
     imageSrc:
       "https://images.unsplash.com/photo-1607746882042-944635dfe10e?auto=format&fit=crop&w=800&q=80",
-    imageAlt: "Ananya R., Bilwa collector",
+    imageAlt: "Ananya R., Bilva collector",
   },
   {
     quote:

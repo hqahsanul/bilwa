@@ -43,12 +43,12 @@ export const MY_ACCOUNT_DATA = {
       { label: "Home", href: "/" },
       { label: "My Account", href: "/my-account" },
     ],
-    title: "Welcome to My Bilwa",
+    title: "Welcome to My Bilva",
     subtitle: "Your precious purchases, all in one place.",
     exploreLabel: "Explore collections",
     exploreHref: "/gold-silver/gold-coins-and-bars",
     bannerImageSrc: "/images/bilva/hero-slide-1-master-2x.webp",
-    bannerImageAlt: "Sri Bilwa Jewels curated gold and silver collection",
+    bannerImageAlt: "Sri Bilva Jewels curated gold and silver collection",
   },
 
   tabs: [
@@ -125,7 +125,7 @@ export const MY_ACCOUNT_DATA = {
     ctaLabel: "Open documents",
     ctaHref: "/checkout/confirmed#order-summary",
     imageSrc: "/images/bilva/corporate/doc-product-certificate.png",
-    imageAlt: "Bilwa product authenticity certificate",
+    imageAlt: "Bilva product authenticity certificate",
   },
 
   savedPieces: {

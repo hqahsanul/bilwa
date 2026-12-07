@@ -86,7 +86,7 @@ export const CHECKOUT_REVIEW_DATA = {
       qtyLabel: "Qty: 1",
       priceFormatted: "₹79,450",
       imageSrc: "/images/bilva/lakshmi-gold/related-bar.png",
-      imageAlt: "Bilwa Gold Bar 5 g in velvet presentation box",
+      imageAlt: "Bilva Gold Bar 5 g in velvet presentation box",
     },
   ] as CheckoutReviewItem[],
 
@@ -131,7 +131,7 @@ export const CHECKOUT_REVIEW_DATA = {
       {
         id: "insurance",
         label: "Delivery insurance",
-        value: "₹0 — Covered by Bilwa",
+        value: "₹0 — Covered by Bilva",
         hasShield: true,
       },
     ] as CheckoutSummaryRow[],
@@ -141,6 +141,6 @@ export const CHECKOUT_REVIEW_DATA = {
     priceConfirmedTitle: "Price confirmed for this checkout attempt.",
     priceConfirmedSubtitle: "Expiry behavior defined by pricing policy.",
     insuranceFooter:
-      "Your valuables are insured during dispatch at Bilwa’s cost.",
+      "Your valuables are insured during dispatch at Bilva’s cost.",
   },
 };

@@ -50,7 +50,7 @@ export const FOOTER_ACCOUNT_LINKS: readonly FooterLink[] = [
 export const FOOTER_ABOUT_LINKS: readonly FooterLink[] = [
   { label: "Our story", href: OUR_STORY_PATH },
   { label: "Our approach", href: OUR_STORY_PATH },
-  { label: "Why Bilwa", href: OUR_STORY_PATH },
+  { label: "Why Bilva", href: OUR_STORY_PATH },
   { label: "Corporate enquiries", href: CORPORATE_ENQUIRY_PATH },
 ];
 
@@ -68,5 +68,5 @@ export const FOOTER_PRE_CTA = {
   primary: { label: "Explore collections", href: GOLD_COINS_AND_BARS_PATH },
   secondary: { label: "Talk to us", href: CONTACT_PATH },
   imageSrc: "/images/bilva/brand/hero-gold-bars.png",
-  imageAlt: "Bilwa gold and silver presentation pieces",
+  imageAlt: "Bilva gold and silver presentation pieces",
 } as const;

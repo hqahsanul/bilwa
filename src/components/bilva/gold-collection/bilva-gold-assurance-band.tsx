@@ -197,7 +197,7 @@ function SilverAssurancePanel({ items }: { items: readonly MetalCollectionAssura
             className="font-serif font-semibold uppercase tracking-[0.08em] text-[#0E3D36]"
             style={{ fontSize: tclamp(1.25, 2, 1.625, s) }}
           >
-            The Bilwa Assurance
+            The Bilva Assurance
           </h2>
           <p
             className="mt-1.5 font-serif italic leading-snug text-[#66708A]"
@@ -257,14 +257,14 @@ export function BilvaMetalAssuranceBand({
   const isSilver = variant === "silver";
 
   return (
-    <section className="w-full bg-[#FAF7F2] text-[#0A2D23]" aria-label="The Bilwa Assurance and customer reviews">
+    <section className="w-full bg-[#FAF7F2] text-[#0A2D23]" aria-label="The Bilva Assurance and customer reviews">
       {isSilver ? (
         <SilverAssurancePanel items={items} />
       ) : (
         <>
           <div className={cn(BILVA_SITE_SHELL_CLASS, "py-6 sm:py-8")}>
             <div className="w-full rounded-[14px] bg-[radial-gradient(ellipse_120%_80%_at_50%_0%,#F2EBE0_0%,#E8E0D4_45%,#DDD4C6_100%)] px-4 py-7 sm:px-6 sm:py-8 lg:px-8">
-              <SectionTitle id="gold-assurance-heading">The Bilwa Assurance</SectionTitle>
+              <SectionTitle id="gold-assurance-heading">The Bilva Assurance</SectionTitle>
 
               <div className="mt-5 grid w-full min-w-0 grid-cols-1 gap-4 sm:mt-6 sm:gap-5 md:grid-cols-3">
                 {assuranceItems.map((item) => (

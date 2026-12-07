@@ -5,7 +5,7 @@ import { loadPageChrome } from "@/lib/bilva-landing-chrome-server";
 export const metadata: Metadata = {
   title: "Find something worth keeping | Sri Bilva Jewels",
   description:
-    "Discover Bilwa gold coins and precious pieces by metal, purity, weight, occasion, and price.",
+    "Discover Bilva gold coins and precious pieces by metal, purity, weight, occasion, and price.",
 };
 
 export default async function Page() {

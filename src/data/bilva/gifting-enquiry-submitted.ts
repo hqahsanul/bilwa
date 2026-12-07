@@ -10,7 +10,7 @@ export const GIFTING_ENQUIRY_SUBMITTED_DATA: EnquirySubmittedPageData = {
     { label: "Gifting", href: GIFTING_CATALOGUE_PATH },
     { label: "Enquiry Submitted" },
   ],
-  heading: "Your gift enquiry is with Bilwa",
+  heading: "Your gift enquiry is with Bilva",
   referenceLabel: "Enquiry reference: BLW-PG-0000",
   lead: "We’ll review your request and contact you using the details provided.",
   details: [

@@ -139,7 +139,7 @@ export const CORPORATE_LIST_DATA = {
     ] as const,
     imageSrc: "/images/bilva/brand/hero-gold-bars.png",
     imageAlt:
-      "Bilwa corporate gift boxes with silver and gold coin set on stone against cream silk",
+      "Bilva corporate gift boxes with silver and gold coin set on stone against cream silk",
   },
 
   strip: {
@@ -152,7 +152,7 @@ export const CORPORATE_LIST_DATA = {
   milestone: {
     title: "Gifting for every milestone",
     imageSrc: "/images/bilva/signature-celebration-gift-set-2x.webp",
-    imageAlt: "Open Bilwa gift box with gold and silver coins and ribbon",
+    imageAlt: "Open Bilva gift box with gold and silver coins and ribbon",
     chips: [
       { id: "employee", label: "Employee rewards", href: `${CORPORATE_GIFTING_PATH}#collection` },
       { id: "client", label: "Client gifts", href: `${CORPORATE_GIFTING_PATH}#collection` },
@@ -400,7 +400,7 @@ export const CORPORATE_LIST_DATA = {
     secondaryHref: "#collection",
     note: "Bulk pricing and customisation confirmed by enquiry.",
     imageSrc: "/images/bilva/brand/hero-gold-bars.png",
-    imageAlt: "Bilwa gift box with gold ribbon, gold coin and silver bar presentation",
+    imageAlt: "Bilva gift box with gold ribbon, gold coin and silver bar presentation",
   },
 
   actions: {

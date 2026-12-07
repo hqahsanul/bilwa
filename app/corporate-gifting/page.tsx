@@ -5,7 +5,7 @@ import { loadPageChrome } from "@/lib/bilva-landing-chrome-server";
 export const metadata: Metadata = {
   title: "Corporate Gifting | Sri Bilva Jewels",
   description:
-    "Recognition, beautifully given — distinctive precious-metal gifts for clients, teams and milestones. Explore Bilwa corporate gifting.",
+    "Recognition, beautifully given — distinctive precious-metal gifts for clients, teams and milestones. Explore Bilva corporate gifting.",
 };
 
 export default async function Page() {

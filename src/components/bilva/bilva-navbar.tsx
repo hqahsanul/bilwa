@@ -21,46 +21,113 @@ import {
   X,
 } from "lucide-react";
 
-import {
-  GOLD_COINS_AND_BARS_PATH,
-  SILVER_COINS_AND_BARS_PATH,
-  RUDRAKSH_COLLECTION_PATH,
-  FIVE_MUKHI_RUDRAKSHA_PATH,
-  LAKSHMI_SILVER_COIN_PATH,
-  LAKSHMI_GOLD_COIN_PATH,
-  CORPORATE_GIFTING_PATH,
-  GEMSTONES_PATH,
-  GIFTING_PATH,
-  SEARCH_PATH,
-} from "@/lib/bilva-collection-routes";
+import { SEARCH_PATH, WISHLIST_PATH } from "@/lib/bilva-collection-routes";
+import { logoutCustomer } from "@/lib/bilva-customer-session";
 import {
   NAV_ACCOUNT_MENU,
-  NAV_GUIDE_LINKS,
-  NAV_GIFTING_PERSONALISE,
-  NAV_MENU_FEATURES,
+  type NavMenuChipGroup,
+  type NavMenuFeature,
+  type NavMenuItem,
 } from "@/data/bilva/navigation";
 import { BILVA_SITE_SHELL_CLASS } from "@/lib/bilva-site-shell";
 import { cn } from "@/lib/utils";
-import { mergeNavPrimaryItems } from "@/lib/bilva-cms-nav";
+import { navItemHasDropdown, resolveNavAnnouncement, resolveNavMenu } from "@/lib/bilva-cms-nav";
 import type { BilvaNavCmsPayload } from "@/lib/bilva-landing-page-props";
+import { useBilvaNavCms } from "@/lib/bilva-nav-context";
 
-const GOLD_COLLECTION_PATH = GOLD_COINS_AND_BARS_PATH;
-const SILVER_COLLECTION_PATH = SILVER_COINS_AND_BARS_PATH;
-const RUDRAKSH_PATH = RUDRAKSH_COLLECTION_PATH;
+// Width and divider placement for the three link columns, matching the original mega-menu layout.
+/**
+ * Chip group (e.g. weights). When some chips are `featured`, only those show until the visitor
+ * expands the group; the expansion happens in place. Groups without featured chips show every chip.
+ */
+function NavChipGroup({
+  group,
+  variant,
+  onNavigate,
+}: {
+  group: NavMenuChipGroup;
+  variant: "desktop" | "mobile";
+  onNavigate: () => void;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const featured = group.chips.filter((c) => c.featured);
+  const collapsible = featured.length > 0 && featured.length < group.chips.length;
+  const visible = collapsible && !expanded ? featured : group.chips;
+  const toggle = collapsible ? (
+    <button
+      type="button"
+      onClick={() => setExpanded((open) => !open)}
+      aria-expanded={expanded}
+      className={
+        variant === "desktop"
+          ? "mt-2 cursor-pointer font-sans text-[12px] font-medium text-[#387C71] underline underline-offset-2 hover:text-[#0A2D23]"
+          : "mt-1 block cursor-pointer pl-2 py-0.5 text-[13px] font-medium text-[#387C71] underline underline-offset-2"
+      }
+    >
+      {expanded ? "Show less" : "Show more"}
+    </button>
+  ) : null;
 
-type MenuFeature = (typeof NAV_MENU_FEATURES)[keyof typeof NAV_MENU_FEATURES];
+  if (variant === "mobile") {
+    return (
+      <div>
+        {group.label ? (
+          <p className="font-semibold text-[#387C71] text-[11px] uppercase tracking-wider">{group.label}</p>
+        ) : null}
+        {visible.map((chip) => (
+          <Link
+            key={`${chip.label}-${chip.href}`}
+            href={chip.href}
+            className="block pl-2 py-0.5"
+            onClick={onNavigate}
+          >
+            {chip.label}
+          </Link>
+        ))}
+        {toggle}
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      {group.label ? (
+        <p className="text-[12px] font-medium text-[#444444] mb-1.5">{group.label}:</p>
+      ) : null}
+      <div className="flex flex-wrap gap-1.5">
+        {visible.map((chip) => (
+          <Link
+            key={`${chip.label}-${chip.href}`}
+            href={chip.href}
+            onClick={onNavigate}
+            className="px-2.5 py-0.5 text-[11.5px] font-sans rounded-[4px] border border-[#DDD5C7] bg-[#FFFFFF] text-[#333333] hover:border-[#387C71] hover:text-[#387C71] transition-colors cursor-pointer"
+          >
+            {chip.label}
+          </Link>
+        ))}
+      </div>
+      {toggle}
+    </div>
+  );
+}
+
+const MEGA_COLUMN_CLASSES = [
+  "w-[18%] pr-4",
+  "w-[18%] border-l border-[#EFEAE2] pl-6 pr-4",
+  "w-[28%] border-l border-[#EFEAE2] pl-6 pr-4",
+] as const;
 
 function MegaMenuFeatureCard({
   feature,
   onNavigate,
 }: {
-  feature: MenuFeature;
+  feature: NavMenuFeature;
   onNavigate: () => void;
 }) {
   return (
     <Link
       href={feature.href}
-      className="group relative block w-full aspect-[342/160] overflow-hidden rounded-[6px] border border-[#E8E1D5] shadow-xs transition-opacity hover:opacity-95"
+      className="group relative block w-full aspect-[342/160] overflow-hidden rounded-[6px] border border-[#E8E1D5] transition-opacity hover:opacity-95"
       onClick={onNavigate}
     >
       <Image
@@ -69,9 +136,9 @@ function MegaMenuFeatureCard({
         fill
         className="object-cover object-[72%_50%]"
         sizes="(min-width: 1024px) 36vw, 100vw"
+        unoptimized={/^https?:\/\//.test(feature.imageSrc)}
         priority
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#F7F2EA]/92 via-[#F7F2EA]/55 to-transparent" />
       <div className="absolute inset-0 flex flex-col justify-center px-5 py-4 sm:px-6">
         <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#B08A4A]">
           {feature.eyebrow}
@@ -220,6 +287,14 @@ export function BilvaNavbar({
 
   const closeAccount = () => setIsAccountOpen(false);
 
+  const handleLogout = async (loginHref: string) => {
+    closeAccount();
+    setIsMobileMenuOpen(false);
+    setOpenMenu(null);
+    await logoutCustomer();
+    router.push(loginHref);
+  };
+
   const toggleWishlist = () => {
     setOpenMenu(null);
     closeSearch();
@@ -246,9 +321,13 @@ export function BilvaNavbar({
     router.push(q ? `${SEARCH_PATH}?q=${encodeURIComponent(q)}` : SEARCH_PATH);
   };
 
-  const menuList = mergeNavPrimaryItems(data?.primaryLinks);
-  const brandHref = data?.brandHref ?? "/";
-  const brandLabel = data?.brandLabel ?? "BILWA Home";
+  const siteNav = useBilvaNavCms();
+  const navData = data ?? siteNav;
+  const menuList = resolveNavMenu(navData);
+  const announcement = resolveNavAnnouncement(navData);
+  const openItem = menuList.find((item) => item.label === openMenu) ?? null;
+  const brandHref = navData?.brandHref ?? "/";
+  const brandLabel = navData?.brandLabel ?? "BILVA Home";
 
   return (
     <div ref={navRef} className="w-full relative z-50 select-none">
@@ -263,14 +342,16 @@ export function BilvaNavbar({
 
       <div className="w-full">
       {/* 1. TOP ANNOUNCEMENT BAR */}
-      <div className="bilva-announce">
-        <p className="bilva-announce__text">Precious pieces. Thoughtfully chosen.</p>
-      </div>
+      {announcement ? (
+        <div className="bilva-announce">
+          <p className="bilva-announce__text">{announcement}</p>
+        </div>
+      ) : null}
 
       {/* 2. MAIN HEADER (Tier 1 + Tier 2) */}
       <header className="w-full bg-[#FAF8F5] border-b border-[#EAE6DF] relative">
         <div className={frameClass}>
-          {/* TIER 1: Exact BILWA Logo (Left) + Minimalist Icons (Right) */}
+          {/* TIER 1: Exact BILVA Logo (Left) + Minimalist Icons (Right) */}
           <div className="flex items-center justify-between h-[72px] sm:h-[80px] md:h-[86px]">
             {/* Mobile hamburger */}
             <button
@@ -281,8 +362,8 @@ export function BilvaNavbar({
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
 
-            {/* Exact BILWA Logo (Golden 3-leaf emblem + BILWA wordmark) */}
-            <Link href={brandHref} className="flex items-center cursor-pointer" aria-label={brandLabel}>
+            {/* Exact BILVA Logo (Golden 3-leaf emblem + BILVA wordmark) */}
+            <Link href={brandHref} className="mr-auto flex items-center cursor-pointer" aria-label={brandLabel}>
               <BilvaLogo variant="navbar" />
             </Link>
 
@@ -306,7 +387,7 @@ export function BilvaNavbar({
 
               <span className="hidden h-5 w-px bg-[#C5A059]/80 sm:block" aria-hidden />
 
-              {/* Account / User — My Bilwa menu + logout */}
+              {/* Account / User — My Bilva menu + logout */}
               <div ref={accountAnchorRef} className="relative">
                 <button
                   type="button"
@@ -333,7 +414,7 @@ export function BilvaNavbar({
                     />
                     <div className="border-b border-[#EFEAE2] px-4 py-3.5">
                       <p className="font-sans text-[19px] font-bold uppercase tracking-[0.06em] text-[#0A2D23]">
-                        My Bilwa
+                        My Bilva
                       </p>
                     </div>
                     <ul className="py-1.5">
@@ -341,15 +422,15 @@ export function BilvaNavbar({
                         <li key={item.id}>
                           {item.isLogout ? (
                             <div className="mt-1 border-t border-[#EFEAE2] pt-1">
-                              <Link
-                                href={item.href}
+                              <button
+                                type="button"
                                 role="menuitem"
-                                onClick={closeAccount}
-                                className="flex items-center gap-2.5 px-4 py-3 font-sans text-[20px] font-semibold text-[#8B3A2F] transition-colors hover:bg-[#F7F3EC]"
+                                onClick={() => void handleLogout(item.href)}
+                                className="flex w-full items-center gap-2.5 px-4 py-3 text-left font-sans text-[20px] font-semibold text-[#8B3A2F] transition-colors hover:bg-[#F7F3EC]"
                               >
                                 <LogOut size={22} strokeWidth={2} aria-hidden />
                                 {item.label}
-                              </Link>
+                              </button>
                             </div>
                           ) : (
                             <Link
@@ -369,7 +450,8 @@ export function BilvaNavbar({
               </div>
 
               {/* Wishlist quick view */}
-              <div ref={wishlistAnchorRef} className="relative">
+              {/* Desktop only: on mobile the wishlist lives in the menu panel */}
+              <div ref={wishlistAnchorRef} className="relative hidden lg:block">
                 <button
                   type="button"
                   onClick={toggleWishlist}
@@ -462,7 +544,7 @@ export function BilvaNavbar({
                     >
                       {item.label}
                     </Link>
-                    {item.hasDropdown ? (
+                    {navItemHasDropdown(item) ? (
                       <button
                         type="button"
                         onClick={() => handleMenuClick(item.label, true)}
@@ -514,407 +596,63 @@ export function BilvaNavbar({
                 ref={megaMenuRef}
                 className="pointer-events-auto w-full rounded-[6px] border border-[#E2DDD5] bg-[#FFFFFF] px-6 pt-5 pb-3.5 shadow-[0_16px_36px_rgba(0,0,0,0.08)] animate-in fade-in slide-in-from-top-1 duration-150"
               >
-                {/* -------------------- 1. GOLD & SILVER DROPDOWN -------------------- */}
-                {openMenu === "Gold & Silver" && (
+                {openItem && navItemHasDropdown(openItem) && (
                   <div>
                     <div className="flex items-start justify-between">
-                      {/* Col 1: SHOP GOLD */}
-                      <div className="w-[18%] pr-4">
-                        <h4 className="text-[12.5px] font-serif font-semibold tracking-[0.06em] text-[#387C71] uppercase">
-                          SHOP GOLD
-                        </h4>
-                        <div className="w-[76px] h-[1px] bg-[#E8DFD0] mt-1.5 mb-3" />
-                        <ul className="space-y-2 text-[13px] text-[#333333]">
-                          {["Gold Coins", "Gold Bars", "Small Denominations", "Artistic Coins", "All Gold"].map((link) => (
-                            <li key={link}>
-                              <Link
-                                href={link === "Gold Coins" ? LAKSHMI_GOLD_COIN_PATH : GOLD_COLLECTION_PATH}
-                                className="block hover:text-[#387C71] hover:underline transition-colors"
-                                onClick={() => setOpenMenu(null)}
-                              >
-                                {link}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Col 2: SHOP SILVER */}
-                      <div className="w-[18%] border-l border-[#EFEAE2] pl-6 pr-4">
-                        <h4 className="text-[12.5px] font-serif font-semibold tracking-[0.06em] text-[#387C71] uppercase">
-                          SHOP SILVER
-                        </h4>
-                        <div className="w-[80px] h-[1px] bg-[#E8DFD0] mt-1.5 mb-3" />
-                        <ul className="space-y-2 text-[13px] text-[#333333]">
-                          {["Silver Coins", "Silver Bars", "Collectible Designs", "Silver Gifts", "All Silver"].map((link) => (
-                            <li key={link}>
-                              <Link
-                                href={link === "Silver Coins" ? LAKSHMI_SILVER_COIN_PATH : SILVER_COLLECTION_PATH}
-                                className="block hover:text-[#387C71] hover:underline transition-colors"
-                                onClick={() => setOpenMenu(null)}
-                              >
-                                {link}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Col 3: EXPLORE BY WEIGHT */}
-                      <div className="w-[28%] border-l border-[#EFEAE2] pl-6 pr-4">
-                        <h4 className="text-[12.5px] font-serif font-semibold tracking-[0.06em] text-[#387C71] uppercase">
-                          EXPLORE BY WEIGHT
-                        </h4>
-                        <div className="w-[126px] h-[1px] bg-[#E8DFD0] mt-1.5 mb-3" />
-                        <div>
-                          <p className="text-[12px] font-medium text-[#444444] mb-1.5">Gold:</p>
-                          <div className="flex flex-wrap gap-1.5">
-                            {["0.5 g", "1 g", "2 g", "5 g", "10 g"].map((weight) => (
-                              <Link
-                                key={weight}
-                                href={`${GOLD_COLLECTION_PATH}?weight=${encodeURIComponent(weight)}`}
-                                onClick={() => setOpenMenu(null)}
-                                className="px-2.5 py-0.5 text-[11.5px] font-sans rounded-[4px] border border-[#DDD5C7] bg-[#FFFFFF] text-[#333333] hover:border-[#387C71] hover:text-[#387C71] transition-colors cursor-pointer"
-                              >
-                                {weight}
-                              </Link>
-                            ))}
+                      {(openItem.columns ?? []).map((column, index) => (
+                        <div key={`${column.title}-${index}`} className={MEGA_COLUMN_CLASSES[index] ?? MEGA_COLUMN_CLASSES[2]}>
+                          <div className="inline-flex flex-col">
+                            <h4 className="text-[12.5px] font-serif font-semibold tracking-[0.06em] text-[#387C71] uppercase">
+                              {column.title}
+                            </h4>
+                            <div className="w-full h-[1px] bg-[#E8DFD0] mt-1.5 mb-3" />
                           </div>
-
-                          <p className="text-[12px] font-medium text-[#444444] mt-3 mb-1.5">Silver:</p>
-                          <div className="flex flex-wrap gap-1.5">
-                            {["10 g", "20 g", "50 g", "100 g"].map((weight) => (
-                              <Link
-                                key={weight}
-                                href={`${SILVER_COLLECTION_PATH}?weight=${encodeURIComponent(weight)}`}
-                                onClick={() => setOpenMenu(null)}
-                                className="px-2.5 py-0.5 text-[11.5px] font-sans rounded-[4px] border border-[#DDD5C7] bg-[#FFFFFF] text-[#333333] hover:border-[#387C71] hover:text-[#387C71] transition-colors cursor-pointer"
-                              >
-                                {weight}
-                              </Link>
-                            ))}
-                          </div>
+                          {column.links?.length ? (
+                            <ul className="space-y-2 text-[13px] text-[#333333]">
+                              {column.links.map((link) => (
+                                <li key={`${link.label}-${link.href}`}>
+                                  <Link
+                                    href={link.href}
+                                    className="block hover:text-[#387C71] hover:underline transition-colors"
+                                    onClick={() => setOpenMenu(null)}
+                                  >
+                                    {link.label}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : null}
+                          {column.chipGroups?.map((group, groupIndex) => (
+                            <div key={`${group.label}-${groupIndex}`} className={groupIndex > 0 ? "mt-3" : undefined}>
+                              <NavChipGroup group={group} variant="desktop" onNavigate={() => setOpenMenu(null)} />
+                            </div>
+                          ))}
                         </div>
-                      </div>
+                      ))}
 
-                      {/* Col 4: Featured Signature Card */}
-                      <div className="w-[36%] pl-4 flex items-center justify-end">
-                        <MegaMenuFeatureCard
-                          feature={NAV_MENU_FEATURES.goldSilver}
-                          onNavigate={() => setOpenMenu(null)}
-                        />
-                      </div>
+                      {openItem.feature ? (
+                        <div className="w-[36%] pl-4 flex items-center justify-end">
+                          <MegaMenuFeatureCard feature={openItem.feature} onNavigate={() => setOpenMenu(null)} />
+                        </div>
+                      ) : null}
                     </div>
 
-                    {/* Bottom Link Bar */}
-                    <div className="mt-4 pt-2.5 border-t border-[#EFEAE2] flex items-center gap-3 text-[12.5px] text-[#387C71]">
-                      <Link
-                        href={NAV_GUIDE_LINKS.goldSilver[0].href}
-                        className="hover:underline font-medium"
-                        onClick={() => setOpenMenu(null)}
-                      >
-                        {NAV_GUIDE_LINKS.goldSilver[0].label}
-                      </Link>
-                      <span className="text-[#C7BCAB]">|</span>
-                      <Link
-                        href={NAV_GUIDE_LINKS.goldSilver[1].href}
-                        className="hover:underline font-medium"
-                        onClick={() => setOpenMenu(null)}
-                      >
-                        {NAV_GUIDE_LINKS.goldSilver[1].label}
-                      </Link>
-                    </div>
-                  </div>
-                )}
-
-                {/* -------------------- 2. RUDRAKSH DROPDOWN -------------------- */}
-                {openMenu === "Rudraksh" && (
-                  <div>
-                    <div className="flex items-start justify-between">
-                      {/* Col 1: SHOP BY MUKHI */}
-                      <div className="w-[18%] pr-4">
-                        <h4 className="text-[12.5px] font-serif font-semibold tracking-[0.06em] text-[#387C71] uppercase">
-                          SHOP BY MUKHI
-                        </h4>
-                        <div className="w-[90px] h-[1px] bg-[#E8DFD0] mt-1.5 mb-3" />
-                        <ul className="space-y-2 text-[13px] text-[#333333]">
-                          {["1 Mukhi", "2 Mukhi", "3 Mukhi", "5 Mukhi", "7 Mukhi", "All Rudraksh"].map((link) => (
-                            <li key={link}>
-                              <Link
-                                href={link === "5 Mukhi" ? FIVE_MUKHI_RUDRAKSHA_PATH : RUDRAKSH_PATH}
-                                className="block hover:text-[#387C71] hover:underline transition-colors"
-                                onClick={() => setOpenMenu(null)}
-                              >
-                                {link}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
+                    {openItem.bottomLinks?.length ? (
+                      <div className="mt-4 pt-2.5 border-t border-[#EFEAE2] flex items-center gap-3 text-[12.5px] text-[#387C71]">
+                        {openItem.bottomLinks.map((link, index) => (
+                          <span key={`${link.label}-${link.href}`} className="contents">
+                            {index > 0 ? <span className="text-[#C7BCAB]">|</span> : null}
+                            <Link
+                              href={link.href}
+                              className="hover:underline font-medium"
+                              onClick={() => setOpenMenu(null)}
+                            >
+                              {link.label}
+                            </Link>
+                          </span>
+                        ))}
                       </div>
-
-                      {/* Col 2: SHOP BY FORMAT */}
-                      <div className="w-[18%] border-l border-[#EFEAE2] pl-6 pr-4">
-                        <h4 className="text-[12.5px] font-serif font-semibold tracking-[0.06em] text-[#387C71] uppercase">
-                          SHOP BY FORMAT
-                        </h4>
-                        <div className="w-[96px] h-[1px] bg-[#E8DFD0] mt-1.5 mb-3" />
-                        <ul className="space-y-2 text-[13px] text-[#333333]">
-                          {["Individual Beads", "Mala & Bracelets", "Gift Sets", "Certified Selection"].map((link) => (
-                            <li key={link}>
-                              <Link
-                                href={RUDRAKSH_PATH}
-                                className="block hover:text-[#387C71] hover:underline transition-colors"
-                                onClick={() => setOpenMenu(null)}
-                              >
-                                {link}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Col 3: EXPLORE & LEARN */}
-                      <div className="w-[28%] border-l border-[#EFEAE2] pl-6 pr-4">
-                        <h4 className="text-[12.5px] font-serif font-semibold tracking-[0.06em] text-[#387C71] uppercase">
-                          EXPLORE & LEARN
-                        </h4>
-                        <div className="w-[96px] h-[1px] bg-[#E8DFD0] mt-1.5 mb-3" />
-                        <ul className="space-y-2 text-[13px] text-[#333333]">
-                          {["Choosing Your Rudraksh", "Origins & Characteristics", "Care & Handling", "Authenticity & Reports"].map((link) => (
-                            <li key={link}>
-                              <Link
-                                href={`${RUDRAKSH_PATH}#rudraksh-guide`}
-                                className="block hover:text-[#387C71] hover:underline transition-colors"
-                                onClick={() => setOpenMenu(null)}
-                              >
-                                {link}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Col 4: Featured Rudraksh Card */}
-                      <div className="w-[36%] pl-4 flex items-center justify-end">
-                        <MegaMenuFeatureCard
-                          feature={NAV_MENU_FEATURES.rudraksh}
-                          onNavigate={() => setOpenMenu(null)}
-                        />
-                      </div>
-                    </div>
-
-                    {/* Bottom Link Bar */}
-                    <div className="mt-4 pt-2.5 border-t border-[#EFEAE2] flex items-center gap-3 text-[12.5px] text-[#387C71]">
-                      <Link
-                        href={`${RUDRAKSH_PATH}#rudraksh-guide`}
-                        className="hover:underline font-medium"
-                        onClick={() => setOpenMenu(null)}
-                      >
-                        Rudraksh Guide
-                      </Link>
-                      <span className="text-[#C7BCAB]">|</span>
-                      <Link
-                        href={`${RUDRAKSH_PATH}#understanding-certification`}
-                        className="hover:underline font-medium"
-                        onClick={() => setOpenMenu(null)}
-                      >
-                        Understanding Certification
-                      </Link>
-                    </div>
-                  </div>
-                )}
-
-                {/* -------------------- 3. GEMSTONES DROPDOWN -------------------- */}
-                {openMenu === "Gemstones" && (
-                  <div>
-                    <div className="flex items-start justify-between">
-                      {/* Col 1: SHOP GEMSTONES */}
-                      <div className="w-[18%] pr-4">
-                        <h4 className="text-[12.5px] font-serif font-semibold tracking-[0.06em] text-[#387C71] uppercase">
-                          SHOP GEMSTONES
-                        </h4>
-                        <div className="w-[100px] h-[1px] bg-[#E8DFD0] mt-1.5 mb-3" />
-                        <ul className="space-y-2 text-[13px] text-[#333333]">
-                          {["Emerald (Panna)", "Ruby (Manik)", "Blue Sapphire (Neelam)", "Yellow Sapphire (Pukhraj)", "All Gemstones"].map((link) => (
-                            <li key={link}>
-                              <Link
-                                href={GEMSTONES_PATH}
-                                className="block hover:text-[#387C71] hover:underline transition-colors"
-                                onClick={() => setOpenMenu(null)}
-                              >
-                                {link}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Col 2: COLOURED STONES */}
-                      <div className="w-[18%] border-l border-[#EFEAE2] pl-6 pr-4">
-                        <h4 className="text-[12.5px] font-serif font-semibold tracking-[0.06em] text-[#387C71] uppercase">
-                          COLOURED STONES
-                        </h4>
-                        <div className="w-[96px] h-[1px] bg-[#E8DFD0] mt-1.5 mb-3" />
-                        <ul className="space-y-2 text-[13px] text-[#333333]">
-                          {["Amethyst", "Citrine", "Garnet", "Tourmaline", "All Coloured Stones"].map((link) => (
-                            <li key={link}>
-                              <Link
-                                href={GEMSTONES_PATH}
-                                className="block hover:text-[#387C71] hover:underline transition-colors"
-                                onClick={() => setOpenMenu(null)}
-                              >
-                                {link}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Col 3: DISCOVER BY */}
-                      <div className="w-[28%] border-l border-[#EFEAE2] pl-6 pr-4">
-                        <h4 className="text-[12.5px] font-serif font-semibold tracking-[0.06em] text-[#387C71] uppercase">
-                          DISCOVER BY
-                        </h4>
-                        <div className="w-[80px] h-[1px] bg-[#E8DFD0] mt-1.5 mb-3" />
-                        <ul className="space-y-2 text-[13px] text-[#333333]">
-                          {["Stone Type", "Colour", "Carat Weight", "Certification", "Budget"].map((link) => (
-                            <li key={link}>
-                              <Link
-                                href={GEMSTONES_PATH}
-                                className="block hover:text-[#387C71] hover:underline transition-colors"
-                                onClick={() => setOpenMenu(null)}
-                              >
-                                {link}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Col 4: Featured Gemstone Card */}
-                      <div className="w-[36%] pl-4 flex items-center justify-end">
-                        <MegaMenuFeatureCard
-                          feature={NAV_MENU_FEATURES.gemstones}
-                          onNavigate={() => setOpenMenu(null)}
-                        />
-                      </div>
-                    </div>
-
-                    {/* Bottom Link Bar */}
-                    <div className="mt-4 pt-2.5 border-t border-[#EFEAE2] flex items-center gap-3 text-[12.5px] text-[#387C71]">
-                      <Link
-                        href={NAV_GUIDE_LINKS.gemstones[0].href}
-                        className="hover:underline font-medium"
-                        onClick={() => setOpenMenu(null)}
-                      >
-                        {NAV_GUIDE_LINKS.gemstones[0].label}
-                      </Link>
-                      <span className="text-[#C7BCAB]">|</span>
-                      <Link
-                        href={NAV_GUIDE_LINKS.gemstones[1].href}
-                        className="hover:underline font-medium"
-                        onClick={() => setOpenMenu(null)}
-                      >
-                        {NAV_GUIDE_LINKS.gemstones[1].label}
-                      </Link>
-                    </div>
-                  </div>
-                )}
-
-                {/* -------------------- 4. GIFTING DROPDOWN -------------------- */}
-                {openMenu === "Gifting" && (
-                  <div>
-                    <div className="flex items-start justify-between">
-                      {/* Col 1: SHOP BY OCCASION */}
-                      <div className="w-[18%] pr-4">
-                        <h4 className="text-[12.5px] font-serif font-semibold tracking-[0.06em] text-[#387C71] uppercase">
-                          SHOP BY OCCASION
-                        </h4>
-                        <div className="w-[105px] h-[1px] bg-[#E8DFD0] mt-1.5 mb-3" />
-                        <ul className="space-y-2 text-[13px] text-[#333333]">
-                          {["Weddings", "Anniversaries", "Festivals", "Milestones", "Housewarming"].map((link) => (
-                            <li key={link}>
-                              <Link
-                                href={GIFTING_PATH}
-                                className="block hover:text-[#387C71] hover:underline transition-colors"
-                                onClick={() => setOpenMenu(null)}
-                              >
-                                {link}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Col 2: SHOP BY RECIPIENT */}
-                      <div className="w-[18%] border-l border-[#EFEAE2] pl-6 pr-4">
-                        <h4 className="text-[12.5px] font-serif font-semibold tracking-[0.06em] text-[#387C71] uppercase">
-                          SHOP BY RECIPIENT
-                        </h4>
-                        <div className="w-[105px] h-[1px] bg-[#E8DFD0] mt-1.5 mb-3" />
-                        <ul className="space-y-2 text-[13px] text-[#333333]">
-                          {["Family & Loved Ones", "Friends", "Clients & Partners", "Employees", "All Gifts"].map((link) => (
-                            <li key={link}>
-                              <Link
-                                href={GIFTING_PATH}
-                                className="block hover:text-[#387C71] hover:underline transition-colors"
-                                onClick={() => setOpenMenu(null)}
-                              >
-                                {link}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Col 3: PERSONALISE YOUR GIFT */}
-                      <div className="w-[28%] border-l border-[#EFEAE2] pl-6 pr-4">
-                        <h4 className="text-[12.5px] font-serif font-semibold tracking-[0.06em] text-[#387C71] uppercase">
-                          PERSONALISE YOUR GIFT
-                        </h4>
-                        <div className="w-[125px] h-[1px] bg-[#E8DFD0] mt-1.5 mb-3" />
-                        <ul className="space-y-2 text-[13px] text-[#333333]">
-                          {NAV_GIFTING_PERSONALISE.map((link) => (
-                            <li key={link.label}>
-                              <Link
-                                href={link.href}
-                                className="block hover:text-[#387C71] hover:underline transition-colors"
-                                onClick={() => setOpenMenu(null)}
-                              >
-                                {link.label}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Col 4: Featured Gifting Card */}
-                      <div className="w-[36%] pl-4 flex items-center justify-end">
-                        <MegaMenuFeatureCard
-                          feature={NAV_MENU_FEATURES.gifting}
-                          onNavigate={() => setOpenMenu(null)}
-                        />
-                      </div>
-                    </div>
-
-                    {/* Bottom Link Bar */}
-                    <div className="mt-4 pt-2.5 border-t border-[#EFEAE2] flex items-center gap-3 text-[12.5px] text-[#387C71]">
-                      <Link
-                        href={NAV_GUIDE_LINKS.gifting[0].href}
-                        className="hover:underline font-medium"
-                        onClick={() => setOpenMenu(null)}
-                      >
-                        {NAV_GUIDE_LINKS.gifting[0].label}
-                      </Link>
-                      <span className="text-[#C7BCAB]">|</span>
-                      <Link
-                        href={NAV_GUIDE_LINKS.gifting[1].href}
-                        className="hover:underline font-medium"
-                        onClick={() => setOpenMenu(null)}
-                      >
-                        {NAV_GUIDE_LINKS.gifting[1].label}
-                      </Link>
-                    </div>
+                    ) : null}
                   </div>
                 )}
               </div>
@@ -955,7 +693,7 @@ export function BilvaNavbar({
                   >
                     {item.label}
                   </Link>
-                  {item.hasDropdown ? (
+                  {navItemHasDropdown(item) ? (
                     <button
                       type="button"
                       onClick={() => handleMenuClick(item.label, true)}
@@ -972,115 +710,96 @@ export function BilvaNavbar({
                   ) : null}
                 </div>
 
-                {item.hasDropdown && openMenu === item.label && (
+                {navItemHasDropdown(item) && openMenu === item.label && (
                   <div className="mt-2.5 pl-3 border-l-2 border-[#B89248] space-y-2 text-[13px] text-[#333333]">
-                    {item.label === "Gold & Silver" && (
-                      <>
-                        <p className="font-semibold text-[#387C71] text-[11px] uppercase tracking-wider">Gold</p>
-                        <Link href={LAKSHMI_GOLD_COIN_PATH} className="block pl-2 py-0.5" onClick={() => setIsMobileMenuOpen(false)}>
-                          Gold Coins
-                        </Link>
-                        <Link href={GOLD_COLLECTION_PATH} className="block pl-2 py-0.5" onClick={() => setIsMobileMenuOpen(false)}>
-                          Gold Bars
-                        </Link>
-                        <Link
-                          href={GOLD_COLLECTION_PATH}
-                          className="block pl-2 py-0.5 font-medium text-[#387C71]"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                          All Gold →
-                        </Link>
-                        <p className="font-semibold text-[#387C71] text-[11px] uppercase tracking-wider mt-2">Silver</p>
-                        <Link
-                          href={LAKSHMI_SILVER_COIN_PATH}
-                          className="block pl-2 py-0.5"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                          Silver Coins
-                        </Link>
-                        <Link
-                          href={SILVER_COLLECTION_PATH}
-                          className="block pl-2 py-0.5"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                          Silver Bars
-                        </Link>
-                        <Link
-                          href={SILVER_COLLECTION_PATH}
-                          className="block pl-2 py-0.5 font-medium text-[#387C71]"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                          All Silver →
-                        </Link>
-                      </>
-                    )}
-                    {item.label === "Rudraksh" && (
-                      <>
-                        <Link href={FIVE_MUKHI_RUDRAKSHA_PATH} className="block py-0.5" onClick={() => setIsMobileMenuOpen(false)}>
-                          5 Mukhi
-                        </Link>
-                        <Link href={RUDRAKSH_PATH} className="block py-0.5" onClick={() => setIsMobileMenuOpen(false)}>
-                          Individual Beads
-                        </Link>
-                        <Link href={RUDRAKSH_PATH} className="block py-0.5" onClick={() => setIsMobileMenuOpen(false)}>
-                          Mala & Bracelets
-                        </Link>
-                        <Link
-                          href={RUDRAKSH_PATH}
-                          className="block py-0.5 font-medium text-[#387C71]"
-                          onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                          All Rudraksh →
-                        </Link>
-                      </>
-                    )}
-                    {item.label === "Gemstones" && (
-                      <>
-                        <Link href={GEMSTONES_PATH} className="block py-0.5" onClick={() => setIsMobileMenuOpen(false)}>
-                          Emerald (Panna)
-                        </Link>
-                        <Link href={GEMSTONES_PATH} className="block py-0.5" onClick={() => setIsMobileMenuOpen(false)}>
-                          Ruby (Manik)
-                        </Link>
-                        <Link href={GEMSTONES_PATH} className="block py-0.5" onClick={() => setIsMobileMenuOpen(false)}>
-                          Blue Sapphire (Neelam)
-                        </Link>
-                      </>
-                    )}
-                    {item.label === "Gifting" && (
-                      <>
-                        <Link href={GIFTING_PATH} className="block py-0.5" onClick={() => setIsMobileMenuOpen(false)}>
-                          Weddings
-                        </Link>
-                        <Link href={GIFTING_PATH} className="block py-0.5" onClick={() => setIsMobileMenuOpen(false)}>
-                          Festivals
-                        </Link>
-                        <Link href={CORPORATE_GIFTING_PATH} className="block py-0.5" onClick={() => setIsMobileMenuOpen(false)}>
-                          Corporate Gifting
-                        </Link>
-                      </>
-                    )}
+                    {(item.columns ?? []).map((column, index) => {
+                      return (
+                        <div key={`${column.title}-${index}`} className={index > 0 ? "mt-2" : undefined}>
+                          {column.title ? (
+                            <p className="font-semibold text-[#387C71] text-[11px] uppercase tracking-wider">
+                              {column.title}
+                            </p>
+                          ) : null}
+                          {column.links?.map((link) => (
+                            <Link
+                              key={`${link.label}-${link.href}`}
+                              href={link.href}
+                              className="block pl-2 py-0.5"
+                              onClick={() => setIsMobileMenuOpen(false)}
+                            >
+                              {link.label}
+                            </Link>
+                          ))}
+                          {!column.links?.length
+                            ? (column.chipGroups ?? []).map((group, groupIndex) => (
+                                <div key={`${group.label}-${groupIndex}`} className={groupIndex > 0 ? "mt-2" : undefined}>
+                                  <NavChipGroup group={group} variant="mobile" onNavigate={() => setIsMobileMenuOpen(false)} />
+                                </div>
+                              ))
+                            : null}
+                        </div>
+                      );
+                    })}
+                    {item.feature ? (
+                      <Link
+                        href={item.feature.href}
+                        className="block py-0.5 font-medium text-[#387C71]"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        {item.feature.cta} →
+                      </Link>
+                    ) : null}
                   </div>
                 )}
               </div>
             ))}
 
+            <Link
+              href={WISHLIST_PATH}
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="mt-1 flex items-center justify-between border-t border-[#F0ECE1] py-3 font-serif text-[15px] font-medium text-[#0A2D23]"
+              aria-label={
+                wishlistItems.length > 0
+                  ? `Wishlist, ${wishlistItems.length} items`
+                  : "Wishlist"
+              }
+            >
+              <span className="flex items-center gap-2.5">
+                <Heart size={18} strokeWidth={1.6} aria-hidden />
+                Wishlist
+              </span>
+              {wishlistItems.length > 0 ? (
+                <span className="rounded-full bg-[#C5A059] px-2 py-0.5 font-sans text-[11px] font-semibold leading-none text-white">
+                  {wishlistItems.length}
+                </span>
+              ) : null}
+            </Link>
+
             <div className="mt-3 border-t border-[#EFEAE2] pt-3">
               <p className="mb-1.5 font-serif text-[12px] font-semibold uppercase tracking-[0.06em] text-[#387C71]">
-                My Bilwa
+                My Bilva
               </p>
-              {NAV_ACCOUNT_MENU.map((item) => (
-                <Link
-                  key={item.id}
-                  href={item.href}
-                  className={`block py-1.5 text-[14px] ${
-                    item.isLogout ? "font-medium text-[#8B3A2F]" : "text-[#333333]"
-                  }`}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {NAV_ACCOUNT_MENU.map((item) =>
+                item.isLogout ? (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => void handleLogout(item.href)}
+                    className="block w-full py-1.5 text-left text-[14px] font-medium text-[#8B3A2F]"
+                  >
+                    {item.label}
+                  </button>
+                ) : (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className="block py-1.5 text-[14px] text-[#333333]"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                ),
+              )}
             </div>
           </div>
         </div>

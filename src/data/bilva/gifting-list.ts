@@ -135,7 +135,7 @@ export const GIFTING_LIST_DATA = {
     ] as const,
     imageSrc: "/images/bilva/brand/category-gifting.png",
     imageAlt:
-      "Open cream gift box with gold BILWA coin, satin ribbon on stone against cream silk",
+      "Open cream gift box with gold BILVA coin, satin ribbon on stone against cream silk",
   },
 
   strip: {
@@ -333,7 +333,7 @@ export const GIFTING_LIST_DATA = {
   },
 
   cta: {
-    eyebrow: "BILWA",
+    eyebrow: "BILVA",
     title: "Make the moment unforgettable.",
     body: "Find a precious piece for someone who matters.",
     primary: "Explore gifts",
@@ -341,7 +341,7 @@ export const GIFTING_LIST_DATA = {
     secondary: "Shop by occasion",
     secondaryHref: "#occasions",
     imageSrc: "/images/bilva/brand/category-gifting.png",
-    imageAlt: "Cream gift box with gold ribbon and gold BILWA coin on green velvet",
+    imageAlt: "Cream gift box with gold ribbon and gold BILVA coin on green velvet",
   },
 
   actions: {

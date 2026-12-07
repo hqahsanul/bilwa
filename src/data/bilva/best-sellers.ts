@@ -44,12 +44,12 @@ export const BEST_SELLER_PRODUCTS: readonly BestSellerProduct[] = [
   },
   {
     id: "bilwa-gold-bar",
-    title: "Bilwa Gold Bar",
+    title: "Bilva Gold Bar",
     subtitle: "24K (999) · 2 g",
     price: "₹24,900",
     numericPrice: 24900,
     imageSrc: "/images/bilva/bestseller-gold-bar-master.webp",
-    imageAlt: "Bilwa Gold Bar 24K 2g Cast Ingot on Travertine Pedestal",
+    imageAlt: "Bilva Gold Bar 24K 2g Cast Ingot on Travertine Pedestal",
     href: GOLD_COINS_AND_BARS_PATH,
   },
   {
@@ -59,7 +59,7 @@ export const BEST_SELLER_PRODUCTS: readonly BestSellerProduct[] = [
     price: "₹2,450",
     numericPrice: 2450,
     imageSrc: "/images/bilva/bestseller-rudraksh-bracelet-master.webp",
-    imageAlt: "Natural Rudraksh Bracelet with 24K Gold Plated Bilwa Bead",
+    imageAlt: "Natural Rudraksh Bracelet with 24K Gold Plated Bilva Bead",
     href: FIVE_MUKHI_RUDRAKSHA_PATH,
   },
 ];
@@ -74,13 +74,13 @@ export const BEST_SELLERS_HERO = {
   secondaryCta: "Browse by category",
   trustLabels: ["Customer favourites", "Clear product details", "Heritage of trust"] as const,
   heroImageSrc: "/images/bilva/bestseller-gold-coin-master.webp",
-  heroImageAlt: "Heritage gold coin from Bilwa best sellers",
+  heroImageAlt: "Heritage gold coin from Bilva best sellers",
 } as const;
 
 export const BEST_SELLERS_BROWSE = {
   title: "Browse favourites your way",
   imageSrc: "/images/bilva/bestseller-gold-bar-master.webp",
-  imageAlt: "Bilwa gold bar and favourites from the best sellers collection",
+  imageAlt: "Bilva gold bar and favourites from the best sellers collection",
   chips: [
     { label: "Gold favourites", href: `${BEST_SELLERS_PATH}#collection` },
     { label: "Silver favourites", href: `${BEST_SELLERS_PATH}#collection` },
@@ -114,11 +114,11 @@ export const BEST_SELLERS_CATALOGUE_PRODUCTS: GoldCollectionProduct[] = [
   },
   {
     id: "bilwa-gold-bar",
-    title: "Bilwa Gold Bar",
+    title: "Bilva Gold Bar",
     subtitle: "24K (999) · 2 g",
     price: "₹24,900",
     image: "/images/bilva/bestseller-gold-bar-master.webp",
-    alt: "Bilwa Gold Bar 24K 2g",
+    alt: "Bilva Gold Bar 24K 2g",
     href: GOLD_COINS_AND_BARS_PATH,
     badge: "Best seller",
   },
@@ -134,11 +134,11 @@ export const BEST_SELLERS_CATALOGUE_PRODUCTS: GoldCollectionProduct[] = [
   },
   {
     id: "bilwa-leaf-gold-coin",
-    title: "Bilwa Leaf Gold Coin",
+    title: "Bilva Leaf Gold Coin",
     subtitle: "24K (999) · 1 g",
     price: "₹12,450",
     image: "/images/bilva/bestseller-gold-coin-clean.webp",
-    alt: "Bilwa Leaf Gold Coin 1 g",
+    alt: "Bilva Leaf Gold Coin 1 g",
     href: LAKSHMI_GOLD_COIN_PATH,
   },
   {

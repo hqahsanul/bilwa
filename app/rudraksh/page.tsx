@@ -5,7 +5,7 @@ import { loadPageChrome } from "@/lib/bilva-landing-chrome-server";
 export const metadata: Metadata = {
   title: "Rudraksh | Sri Bilva Jewels",
   description:
-    "Explore thoughtfully chosen Bilwa Rudraksh — sacred traditions, authentic character and meaningful pieces for everyday devotion.",
+    "Explore thoughtfully chosen Bilva Rudraksh — sacred traditions, authentic character and meaningful pieces for everyday devotion.",
 };
 
 export default async function Page() {

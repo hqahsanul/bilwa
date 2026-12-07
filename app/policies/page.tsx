@@ -3,9 +3,9 @@ import PoliciesRoute from "@/routes/policies";
 import { loadPageChrome } from "@/lib/bilva-landing-chrome-server";
 
 export const metadata: Metadata = {
-  title: "Shipping & insurance | Bilwa Policies | Sri Bilva Jewels",
+  title: "Shipping & insurance | Bilva Policies | Sri Bilva Jewels",
   description:
-    "Review Sri Bilwa Jewels policies covering shipping, Bilwa-covered delivery insurance, returns, privacy, terms of use, and support.",
+    "Review Sri Bilva Jewels policies covering shipping, Bilva-covered delivery insurance, returns, privacy, terms of use, and support.",
 };
 
 export default async function PoliciesPage() {

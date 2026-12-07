@@ -16,7 +16,7 @@ export const CONTACT_DATA = {
     heading: "We’re here for the details.",
     subtitle: "Product guidance, documentation, gifting and order help.",
     imageSrc: "/images/bilva/brand/category-gold-silver.png",
-    imageAlt: "Sri Bilwa Jewels detail craftsmanship",
+    imageAlt: "Sri Bilva Jewels detail craftsmanship",
   },
 
   sidebarTitle: "Choose your enquiry",
@@ -56,7 +56,7 @@ export const CONTACT_DATA = {
   ] as const,
 
   consentText:
-    "I agree to be contacted by Bilwa regarding my enquiry, including updates related to my request. *",
+    "I agree to be contacted by Bilva regarding my enquiry, including updates related to my request. *",
   submitLabel: "Send enquiry",
 
   done: {

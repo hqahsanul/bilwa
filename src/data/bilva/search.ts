@@ -30,14 +30,14 @@ export const SEARCH_PREVIEW_PRODUCTS = [
     label: "Illustrative product",
     href: LAKSHMI_GOLD_COIN_PATH,
     image: "/images/bilva/bestseller-gold-coin-clean.webp",
-    alt: "Bilwa gold coin",
+    alt: "Bilva gold coin",
   },
   {
     id: "bar",
     label: "Illustrative product",
     href: LAKSHMI_SILVER_COIN_PATH,
     image: "/images/bilva/bestseller-gold-bar.webp",
-    alt: "Bilwa gold bar",
+    alt: "Bilva gold bar",
   },
 ] as const;
 

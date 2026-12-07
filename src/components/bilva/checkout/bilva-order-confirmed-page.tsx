@@ -204,7 +204,7 @@ export function BilvaOrderConfirmedPage() {
             </div>
           </div>
 
-          {/* Right Side: Bilwa Gold Coin Hero Photograph flushed to frame right */}
+          {/* Right Side: Bilva Gold Coin Hero Photograph flushed to frame right */}
           <div className={styles["heroSide"]}>
             <div className={styles["heroFrame"]}>
               <Image

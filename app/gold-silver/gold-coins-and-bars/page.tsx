@@ -5,7 +5,7 @@ import { loadPageChrome } from "@/lib/bilva-landing-chrome-server";
 export const metadata: Metadata = {
   title: "Gold coins & bars | Sri Bilva Jewels",
   description:
-    "Explore thoughtfully chosen Bilwa gold coins and bars — purity, weight and design for gifting, celebration and keeping.",
+    "Explore thoughtfully chosen Bilva gold coins and bars — purity, weight and design for gifting, celebration and keeping.",
 };
 
 export default async function Page() {

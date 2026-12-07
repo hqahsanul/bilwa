@@ -10,7 +10,7 @@ export const MAKE_IT_PERSONAL_DATA = {
   subtitle:
     "Choose a beautiful presentation, add a heartfelt message, and make your gift uniquely theirs.",
   heroImageSrc: "/images/bilva/brand/category-gifting.png",
-  heroImageAlt: "Bilwa luxury gift presentation box",
+  heroImageAlt: "Bilva luxury gift presentation box",
 
   presentationTitle: "Presentation",
   presentationSubtitle: "How would you like it presented?",
@@ -18,7 +18,7 @@ export const MAKE_IT_PERSONAL_DATA = {
     {
       id: "classic-case",
       label: "Classic case",
-      description: "BILWA presentation case with a velvet finish",
+      description: "BILVA presentation case with a velvet finish",
       price: 350,
     },
     {
@@ -44,7 +44,7 @@ export const MAKE_IT_PERSONAL_DATA = {
     {
       id: "packaging",
       title: "Packaging details",
-      body: "Presented in a velvet-finish BILWA case or a premium gift box, sealed and ready to gift.",
+      body: "Presented in a velvet-finish BILVA case or a premium gift box, sealed and ready to gift.",
     },
     {
       id: "delivery",

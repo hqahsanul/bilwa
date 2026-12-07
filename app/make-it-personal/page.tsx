@@ -5,7 +5,7 @@ import { loadPageChrome } from "@/lib/bilva-landing-chrome-server";
 export const metadata: Metadata = {
   title: "Make it personal | Sri Bilva Jewels",
   description:
-    "Personalise your Sri Bilwa Jewels gift with a velvet presentation case or premium gift box and a heartfelt gift card message.",
+    "Personalise your Sri Bilva Jewels gift with a velvet presentation case or premium gift box and a heartfelt gift card message.",
 };
 
 export default async function MakeItPersonalPage() {

@@ -5,7 +5,7 @@ import { loadPageChrome } from "@/lib/bilva-landing-chrome-server";
 export const metadata: Metadata = {
   title: "Lakshmi Silver Coin | Sri Bilva Jewels",
   description:
-    "A finely crafted 999 silver coin featuring Goddess Lakshmi. Choose weight and packaging, with documented authenticity from Bilwa.",
+    "A finely crafted 999 silver coin featuring Goddess Lakshmi. Choose weight and packaging, with documented authenticity from Bilva.",
 };
 
 export default async function Page() {

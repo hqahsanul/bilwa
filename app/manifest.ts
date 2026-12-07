@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Sri Bilva Jewels",
-    short_name: "Bilwa",
+    short_name: "Bilva",
     description: "Precious pieces. Thoughtfully chosen. Certified 24K gold and pure silver crafted for gifting, celebrating, and keeping.",
     start_url: "/",
     display: "standalone",

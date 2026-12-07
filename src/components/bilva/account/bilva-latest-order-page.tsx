@@ -63,7 +63,7 @@ export function BilvaLatestOrderPage() {
     <section className={styles["page"]} aria-labelledby={headingId}>
       <div className={BILVA_SITE_SHELL_CLASS}>
         {/* Top pill navigation */}
-        <nav className={styles["pillNav"]} aria-label="My Bilwa sections">
+        <nav className={styles["pillNav"]} aria-label="My Bilva sections">
           {navPills.map((pill) => {
             const isActive = activePill === pill.id;
             return (

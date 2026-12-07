@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const PRIVACY_FALLBACK = {
   title: "Privacy Policy",
   intro:
-    "Sri Bilva Jewels (“Bilwa”, “we”, “us”) operates this website to showcase certified gold and silver products, store information, and customer support channels. This policy explains what personal information we collect, how we use it, and the choices you have.",
+    "Sri Bilva Jewels (“Bilva”, “we”, “us”) operates this website to showcase certified gold and silver products, store information, and customer support channels. This policy explains what personal information we collect, how we use it, and the choices you have.",
   sections: [
     {
       title: "1. Information we collect",

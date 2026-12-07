@@ -45,7 +45,7 @@ LANDING PAGE / HOME PAGE IMAGE SIZE GUIDE (APP DISPLAY SIZE)
 15) Position: Home page -> Best sellers -> Product card 2 -> Silver Keepsake Coin
     Size: 300 x 312 px
 
-16) Position: Home page -> Best sellers -> Product card 3 -> Bilwa Gold Bar
+16) Position: Home page -> Best sellers -> Product card 3 -> Bilva Gold Bar
     Size: 300 x 312 px
 
 17) Position: Home page -> Best sellers -> Product card 4 -> Rudraksh Bracelet

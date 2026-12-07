@@ -17,9 +17,9 @@ export const SMALL_DENOM_COPY = {
   viewPiecesLabel: "View pieces",
   backdropSrc: "/images/bilva/small-denominations-backdrop-master.webp",
   backdropAlt:
-    "Bilwa 24K pure gold coins in 0.5g, 1g, 2g, and 5g denominations on travertine pedestals with emerald silk drapery",
+    "Bilva 24K pure gold coins in 0.5g, 1g, 2g, and 5g denominations on travertine pedestals with emerald silk drapery",
   mobileImageSrc: "/images/bilva/small-denominations-master.webp",
-  mobileImageAlt: "Bilwa gold coins in 0.5g, 1g, 2g, and 5g denominations",
+  mobileImageAlt: "Bilva gold coins in 0.5g, 1g, 2g, and 5g denominations",
 } as const;
 
 export function smallDenomPurity(metal: SmallDenomMetal): string {

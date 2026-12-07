@@ -12,7 +12,7 @@ export const LAKSHMI_GOLD_COIN_DATA = {
   product: {
     title: "Lakshmi Gold Coin",
     description:
-      "A timeless expression of prosperity. The Bilwa Lakshmi Gold Coin brings the revered symbol of wealth and well-being to pure 24K gold, crafted for gifting across generations.",
+      "A timeless expression of prosperity. The Bilva Lakshmi Gold Coin brings the revered symbol of wealth and well-being to pure 24K gold, crafted for gifting across generations.",
     specsTitle: "Specifications",
     imageSrc: "/images/bilva/lakshmi-gold/specs-coin.png",
     imageAlt: "Lakshmi gold coin resting on stone",
@@ -65,7 +65,7 @@ export const LAKSHMI_GOLD_COIN_DATA = {
     source: "From our offline-store community",
     sourceNote: "Verified source labels appear on published reviews.",
     disclaimer: "Illustrative content only. Publish genuine customer feedback with permission and accurate source attribution.",
-    share: "Purchased from Bilwa? Share your experience.",
+    share: "Purchased from Bilva? Share your experience.",
     allStories: "Read all customer stories",
     cards: [
       {
@@ -109,7 +109,7 @@ export const LAKSHMI_GOLD_COIN_DATA = {
         price: "₹1,58,900",
         priceNote: "Illustrative",
         imageSrc: "/images/bilva/lakshmi-gold/related-bar.png",
-        imageAlt: "10 gram Bilwa gold bar in a green presentation case",
+        imageAlt: "10 gram Bilva gold bar in a green presentation case",
         href: LAKSHMI_GOLD_COIN_PATH,
       },
       {
@@ -131,7 +131,7 @@ export const LAKSHMI_GOLD_COIN_DATA = {
         price: "₹2,250",
         priceNote: "Illustrative",
         imageSrc: "/images/bilva/lakshmi-gold/related-silver.png",
-        imageAlt: "Silver diya coin in a Bilwa presentation box",
+        imageAlt: "Silver diya coin in a Bilva presentation box",
         href: LAKSHMI_GOLD_COIN_PATH,
       },
     ],

@@ -69,6 +69,16 @@ interface CollectionPreset {
   filters: FilterGroupConfig[];
 }
 
+/** Presets whose filters are managed in the CRM; the preset filters below are the fallback. */
+const PRESET_FILTER_SURFACE: Partial<Record<CollectionCategoryKey, CatalogFilterSurface>> = {
+  "coins-bars": "coins-bars",
+  "silver-coins-bars": "silver-coins-bars",
+  gemstones: "gemstones",
+  rudraksh: "rudraksh",
+  "best-sellers": "best-sellers",
+  signature: "signature",
+};
+
 const COLLECTION_PRESETS: Record<CollectionCategoryKey, CollectionPreset> = {
   "coins-bars": {
     key: "coins-bars",
@@ -746,10 +756,7 @@ export function BilvaMetalDiscoverSection({
   }, [currentPreset]);
 
   useEffect(() => {
-    const surface: CatalogFilterSurface | null =
-      presetKey === "coins-bars" || presetKey === "silver-coins-bars"
-        ? presetKey
-        : null;
+    const surface = PRESET_FILTER_SURFACE[presetKey];
     if (!surface) return;
     let cancelled = false;
     void fetchCatalogFilters(surface).then((live) => {
@@ -760,7 +767,7 @@ export function BilvaMetalDiscoverSection({
           label: g.label,
           type: (g.type as FilterGroupConfig["type"]) || "checkbox",
           note: g.note,
-          options: g.options.map((o) => ({ label: o.label })),
+          options: g.options.map((o) => ({ label: o.label, color: o.color })),
         })),
       );
     });
@@ -1265,7 +1272,7 @@ export function BilvaMetalDiscoverSection({
           </p>
           <GoldCollectionLoadSpinner />
           <p className="px-2 font-serif text-[13px] italic leading-snug text-[#4A4F86] sm:text-[13.5px]">
-            Keep scrolling — we&apos;re loading more Bilwa pieces for you.
+            Keep scrolling — we&apos;re loading more Bilva pieces for you.
           </p>
         </div>
       </div>

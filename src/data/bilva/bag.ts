@@ -79,10 +79,10 @@ export const BAG_EXTRAS = [
   {
     id: "presentation",
     title: "Premium gift presentation",
-    body: "Elevate your gift with Bilwa’s signature presentation.",
+    body: "Elevate your gift with Bilva’s signature presentation.",
     href: CORPORATE_GIFTING_PATH,
     imageSrc: "/images/bilva/corporate/hero.png",
-    imageAlt: "Bilwa presentation boxes with a gold band",
+    imageAlt: "Bilva presentation boxes with a gold band",
   },
   {
     id: "case",
@@ -90,7 +90,7 @@ export const BAG_EXTRAS = [
     body: "Keep your coin protected and beautifully displayed.",
     href: LAKSHMI_GOLD_COIN_PATH,
     imageSrc: "/images/bilva/corporate/set-milestone-recognition.png",
-    imageAlt: "Open Bilwa case beside a closed green box",
+    imageAlt: "Open Bilva case beside a closed green box",
   },
 ];
 
@@ -110,10 +110,10 @@ export const BAG_ALSO = [
   },
   {
     id: "gift-card",
-    title: "Bilwa Gift Card",
+    title: "Bilva Gift Card",
     meta: "A thoughtful way to gift choice and tradition.",
     href: CORPORATE_GIFTING_PATH,
     imageSrc: "/images/bilva/corporate/set-partnership-commemorative.png",
-    imageAlt: "Bilwa gift presentation",
+    imageAlt: "Bilva gift presentation",
   },
 ];

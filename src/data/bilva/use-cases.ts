@@ -45,7 +45,7 @@ export const USE_CASE_DELIVERY_PIN = {
   subtitle: "We verify PIN codes before you continue to review.",
   error: "This PIN is not serviceable yet.",
   tryAnother: "Try another PIN",
-  askBilwa: "Ask Bilwa",
+  askBilwa: "Ask Bilva",
   askBilwaHref: CONTACT_PATH,
 };
 
@@ -53,7 +53,7 @@ export const USE_CASE_PAN_REVIEW = {
   title: "Review your PAN details",
   subtitle: "Required for high-value orders. Your PAN is used only for regulatory compliance.",
   error: "Please enter a valid PAN.",
-  lockNote: "Secured with bank-grade encryption. Bilwa does not store your full PAN after verification.",
+  lockNote: "Secured with bank-grade encryption. Bilva does not store your full PAN after verification.",
   continueCta: "Continue",
   panLabel: "PAN",
   panPlaceholder: "AAAAA9999A",
@@ -66,7 +66,7 @@ export const USE_CASE_RATES_BANNER = {
 };
 
 export const USE_CASE_INSURED_BANNER = {
-  text: "Insured delivery covered by Bilwa • ₹0 once order is placed",
+  text: "Insured delivery covered by Bilva • ₹0 once order is placed",
 };
 
 export const USE_CASE_OTP_INVALID = {
@@ -96,7 +96,7 @@ export const USE_CASE_SAVED_ADDRESSES: SavedAddressOption[] = [
   {
     id: "work",
     label: "Work",
-    lines: ["Aarav Mehta", "Bilwa Commerce Tower, 3rd Floor", "MG Road, Bengaluru"],
+    lines: ["Aarav Mehta", "Bilva Commerce Tower, 3rd Floor", "MG Road, Bengaluru"],
     pin: "560001",
   },
 ];

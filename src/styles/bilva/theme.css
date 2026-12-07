@@ -1,5 +1,5 @@
 /**
- * Expose Bilwa tokens to Tailwind v4 utilities (bg-bilva-cream, text-bilva-ink, …).
+ * Expose Bilva tokens to Tailwind v4 utilities (bg-bilva-cream, text-bilva-ink, …).
  */
 @theme inline {
   --color-bilva-cream: var(--bilva-cream);

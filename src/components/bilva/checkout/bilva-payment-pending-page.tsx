@@ -64,7 +64,7 @@ export function BilvaPaymentPendingPage() {
 
   return (
     <section className={styles["page"]} aria-labelledby={headingId}>
-      {/* Decorative Bilwa leaf accents */}
+      {/* Decorative Bilva leaf accents */}
       <div className={styles["leafLeft"]} aria-hidden="true">
         <Image
           src={leafDecor.imageSrc}

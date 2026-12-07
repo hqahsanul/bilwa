@@ -5,7 +5,7 @@ import { loadPageChrome } from "@/lib/bilva-landing-chrome-server";
 export const metadata: Metadata = {
   title: "Premium Gifting | Sri Bilva Jewels",
   description:
-    "Give something timeless — precious-metal gifts for milestones, celebrations and the people who matter. Explore Bilwa premium gifting.",
+    "Give something timeless — precious-metal gifts for milestones, celebrations and the people who matter. Explore Bilva premium gifting.",
 };
 
 export default async function Page() {

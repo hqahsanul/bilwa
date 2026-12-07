@@ -10,7 +10,7 @@ export const ENQUIRY_SUBMITTED_DATA = {
     { label: "Corporate Gifting", href: "/corporate-gifting" },
     { label: "Enquiry Submitted" },
   ],
-  heading: "Your enquiry is with Bilwa",
+  heading: "Your enquiry is with Bilva",
   referenceLabel: "Enquiry reference: BLW-CG-0000",
   lead: "Our team will review your requirements and contact you using the details provided.",
   details: [

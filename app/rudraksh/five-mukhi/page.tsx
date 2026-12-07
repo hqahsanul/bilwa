@@ -5,7 +5,7 @@ import { loadPageChrome } from "@/lib/bilva-landing-chrome-server";
 export const metadata: Metadata = {
   title: "Five Mukhi Rudraksha | Sri Bilva Jewels",
   description:
-    "A natural five-mukhi Rudraksha — select size, form and threading, with documented authenticity insights from Bilwa.",
+    "A natural five-mukhi Rudraksha — select size, form and threading, with documented authenticity insights from Bilva.",
 };
 
 export default async function Page() {

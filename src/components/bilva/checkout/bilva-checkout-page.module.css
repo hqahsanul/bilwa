@@ -118,7 +118,7 @@
   border-radius: 8px;
   display: flex;
   align-items: center;
-  height: 2.75rem;
+  height: 3rem;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
@@ -289,7 +289,7 @@
   background: var(--co-green);
   color: var(--bilva-white);
   border: 0;
-  border-radius: 8px;
+  border-radius: 6px;
   min-height: 2.75rem;
   font-family: var(--bilva-font-serif);
   font-weight: 500;

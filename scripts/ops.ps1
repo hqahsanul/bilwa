@@ -1,4 +1,4 @@
-﻿# Bilwa landing — Docker ops (app + nginx)
+﻿# Bilva landing — Docker ops (app + nginx)
 # Usage: .\scripts\ops.ps1 <command>
 #   start-all | restart-all | stop-all
 #   start-app | restart-app | stop-app

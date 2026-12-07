@@ -5,7 +5,7 @@ import { loadPageChrome } from "@/lib/bilva-landing-chrome-server";
 export const metadata: Metadata = {
   title: "Contact | Sri Bilva Jewels",
   description:
-    "Reach Sri Bilwa Jewels for product guidance, certification & documentation, gifting enquiries, and order assistance.",
+    "Reach Sri Bilva Jewels for product guidance, certification & documentation, gifting enquiries, and order assistance.",
 };
 
 export default async function ContactPage() {

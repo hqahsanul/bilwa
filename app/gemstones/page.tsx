@@ -5,7 +5,7 @@ import { loadPageChrome } from "@/lib/bilva-landing-chrome-server";
 export const metadata: Metadata = {
   title: "Gemstones | Sri Bilva Jewels",
   description:
-    "Explore Bilwa gemstones — emerald, ruby, sapphire and more, selected for colour, character and everyday significance.",
+    "Explore Bilva gemstones — emerald, ruby, sapphire and more, selected for colour, character and everyday significance.",
 };
 
 export default async function Page() {

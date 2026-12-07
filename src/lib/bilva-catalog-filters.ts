@@ -1,13 +1,20 @@
+import { apiBase } from "@/lib/bilva-api-base";
+
 export type CatalogFilterSurface =
   | "gifting"
   | "corporate"
   | "coins-bars"
   | "silver-coins-bars"
-  | "search";
+  | "search"
+  | "gemstones"
+  | "rudraksh"
+  | "best-sellers"
+  | "signature";
 
 export type LiveFilterOption = {
   id: string;
   label: string;
+  color?: string;
   sortOrder?: number;
 };
 
@@ -21,16 +28,12 @@ export type LiveFilterGroup = {
   options: LiveFilterOption[];
 };
 
-const API_BASE =
-  process.env["NEXT_PUBLIC_API_URL"]?.replace(/\/$/, "") ||
-  "http://localhost:4000/api/v1";
-
 export async function fetchCatalogFilters(
   surface: CatalogFilterSurface,
 ): Promise<LiveFilterGroup[] | null> {
   try {
     const res = await fetch(
-      `${API_BASE}/catalog/filters?surface=${encodeURIComponent(surface)}`,
+      `${apiBase()}/catalog/filters?surface=${encodeURIComponent(surface)}`,
       { next: { revalidate: 30 } },
     );
     if (!res.ok) return null;

@@ -57,11 +57,11 @@ export const CHECKOUT_DATA = {
       },
       {
         id: "bilwa-gold-bar-5g",
-        title: "Bilwa Gold Bar · 5 g",
+        title: "Bilva Gold Bar · 5 g",
         price: 79450,
         formattedPrice: "₹79,450",
         imageSrc: "/images/bilva/lakshmi-gold/related-bar.png",
-        imageAlt: "Bilwa Gold Bar 5 g",
+        imageAlt: "Bilva Gold Bar 5 g",
       },
     ] as CheckoutBagItem[],
     totalLabel: "Total",
@@ -70,7 +70,7 @@ export const CHECKOUT_DATA = {
   },
 
   insuredBanner: {
-    text: "Insured delivery, covered by Bilwa · ₹0",
+    text: "Insured delivery, covered by Bilva · ₹0",
   },
 
   resendNote: "Resend noted. A code is sent when checkout is connected.",

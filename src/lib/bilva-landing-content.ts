@@ -1,6 +1,4 @@
-const API_BASE =
-  process.env["NEXT_PUBLIC_API_URL"]?.replace(/\/$/, "") ||
-  "http://localhost:4000/api/v1";
+import { apiBase } from "@/lib/bilva-api-base";
 
 export type LandingSectionDto = {
   id: string;
@@ -29,7 +27,7 @@ export async function fetchLandingContent(
 ): Promise<LandingSectionDto[] | null> {
   try {
     const res = await fetch(
-      `${API_BASE}/landing/content?page=${encodeURIComponent(pageKey)}`,
+      `${apiBase()}/landing/content?page=${encodeURIComponent(pageKey)}`,
       { next: { revalidate: 30 } },
     );
     if (!res.ok) return null;
@@ -51,7 +49,7 @@ export async function fetchCatalogProducts(
   if (!clean.length) return null;
   try {
     const res = await fetch(
-      `${API_BASE}/catalog/products?skus=${encodeURIComponent(clean.join(","))}`,
+      `${apiBase()}/catalog/products?skus=${encodeURIComponent(clean.join(","))}`,
       { next: { revalidate: 30 } },
     );
     if (!res.ok) return null;
